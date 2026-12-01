@@ -108,6 +108,7 @@
 
 <svelte:head>
   <title>Client Reviews - RyderTech</title>
+  <link rel="canonical" href="https://www.rydertech.ng/reviews" />
   <meta name="description" content="Read verified reviews from our satisfied clients. See what businesses say about working with RyderTech." />
 </svelte:head>
 

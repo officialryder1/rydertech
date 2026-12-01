@@ -162,6 +162,7 @@
 
 <svelte:head>
     <title>Book a Free Scoping Call - RyderTech</title>
+    <link rel="canonical" href="https://www.rydertech.ng/contact" />
     <meta name="description" content="Book a free 15-minute scoping call with RyderTech. Turn your ops drag, slow site, or event risk into a concrete build plan — WhatsApp reply in under 2 hours." />
 </svelte:head>
 

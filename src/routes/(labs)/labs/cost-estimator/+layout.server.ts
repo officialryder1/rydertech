@@ -1,7 +1,7 @@
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async () => {
-  const baseUrl = 'https://rydertech.ng';
+  const baseUrl = 'https://www.rydertech.ng';
   
   return {
     seo: {

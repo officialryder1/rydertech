@@ -190,7 +190,7 @@
 		title: 'Local Visibility Audit — Is Your Business Findable on Google? | RyderTech',
 		description:
 			'Score how findable your business is on Google Maps and local search. Free 60-second audit shows the customers and revenue you lose to poor local visibility — no signup required.',
-		canonical: 'https://rydertech.ng/labs/visibility'
+		canonical: 'https://www.rydertech.ng/labs/visibility'
 	}}
 />
 

@@ -201,7 +201,7 @@
 		title: 'AI Headline Studio — Generate Viral Headlines for Your Topic',
 		description:
 			"Generate 8-12 viral headline variants across proven copywriting formulas — Curiosity, How-To, Listicle, Question, PAS, and more. Free AI tool by RyderTech. No signup.",
-		canonical: 'https://rydertech.ng/labs/headline-studio'
+		canonical: 'https://www.rydertech.ng/labs/headline-studio'
 	}}
 />
 

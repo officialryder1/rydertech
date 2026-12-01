@@ -176,7 +176,7 @@ export const formatNgn = ngn;
 
 /** JSON-LD ItemList for the /courses hub (Schema.org Course list). */
 export function coursesItemListJsonLd(): string {
-  const base = 'https://rydertech.ng';
+  const base = 'https://www.rydertech.ng';
   const list = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -208,7 +208,7 @@ export function coursesItemListJsonLd(): string {
 
 /** JSON-LD for a single course detail page. */
 export function courseJsonLd(c: Course): string {
-  const base = 'https://rydertech.ng';
+  const base = 'https://www.rydertech.ng';
   const data = {
     '@context': 'https://schema.org',
     '@type': 'Course',

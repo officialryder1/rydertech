@@ -141,7 +141,7 @@
 		title: 'Automation Audit — How Much Is Manual Work Costing You Every Month? | RyderTech',
 		description:
 			'Find out what your manual ops drag costs — and whether automation pays for itself inside 12 months. Calculate your ops drain in naira, see your payback period, and book a free automation audit call.',
-		canonical: 'https://rydertech.ng/automation-audit',
+		canonical: 'https://www.rydertech.ng/automation-audit',
 		keywords: [
 			'automation audit',
 			'ops drain calculator',

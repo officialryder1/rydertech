@@ -258,7 +258,7 @@
 	data={{
 		title: 'Property Chatbot Demo — AI Lead Capture for Real Estate | RyderTech',
 		description: 'See a demo of our real estate chatbot that captures leads by guiding prospects from property interest to inspection booking. Buy or rent Abuja properties — then get the lead sent to your CRM.',
-		canonical: 'https://rydertech.ng/labs/property-chatbot'
+		canonical: 'https://www.rydertech.ng/labs/property-chatbot'
 	}}
 />
 

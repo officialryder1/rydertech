@@ -3,7 +3,7 @@ import { env } from '$env/dynamic/private';
 import { CLAUSESCAN_PRICE_NGN, CLAUSESCAN_PRODUCT } from '$lib/clauseScan';
 
 const SECRET = env.PAYSTACK_SECRET_KEY;
-const SITE_URL = env.PUBLIC_SITE_URL ?? 'https://rydertech.ng';
+const SITE_URL = env.PUBLIC_SITE_URL ?? 'https://www.rydertech.ng';
 
 export const POST: import('./$types').RequestHandler = async ({ request }) => {
 	if (!SECRET) return json({ error: 'Paystack secret not configured.' }, { status: 500 });

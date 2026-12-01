@@ -396,7 +396,7 @@
           <!-- Badge -->
           <div class="inline-flex items-center space-x-2 bg-(--primary)/10 border border-(--primary)/20 rounded-full px-4 py-2 text-sm text-primary font-semibold">
             <div class="w-2 h-2 bg-secondary rounded-full animate-pulse"></div>
-            <span>AI & ML SOFTWARE STUDIO</span>
+            <span>RyderTech · AI &amp; ML SOFTWARE STUDIO</span>
           </div>
           
           <!-- Main Headline -->

@@ -30,4 +30,4 @@ You don't need a massive enterprise budget to leverage these tools. By integrati
 - **AI-Driven Customer Journeys:** Automate engagement based on user intent.
 - **Scalable Infrastructure:** Build on modular, serverless architectures.
 
-Ready to transform your digital platform? [Contact RyderTech](https://rydertech.ng/contact) to discuss how we can engineer your custom solution.
+Ready to transform your digital platform? [Contact RyderTech](https://www.rydertech.ng/contact) to discuss how we can engineer your custom solution.

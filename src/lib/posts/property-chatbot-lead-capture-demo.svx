@@ -21,7 +21,7 @@ By 10am the next morning — if they even remember — they're talking to your c
 
 What if your website could **talk back** while you sleep?
 
-Try this: [rydertech.ng/labs/property-chatbot](https://rydertech.ng/labs/property-chatbot). It takes 30 seconds to walk through, and it shows exactly how a chatbot turns anonymous visitors into qualified leads.
+Try this: [www.rydertech.ng/labs/property-chatbot](https://www.rydertech.ng/labs/property-chatbot). It takes 30 seconds to walk through, and it shows exactly how a chatbot turns anonymous visitors into qualified leads.
 
 ## Here's what most agents do wrong
 
@@ -86,7 +86,7 @@ No hunting through WhatsApp messages. No parsing phone numbers out of voice note
 
 ## Try it — then replicate it
 
-The demo is live at [rydertech.ng/labs/property-chatbot](https://rydertech.ng/labs/property-chatbot). Walk through it as a buyer — pick a location, select a property, enter a fake name and phone. Watch the lead preview update in real time.
+The demo is live at [www.rydertech.ng/labs/property-chatbot](https://www.rydertech.ng/labs/property-chatbot). Walk through it as a buyer — pick a location, select a property, enter a fake name and phone. Watch the lead preview update in real time.
 
 This is exactly the flow we deploy for real estate clients. The difference between this demo and a production build is just data integration — your listings, your CRM, your branding.
 

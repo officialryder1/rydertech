@@ -209,7 +209,7 @@
 		title: 'AI Content Repurposer — Turn One Post Into 6 Platform Posts',
 		description:
 			'Turn your blog posts, articles, and video transcripts into platform-native LinkedIn posts, Twitter threads, newsletter blurbs, and TikTok scripts — all AI-powered. Free to try.',
-		canonical: 'https://rydertech.ng/labs/content-repurposer'
+		canonical: 'https://www.rydertech.ng/labs/content-repurposer'
 	}}
 />
 

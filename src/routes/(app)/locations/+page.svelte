@@ -4,9 +4,9 @@
 
   const title = 'Locations — RyderTech Labs';
   const description = 'Find RyderTech web & AI software services across Nigerian cities: Abuja, Lagos, Port Harcourt and more.';
-  const canonical = 'https://rydertech.ng/locations';
+  const canonical = 'https://www.rydertech.ng/locations';
   const keywords = 'locations, Abuja, Lagos, Port Harcourt, web design Nigeria, AI software Nigeria';
-  const og = { title, description, type: 'website', url: canonical, image: 'https://rydertech.ng/icons/og-image.png' };
+  const og = { title, description, type: 'website', url: canonical, image: 'https://www.rydertech.ng/icons/og-image.png' };
   const twitter = { card: 'summary_large_image', site: '@rydertech', title, description, image: og.image };
 
   const breadcrumbs = [

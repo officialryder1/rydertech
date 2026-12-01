@@ -166,7 +166,7 @@
 		title: 'RevLeak Auditor — How Much Revenue Your Slow Site Is Losing | RyderTech',
 		description:
 			'Calculate the revenue your slow website leaks every month from lost conversions. Free diagnostic from RyderTech — enter your traffic, conversion, and load time to see the cost.',
-		canonical: 'https://rydertech.ng/labs/revleak'
+		canonical: 'https://www.rydertech.ng/labs/revleak'
 	}}
 />
 

@@ -4,9 +4,9 @@
 
   const title = 'Port Harcourt Web Design — RyderTech Labs';
   const description = 'Web design and AI software services for Port Harcourt businesses: responsive sites, local SEO, e-commerce, and automation solutions.';
-  const canonical = 'https://rydertech.ng/locations/port-harcourt-web-design';
+  const canonical = 'https://www.rydertech.ng/locations/port-harcourt-web-design';
   const keywords = 'Port Harcourt web design, Port Harcourt website design, web design Port Harcourt';
-  const og = { title, description, type: 'website', url: canonical, image: 'https://rydertech.ng/icons/og-image.png' };
+  const og = { title, description, type: 'website', url: canonical, image: 'https://www.rydertech.ng/icons/og-image.png' };
   const twitter = { card: 'summary_large_image', site: '@rydertech', title, description, image: og.image };
 
   const breadcrumbs = [
@@ -23,11 +23,11 @@
     '@graph': [
       {
         '@type': 'LocalBusiness',
-        '@id': 'https://rydertech.ng/#business',
+        '@id': 'https://www.rydertech.ng/#business',
         name: 'RyderTech',
-        url: 'https://rydertech.ng',
-        logo: 'https://rydertech.ng/logo.png',
-        image: 'https://rydertech.ng/icons/og-image.png',
+        url: 'https://www.rydertech.ng',
+        logo: 'https://www.rydertech.ng/logo.png',
+        image: 'https://www.rydertech.ng/icons/og-image.png',
         description: 'Professional web design and software development agency serving businesses in Port Harcourt, Nigeria.',
         telephone: '+234-903-314-7769',
         email: 'rydertech.ng@gmail.com',
@@ -52,10 +52,10 @@
       {
         '@type': 'Service',
         serviceType: 'Web Design',
-        provider: { '@id': 'https://rydertech.ng/#business' },
+        provider: { '@id': 'https://www.rydertech.ng/#business' },
         areaServed: 'Port Harcourt, Nigeria',
         name: 'Port Harcourt Web Design',
-        url: 'https://rydertech.ng/locations/port-harcourt-web-design'
+        url: 'https://www.rydertech.ng/locations/port-harcourt-web-design'
       }
     ]
   };

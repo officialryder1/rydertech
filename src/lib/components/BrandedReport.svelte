@@ -94,7 +94,7 @@
     </div>
     <a class="cta-btn" href="/contact">Book a scoping call →</a>
     <div class="cta-foot">
-      rydertech.ng · {report.sourceUrl.replace('https://', '')}
+      RyderTech · {report.sourceUrl.replace('https://', '')}
     </div>
   </footer>
 

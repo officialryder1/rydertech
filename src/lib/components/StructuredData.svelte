@@ -8,7 +8,7 @@
 	
 	let { type, data = {} }: Props = $props();
 	
-	const baseUrl = 'https://rydertech.ng/labs/website-rater'; 
+	const baseUrl = 'https://www.rydertech.ng/labs/website-rater'; 
 	
 	const structuredData = $derived(() => {
 		const common = {

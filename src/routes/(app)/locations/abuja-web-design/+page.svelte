@@ -6,9 +6,9 @@
 
 	const title = 'Abuja Web Development & Software Agency — RyderTech';
 	const description = 'RyderTech is a leading Abuja web development agency and software agency. We build fast, conversion-focused websites, web apps, and AI automation for businesses in Abuja, Nigeria.';
-	const canonical = 'https://rydertech.ng/locations/abuja-web-design';
+	const canonical = 'https://www.rydertech.ng/locations/abuja-web-design';
 	const keywords = 'Abuja web development agency, software agency Abuja, web development agency Abuja, software development agency Abuja, Abuja web developers, Abuja software developers, custom software Abuja, web design Abuja, AI automation Abuja, mobile app development Abuja';
-	const og = { title, description, type: 'website', url: canonical, image: 'https://rydertech.ng/icons/og-image.png' };
+	const og = { title, description, type: 'website', url: canonical, image: 'https://www.rydertech.ng/icons/og-image.png' };
 	const twitter = { card: 'summary_large_image', site: '@rydertech', title, description, image: og.image };
 
 	const breadcrumbs = [
@@ -25,11 +25,11 @@
     '@graph': [
       {
         '@type': 'LocalBusiness',
-        '@id': 'https://rydertech.ng/#business',
+        '@id': 'https://www.rydertech.ng/#business',
         name: 'RyderTech',
-        url: 'https://rydertech.ng',
-        logo: 'https://rydertech.ng/logo.png',
-        image: 'https://rydertech.ng/icons/og-image.png',
+        url: 'https://www.rydertech.ng',
+        logo: 'https://www.rydertech.ng/logo.png',
+        image: 'https://www.rydertech.ng/icons/og-image.png',
         description: 'Abuja-based web development and software agency serving businesses across Nigeria with websites, web apps, and AI automation.',
         telephone: '+234-903-314-7769',
         email: 'rydertech.ng@gmail.com',
@@ -54,18 +54,18 @@
       {
         '@type': 'Service',
         serviceType: 'Web Development',
-        provider: { '@id': 'https://rydertech.ng/#business' },
+        provider: { '@id': 'https://www.rydertech.ng/#business' },
         areaServed: 'Abuja, Nigeria',
         name: 'Abuja Web Development Agency',
-        url: 'https://rydertech.ng/locations/abuja-web-design'
+        url: 'https://www.rydertech.ng/locations/abuja-web-design'
       },
       {
         '@type': 'Service',
         serviceType: 'Software Development',
-        provider: { '@id': 'https://rydertech.ng/#business' },
+        provider: { '@id': 'https://www.rydertech.ng/#business' },
         areaServed: 'Abuja, Nigeria',
         name: 'Abuja Software Agency',
-        url: 'https://rydertech.ng/locations/abuja-web-design'
+        url: 'https://www.rydertech.ng/locations/abuja-web-design'
       }
     ]
   };

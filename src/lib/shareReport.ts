@@ -105,7 +105,7 @@ export function reportFromRevLeak(r: RevLeakResult, currency: 'NGN' | 'USD'): Re
     recommendations: r.enhancements.slice(0, 4),
     currency,
     generatedAt: todayIso(),
-    sourceUrl: 'https://rydertech.ng/labs/revleak'
+    sourceUrl: 'https://www.rydertech.ng/labs/revleak'
   };
 }
 
@@ -127,7 +127,7 @@ export function reportFromEventRisk(r: EventRiskResult, currency: 'NGN' | 'USD')
     recommendations: r.enhancements.slice(0, 4),
     currency,
     generatedAt: todayIso(),
-    sourceUrl: 'https://rydertech.ng/labs/event-access-risk'
+    sourceUrl: 'https://www.rydertech.ng/labs/event-access-risk'
   };
 }
 
@@ -156,7 +156,7 @@ export function reportFromOpsDrain(r: OpsDrainResult, currency: 'NGN' | 'USD'): 
     ],
     currency,
     generatedAt: todayIso(),
-    sourceUrl: 'https://rydertech.ng/labs/ops-drain'
+    sourceUrl: 'https://www.rydertech.ng/labs/ops-drain'
   };
 }
 
@@ -183,7 +183,7 @@ export function reportFromLocalVisibility(
     recommendations: r.enhancements.slice(0, 4),
     currency,
     generatedAt: todayIso(),
-    sourceUrl: 'https://rydertech.ng/labs/visibility'
+    sourceUrl: 'https://www.rydertech.ng/labs/visibility'
   };
 }
 
@@ -210,7 +210,7 @@ export function reportFromAeo(
     recommendations: r.enhancements.slice(0, 4),
     currency,
     generatedAt: todayIso(),
-    sourceUrl: 'https://rydertech.ng/labs/aeo-readiness'
+    sourceUrl: 'https://www.rydertech.ng/labs/aeo-readiness'
   };
 }
 
@@ -241,7 +241,7 @@ export function reportFromClauseScan(r: SummaryResult): ReportPayload {
       'Book a scope call and RyderTech can automate your contract intake.'
     ],
     generatedAt: todayIso(),
-    sourceUrl: 'https://rydertech.ng/labs/clausescan'
+    sourceUrl: 'https://www.rydertech.ng/labs/clausescan'
   };
 }
 
@@ -276,7 +276,7 @@ export function reportFromGatewayCalc(r: GatewayCalcResult, currency: 'NGN' | 'U
     recommendations: r.recommendations.slice(0, 4),
     currency,
     generatedAt: todayIso(),
-    sourceUrl: 'https://rydertech.ng/labs/gateway-calc'
+    sourceUrl: 'https://www.rydertech.ng/labs/gateway-calc'
   };
 }
 
@@ -300,7 +300,7 @@ export function reportFromGpt6(r: Gpt6Result, businessName: string): ReportPaylo
     ],
     recommendations: r.nextSteps.slice(0, 4),
     generatedAt: todayIso(),
-    sourceUrl: 'https://rydertech.ng/labs/gpt-6-checker'
+    sourceUrl: 'https://www.rydertech.ng/labs/gpt-6-checker'
   };
 }
 
@@ -331,7 +331,7 @@ export function reportFromHeadlineStudio(r: HeadlineResult, topic: string): Repo
       'Try the AI Content Repurposer to expand your piece across 6 platforms.'
     ],
     generatedAt: todayIso(),
-    sourceUrl: 'https://rydertech.ng/labs/headline-studio'
+    sourceUrl: 'https://www.rydertech.ng/labs/headline-studio'
   };
 }
 
@@ -360,7 +360,7 @@ export function reportFromContentRepurposer(posts: RepurposedPost[], sourceConte
       'Track engagement per platform and double down on the winners.'
     ],
     generatedAt: todayIso(),
-    sourceUrl: 'https://rydertech.ng/labs/content-repurposer'
+    sourceUrl: 'https://www.rydertech.ng/labs/content-repurposer'
   };
 }
 
@@ -402,7 +402,7 @@ export function reportFromQDay(r: QDayResult, email: string): ReportPayload {
       `[${rec.priority.toUpperCase()}] ${rec.title}: ${rec.description} (Effort: ${rec.estimatedEffort})`
     ),
     generatedAt: todayIso(),
-    sourceUrl: 'https://rydertech.ng/labs/q-day-readiness'
+    sourceUrl: 'https://www.rydertech.ng/labs/q-day-readiness'
   };
 }
 
@@ -427,7 +427,7 @@ export function reportFromAgenticCost(r: AgenticCostResult, currency: 'NGN' | 'U
 		recommendations: recommendAgenticStack(r.tasks).slice(0, 4),
 		currency,
 		generatedAt: todayIso(),
-		sourceUrl: 'https://rydertech.ng/labs/agentic-workflow-cost'
+		sourceUrl: 'https://www.rydertech.ng/labs/agentic-workflow-cost'
 	};
 }
 
@@ -455,7 +455,7 @@ export function reportFromPropertyChatbot(lead: PropertyChatbotLead): ReportPayl
 			'Add to CRM with lead source = property-chatbot.'
 		],
 		generatedAt: todayIso(),
-		sourceUrl: 'https://rydertech.ng/labs/property-chatbot'
+		sourceUrl: 'https://www.rydertech.ng/labs/property-chatbot'
 	};
 }
 
@@ -484,7 +484,7 @@ export function reportFromWebsiteRater(r: ReviewResult, url: string): ReportPayl
 		rows,
 		recommendations: r.improvements.slice(0, 3),
 		generatedAt: todayIso(),
-				sourceUrl: 'https://rydertech.ng/labs/website-rater'
+				sourceUrl: 'https://www.rydertech.ng/labs/website-rater'
 			};
 		}
 
@@ -524,6 +524,6 @@ export function reportFromWebsiteRater(r: ReviewResult, url: string): ReportPayl
 				],
 				currency,
 				generatedAt: todayIso(),
-				sourceUrl: 'https://rydertech.ng/labs/automation-readiness'
+				sourceUrl: 'https://www.rydertech.ng/labs/automation-readiness'
 			};
 		}

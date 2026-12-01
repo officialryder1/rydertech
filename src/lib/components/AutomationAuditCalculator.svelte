@@ -253,7 +253,7 @@
 		y -= 10;
 		push('Ops Drain Report', 26, true);
 		y -= 6;
-		push(`Generated ${new Date().toLocaleDateString('en-GB')}  |  Source: rydertech.ng/automation-audit`, 9, false, muted);
+		push(`Generated ${new Date().toLocaleDateString('en-GB')}  |  Source: www.rydertech.ng/automation-audit`, 9, false, muted);
 		y -= 20;
 
 		push('ANNUAL COST OF MANUAL WORK', 9, true, muted);
@@ -289,7 +289,7 @@
 		push('Book a free 20-minute Automation Audit call. We map your top 3', 11);
 		push('automation opportunities and project your 12-month ROI before you spend a naira.', 11);
 		y -= 10;
-		push('rydertech.ng/automation-audit', 11, true, cyan);
+		push('www.rydertech.ng/automation-audit', 11, true, cyan);
 
 		const content =
 			lines

@@ -4,7 +4,7 @@ import { courseBySlug, formatNgn } from '$lib/courses';
 import type { RequestHandler } from './$types';
 
 const SECRET = env.PAYSTACK_SECRET_KEY;
-const SITE_URL = env.PUBLIC_SITE_URL ?? 'https://rydertech.ng';
+const SITE_URL = env.PUBLIC_SITE_URL ?? 'https://www.rydertech.ng';
 
 export const POST: RequestHandler = async ({ request, fetch }) => {
   if (!SECRET) {

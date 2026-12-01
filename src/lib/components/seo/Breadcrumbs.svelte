@@ -16,7 +16,7 @@
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: `https://rydertech.ng${item.url}`
+      item: `https://www.rydertech.ng${item.url}`
     }))
   })}<\/script>`;
 </script>

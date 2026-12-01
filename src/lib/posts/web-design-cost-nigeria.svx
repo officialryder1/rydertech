@@ -50,25 +50,25 @@ labs_tool: "cost-estimator"
   "@type": "Article",
   "headline": "How Much Does Web Design Cost in Nigeria? (2026 Complete Guide)",
   "description": "Complete guide to web design pricing in Nigeria for 2026. Learn transparent pricing for business websites, e-commerce, and custom applications.",
-  "image": "https://rydertech.ng/images/blog/web-design-cost-nigeria.jpg",
+  "image": "https://www.rydertech.ng/images/blog/web-design-cost-nigeria.jpg",
   "author": {
     "@type": "Organization",
     "name": "RyderTech",
-    "url": "https://rydertech.ng"
+    "url": "https://www.rydertech.ng"
   },
   "publisher": {
     "@type": "Organization",
     "name": "RyderTech",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://rydertech.ng/logo.png"
+      "url": "https://www.rydertech.ng/logo.png"
     }
   },
   "datePublished": "2026-01-21",
   "dateModified": "2026-01-21",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://rydertech.ng/blog/web-design-cost-nigeria"
+    "@id": "https://www.rydertech.ng/blog/web-design-cost-nigeria"
   },
   "articleSection": "Web Design",
   "keywords": "web design nigeria, website cost nigeria, nigerian web agency, lagos web design prices"

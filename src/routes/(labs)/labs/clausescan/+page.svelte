@@ -221,7 +221,7 @@
 		title: 'ClauseScan — Free AI Contract Risk Review | RyderTech',
 		description:
 			'Paste a contract and get an instant AI risk score, the worst clauses flagged in plain English, and a full report with redline wording. ₦2,500 one-time. No signup to scan.',
-		canonical: 'https://rydertech.ng/labs/clausescan'
+		canonical: 'https://www.rydertech.ng/labs/clausescan'
 	}}
 />
 

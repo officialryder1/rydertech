@@ -278,6 +278,7 @@
 
 <svelte:head>
   <title>Blog - RyderTech | Insights & Technology Articles</title>
+  <link rel="canonical" href="https://www.rydertech.ng/lead-design" />
   <meta name="description" content="Read the latest insights on web development, cloud computing, AI, and software architecture from the RyderTech team." />
 </svelte:head>
 

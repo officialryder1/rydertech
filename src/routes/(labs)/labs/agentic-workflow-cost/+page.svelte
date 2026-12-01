@@ -207,7 +207,7 @@
     title: 'Agentic Workflow Cost Calculator — What Manual Coordination Costs Your Business | RyderTech',
     description:
       'Calculate the annual cost of WhatsApp orders, M-Pesa reconciliation, invoice chasing, and other manual tasks an AI agent could automate. Free, instant, no signup to calculate.',
-    canonical: 'https://rydertech.ng/labs/agentic-workflow-cost',
+    canonical: 'https://www.rydertech.ng/labs/agentic-workflow-cost',
   }}
 />
 

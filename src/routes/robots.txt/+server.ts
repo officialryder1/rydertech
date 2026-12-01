@@ -6,10 +6,10 @@ Allow: /
 Disallow: /dashboard/
 Disallow: /a/admin/
 
-Sitemap: https://rydertech.ng/sitemap.xml
+Sitemap: https://www.rydertech.ng/sitemap.xml
 
 # Nigerian search engine focus
-Host: https://rydertech.ng`;
+Host: https://www.rydertech.ng`;
 
   return new Response(robots, {
     headers: {

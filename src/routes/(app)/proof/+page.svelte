@@ -121,7 +121,7 @@
 				status: statuses[i % statuses.length],
 				commit: commits[i % commits.length],
 				duration: durations[i % durations.length],
-				url: `https://rydertech.ng`
+				url: `https://www.rydertech.ng`
 			});
 		}
 		return logs.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
@@ -320,7 +320,7 @@
 			<div class="flex items-center justify-between mb-12">
 				<div>
 					<h2 class="text-3xl font-bold text-gray-900">17 Production Labs Tools</h2>
-					<p class="text-gray-600 mt-1">Every tool below is live at rydertech.ng/labs/... — real engines, real lead capture, real nurture enrollment.</p>
+					<p class="text-gray-600 mt-1">Every tool below is live at www.rydertech.ng/labs/... — real engines, real lead capture, real nurture enrollment.</p>
 				</div>
 				<div class="flex items-center gap-4 text-sm text-gray-500">
 					<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span> Live</span>

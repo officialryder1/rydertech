@@ -177,7 +177,7 @@ function getReport() {
 		],
 		currency,
 		generatedAt: new Date().toISOString().slice(0, 10),
-		sourceUrl: 'https://rydertech.ng/labs/automation-readiness'
+		sourceUrl: 'https://www.rydertech.ng/labs/automation-readiness'
 	};
 	
 	// Navigate to share page
@@ -347,7 +347,7 @@ const tierColors: Record<string, string> = {
 	data={{
 		title: 'Automation Readiness Diagnostic — Find Your Highest-ROI Workflows | RyderTech',
 		description: 'Free diagnostic: map your manual processes, calculate automation ROI, get a prioritized Nigerian-cost roadmap. No signup to calculate. Instant results.',
-		canonical: 'https://rydertech.ng/labs/automation-readiness'
+		canonical: 'https://www.rydertech.ng/labs/automation-readiness'
 	}}
 />
 

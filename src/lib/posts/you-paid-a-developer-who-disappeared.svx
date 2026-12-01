@@ -5,7 +5,7 @@ author: "Kenneth Victor"
 excerpt: "The Nigerian tech services market doesn't have a capability gap. It has an accountability gap. Every burned founder knows the pattern: deposit paid, vendor ghosts, system abandoned in 6 months, code nobody else can touch. We built RyderTech to make that pattern impossible."
 readTime: "6 min read"
 tags: ["software development nigeria", "tech accountability", "developer ghosting", "nigerian startups", "software agency", "rydertech"]
-image: "https://rydertech.ng/og-image.jpg"
+image: "https://www.rydertech.ng/og-image.jpg"
 views: 0
 comments: 0
 schemaType: "Article"
@@ -56,25 +56,25 @@ labs_tool: "website-rater"
   "@type": "Article",
   "headline": "You Paid a Developer Who Disappeared. Here's the Studio Built So That Can Never Happen Again.",
   "description": "The Nigerian tech services market doesn't have a capability gap. It has an accountability gap. We built RyderTech to make the ghosting pattern impossible.",
-  "image": "https://rydertech.ng/og-image.jpg",
+  "image": "https://www.rydertech.ng/og-image.jpg",
   "author": {
     "@type": "Person",
     "name": "Kenneth Victor",
-    "url": "https://rydertech.ng"
+    "url": "https://www.rydertech.ng"
   },
   "publisher": {
     "@type": "Organization",
     "name": "RyderTech",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://rydertech.ng/logo.png"
+      "url": "https://www.rydertech.ng/logo.png"
     }
   },
   "datePublished": "2026-11-22",
   "dateModified": "2026-11-22",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://rydertech.ng/blog/you-paid-a-developer-who-disappeared"
+    "@id": "https://www.rydertech.ng/blog/you-paid-a-developer-who-disappeared"
   },
   "articleSection": "Strategy",
   "keywords": "software development nigeria, developer ghosting, tech accountability, nigerian startups, software agency"

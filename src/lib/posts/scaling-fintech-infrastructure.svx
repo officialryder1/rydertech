@@ -29,4 +29,4 @@ As user bases grow, monolithic structures eventually hit a wall. We have found t
 
 Technical reliability is essential, but building user trust is the real challenge. Secure onboarding, transparent documentation, and 24/7 technical support have been key to our partners' success.
 
-Looking to build or scale your fintech platform? [Contact us](https://rydertech.ng/contact).
+Looking to build or scale your fintech platform? [Contact us](https://www.rydertech.ng/contact).

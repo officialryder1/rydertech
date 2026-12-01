@@ -235,6 +235,7 @@
 
 <svelte:head>
 	<title>RyderTech Labs — Free AI Tools for Founders</title>
+	<link rel="canonical" href="https://www.rydertech.ng/labs" />
 	<meta
 		name="description"
 		content="Free AI-powered tools by RyderTech to help founders plan, validate, and build better digital products. Cost estimators, analyzers, and calculators."

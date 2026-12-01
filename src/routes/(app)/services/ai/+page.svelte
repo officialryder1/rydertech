@@ -61,7 +61,7 @@
     "provider": {
       "@type": "ProfessionalService",
       "name": "RyderTech",
-      "url": "https://rydertech.ng",
+      "url": "https://www.rydertech.ng",
       "address": { "@type": "PostalAddress", "addressCountry": "NG", "addressRegion": "Abuja", "addressLocality": "Nigeria" }
     },
     "areaServed": ["Lagos", "Abuja", "Port Harcourt", "Nigeria", "Worldwide"],

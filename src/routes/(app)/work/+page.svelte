@@ -238,19 +238,20 @@
 
 <svelte:head>
     <title>Our Work — RyderTech Case Studies | Web, Mobile & AI Builds</title>
+    <link rel="canonical" href="https://www.rydertech.ng/work" />
     <meta name="description" content="Real RyderTech case studies: marketplaces, fintech apps, booking systems, and AI platforms we've shipped for clients across Nigeria and beyond. See the results — then build yours." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Our Work — RyderTech Case Studies" />
     <meta property="og:description" content="Marketplaces, fintech apps, booking systems, and AI platforms we've shipped. See what we built — and what it did for our clients." />
-    <meta property="og:url" content="https://rydertech.ng/work" />
+    <meta property="og:url" content="https://www.rydertech.ng/work" />
     <meta name="twitter:card" content="summary_large_image" />
     {@html `<script type="application/ld+json">${JSON.stringify({
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "RyderTech Work & Case Studies",
-        "url": "https://rydertech.ng/work",
-        "isPartOf": { "@type": "WebSite", "name": "RyderTech", "url": "https://rydertech.ng" },
-        "about": { "@type": "ProfessionalService", "name": "RyderTech", "url": "https://rydertech.ng" }
+        "url": "https://www.rydertech.ng/work",
+        "isPartOf": { "@type": "WebSite", "name": "RyderTech", "url": "https://www.rydertech.ng" },
+        "about": { "@type": "ProfessionalService", "name": "RyderTech", "url": "https://www.rydertech.ng" }
     })}</script>`}
 </svelte:head>
 

@@ -31,4 +31,4 @@ Cloud-native architecture allows startups to build and run applications that tak
 
 We specialize in migrating and building infrastructures on AWS, Azure, and Google Cloud. Our DevOps pipelines ensure that your team can focus on product development, not infrastructure management.
 
-Ready to take your startup to the next level? [Discuss your project with us](https://rydertech.ng/contact).
+Ready to take your startup to the next level? [Discuss your project with us](https://www.rydertech.ng/contact).

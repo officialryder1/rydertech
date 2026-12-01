@@ -8,12 +8,12 @@
 
   let { data } = $props();
 
-  const { post } = data;
+  const { post, slug } = data;
 
   // Static canonical: the page is prerendered, so $page.url resolves to the
   // SvelteKit build placeholder ("http://sveltekit-prerender/..."). Always use
   // the real canonical origin + slug for <link canonical>, OG, and JSON-LD.
-  const canonicalUrl = `https://www.rydertech.ng/blog/${post.metadata.slug}`;
+  const canonicalUrl = `https://www.rydertech.ng/blog/${slug}`;
 
   // Format date once
   const formattedDate = new Date(post.metadata.date).toLocaleDateString('en-US', { 
@@ -59,14 +59,14 @@
     publisher: {
       '@type': 'Organization',
       name: 'RyderTech',
-      logo: { '@type': 'ImageObject', url: 'https://rydertech.ng/og-image.jpg' }
+      logo: { '@type': 'ImageObject', url: 'https://www.rydertech.ng/og-image.jpg' }
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
     keywords: (post.metadata.tags || []).join(', '),
     articleSection: post.metadata.category,
     ...(post.metadata.image
-      ? { image: [post.metadata.image, 'https://rydertech.ng/og-image.jpg'] }
-      : { image: 'https://rydertech.ng/og-image.jpg' })
+      ? { image: [post.metadata.image, 'https://www.rydertech.ng/og-image.jpg'] }
+      : { image: 'https://www.rydertech.ng/og-image.jpg' })
   })}</script>`}
 </svelte:head>
 

@@ -9,6 +9,7 @@
 
 <svelte:head>
   <title>Courses - RyderTech | Learn AI Automation, Video & LLM Agents</title>
+  <link rel="canonical" href="https://www.rydertech.ng/courses" />
   <meta name="description" content="Hands-on RyderTech courses: AI automation mastery, AI video generation for ads, building LLM chatbots & agents, and no-code AI for business ops. Learn the skills we use on client projects." />
   <meta name="keywords" content="AI course Nigeria, AI automation course, AI video generation course, LLM chatbot course, no-code AI training, learn AI automation" />
   {@html `<script type="application/ld+json">${coursesItemListJsonLd().replace(/</g, '\\u003c')}</` + `script>`}

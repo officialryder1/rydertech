@@ -95,7 +95,7 @@ function getTemplate(tool: string, touch: number, name: string = 'there') {
     ops_drain: {
       1: {
         subject: 'Your Ops Drain audit — the 1-line version',
-        body: `Hi ${name},\n\nThanks for running the Ops Drain Calculator. The headline: you're losing hours every week to manual work that a simple workflow could handle.\n\nHere's your branded audit you can keep/share: https://rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 automations that recover the most staff time.\n\n— Victor, RyderTech`
+        body: `Hi ${name},\n\nThanks for running the Ops Drain Calculator. The headline: you're losing hours every week to manual work that a simple workflow could handle.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 automations that recover the most staff time.\n\n— Victor, RyderTech`
       },
       2: {
         subject: '3 automations that recover the most staff time',
@@ -103,13 +103,13 @@ function getTemplate(tool: string, touch: number, name: string = 'there') {
       },
       3: {
         subject: 'Worth a 15-minute scoping call?',
-        body: `Hi ${name},\n\nI'll stop here. If the audit made you wince, the next step is a 15-minute scoping call — I'll show you what automating your top task actually looks like and what it costs.\n\nGrab a slot: https://rydertech.ng/contact\n\nIf the timing's off, just reply "later" and I'll check back next quarter.\n\n— Victor, RyderTech`
+        body: `Hi ${name},\n\nI'll stop here. If the audit made you wince, the next step is a 15-minute scoping call — I'll show you what automating your top task actually looks like and what it costs.\n\nGrab a slot: https://www.rydertech.ng/contact\n\nIf the timing's off, just reply "later" and I'll check back next quarter.\n\n— Victor, RyderTech`
       }
     },
     revleak: {
       1: {
         subject: 'Your RevLeak audit — the 1-line version',
-        body: `Hi ${name},\n\nThanks for running the RevLeak Auditor. The headline: your funnel has specific, measurable leaks — and each one is fixable.\n\nHere's your branded audit you can keep/share: https://rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 speed fixes that lift conversion fastest.\n\n— Victor, RyderTech`
+        body: `Hi ${name},\n\nThanks for running the RevLeak Auditor. The headline: your funnel has specific, measurable leaks — and each one is fixable.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 speed fixes that lift conversion fastest.\n\n— Victor, RyderTech`
       },
       2: {
         subject: '3 speed fixes that lift conversion',
@@ -117,13 +117,13 @@ function getTemplate(tool: string, touch: number, name: string = 'there') {
       },
       3: {
         subject: 'Worth a 15-minute CRO audit?',
-        body: `Hi ${name},\n\nI'll stop here. If you want to close the leaks, the next step is a 15-minute CRO audit — I'll walk your live funnel, prioritize fixes, and quote the implementation.\n\nBook it: https://rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n— Victor, RyderTech`
+        body: `Hi ${name},\n\nI'll stop here. If you want to close the leaks, the next step is a 15-minute CRO audit — I'll walk your live funnel, prioritize fixes, and quote the implementation.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n— Victor, RyderTech`
       }
     },
     website_rater: {
       1: {
         subject: 'Your Website Review — the 1-line version',
-        body: `Hi ${name},\n\nThanks for running the Website Review. The headline: your site has specific, fixable gaps that are costing you leads and credibility every day.\n\nHere's your branded audit you can keep/share: https://rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 quick wins that move the needle fastest.\n\n— Victor, RyderTech`
+        body: `Hi ${name},\n\nThanks for running the Website Review. The headline: your site has specific, fixable gaps that are costing you leads and credibility every day.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 quick wins that move the needle fastest.\n\n— Victor, RyderTech`
       },
       2: {
         subject: '3 quick wins for a higher-converting site',
@@ -131,7 +131,7 @@ function getTemplate(tool: string, touch: number, name: string = 'there') {
       },
       3: {
         subject: 'Worth a 15-minute CRO audit?',
-        body: `Hi ${name},\n\nI'll stop here. If the review showed gaps you want to close, the next step is a 15-minute CRO audit — I'll walk your live site, prioritize the fixes, and quote the implementation.\n\nBook it: https://rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n— Victor, RyderTech`
+        body: `Hi ${name},\n\nI'll stop here. If the review showed gaps you want to close, the next step is a 15-minute CRO audit — I'll walk your live site, prioritize the fixes, and quote the implementation.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n— Victor, RyderTech`
       }
     }
   };

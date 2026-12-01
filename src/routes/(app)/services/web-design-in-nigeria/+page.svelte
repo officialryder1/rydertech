@@ -19,6 +19,7 @@
 
 <svelte:head>
   <title>Web Design & AI Software Nigeria | RyderTech Studio</title>
+  <link rel="canonical" href="https://www.rydertech.ng/services/web-design-in-nigeria" />
   <meta name="description" content="RyderTech is a Nigerian web & AI software studio. We build professional, responsive websites and add intelligence — LLM chatbots, automation, and computer vision — for businesses across Lagos, Abuja, and all Nigerian cities." />
   <meta name="keywords" content="web design Nigeria, website development Nigeria, Nigerian web agency, Lagos web design, Abuja website developers, e-commerce Nigeria" />
   

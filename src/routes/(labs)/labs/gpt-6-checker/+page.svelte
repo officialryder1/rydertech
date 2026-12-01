@@ -162,14 +162,14 @@
 <svelte:head>
   <title>GPT-6 Readiness Checker — Is Your Business Ready for AI Agents? | RyderTech Labs</title>
   <meta name="description" content="GPT-6 Astra can operate your computer, write production code, and run QA checks autonomously. Score your business's readiness for GPT-6 AI agents in 60 seconds. Free audit." />
-  <link rel="canonical" href="https://rydertech.ng/labs/gpt-6-checker" />
+  <link rel="canonical" href="https://www.rydertech.ng/labs/gpt-6-checker" />
 </svelte:head>
 
 <SEOMeta data={{
   title: 'GPT-6 Readiness Checker — Is Your Business Ready for AI Agents? | RyderTech Labs',
   description: 'GPT-6 Astra can operate your computer, write production code, and run QA checks autonomously. Score your business readiness for GPT-6 AI agents in 60 seconds. Free audit.',
-  canonical: 'https://rydertech.ng/labs/gpt-6-checker',
-  image: 'https://rydertech.ng/og-image.jpg'
+  canonical: 'https://www.rydertech.ng/labs/gpt-6-checker',
+  image: 'https://www.rydertech.ng/og-image.jpg'
 }} />
 
 <div class="min-h-screen bg-background">

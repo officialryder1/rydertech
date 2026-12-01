@@ -2,7 +2,7 @@ import type { RequestHandler } from './$types';
 import { publishedOnly } from '$lib/postPublish';
 
 export const GET: RequestHandler = async () => {
-  const baseUrl = 'https://rydertech.ng';
+  const baseUrl = 'https://www.rydertech.ng';
 
   // Blog post URLs are DERIVED from the post files, not hardcoded — a hardcoded
   // list rots every time a post is added, and it cannot know about publish dates.

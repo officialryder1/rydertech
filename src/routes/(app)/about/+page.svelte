@@ -51,10 +51,11 @@
 
 <svelte:head>
     <title>About RyderTech — Software & AI Studio, Built for the World</title>
+    <link rel="canonical" href="https://www.rydertech.ng/about" />
     <meta name="description" content="RyderTech is a software and AI studio born in Nigeria and built for a global stage — engineering web, mobile, and AI products that compete worldwide." />
     <meta property="og:title" content="About RyderTech — Software & AI Studio" />
     <meta property="og:description" content="Born in Nigeria. Built for the world. We engineer web, mobile, and AI products that compete on a global stage." />
-    <meta property="og:url" content="https://rydertech.ng/about" />
+    <meta property="og:url" content="https://www.rydertech.ng/about" />
     <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 

@@ -206,7 +206,7 @@
 		title: 'Event Access Risk Scanner — Gate Bottleneck & Gatecrash Exposure | RyderTech',
 		description:
 			'Calculate how long your event gate will back up, how many guests slip in free, and what it costs. Free diagnostic from the Veripasshub team — no signup to scan.',
-		canonical: 'https://rydertech.ng/labs/event-access-risk'
+		canonical: 'https://www.rydertech.ng/labs/event-access-risk'
 	}}
 />
 

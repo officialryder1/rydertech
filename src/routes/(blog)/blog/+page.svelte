@@ -93,6 +93,12 @@
   }
 </script>
 
+<svelte:head>
+  <title>Blog — RyderTech | Insights, Case Studies & Nigeria Tech</title>
+  <meta name="description" content="RyderTech blog: practical guides on web development, AI automation, LLMs and software engineering for Nigerian and African businesses." />
+  <link rel="canonical" href="https://www.rydertech.ng/blog" />
+</svelte:head>
+
 <div class="min-h-screen bg-background" transition:fade>
   <!-- Option 1: Show the alert in top-right corner -->
    {#if showPromoPopup}

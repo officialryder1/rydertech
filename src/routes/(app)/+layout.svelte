@@ -102,14 +102,14 @@ function applyUpdate() {
    <meta property="og:url" content="https://www.rydertech.ng"/>
    <meta property="og:title" content="RyderTech — Web, Mobile & AI Software Agency in Abuja, Nigeria" />
    <meta property="og:description" content="RyderTech is an Abuja-based web development & software agency building fast, AI-powered web, mobile, and cloud platforms — and making them intelligent with AI: LLM chatbots, computer vision, and ML automation." />
-    <meta property="og:image" content="https://rydertech.ng/og-image.jpg" />
+    <meta property="og:image" content="https://www.rydertech.ng/og-image.jpg" />
 
   <!-- Twitter Card -->
    <meta property="twitter:card" content="summary_large_image" />
-   <meta property="twitter:url" content="https://rydertech.ng" />
+   <meta property="twitter:url" content="https://www.rydertech.ng" />
    <meta property="twitter:title" content="RyderTech — Web, Mobile & AI Software Agency in Abuja, Nigeria" />
    <meta property="twitter:description" content="RyderTech is an Abuja-based web development & software agency building fast, AI-powered web, mobile, and cloud platforms — and making them intelligent with AI: LLM chatbots, computer vision, and ML automation." />
-   <meta property="twitter:image" content="https://rydertech.ng/og-image.jpg" />
+   <meta property="twitter:image" content="https://www.rydertech.ng/og-image.jpg" />
 
    <!-- Additional SEO tags -->
     <meta name="keywords" content="web development agency Abuja, software agency Abuja, software development agency Abuja, Abuja web developers, web design Abuja, AI development Nigeria, mobile app development Nigeria, LLM chatbot Nigeria, computer vision Nigeria, ML automation, custom software Nigeria, digital agency Nigeria" />
@@ -121,13 +121,13 @@ function applyUpdate() {
     {@html `<script type="application/ld+json">${JSON.stringify({
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
-      "@id": "https://rydertech.ng/#organization",
+      "@id": "https://www.rydertech.ng/#organization",
       "name": "RyderTech",
-      "alternateName": "RyderTech Software & AI Studio",
+      "alternateName": ["RyderTech Software & AI Studio", "Ryder Tech"],
       "description": "Abuja-based web development and software agency building web, mobile, and cloud platforms with AI: LLM chatbots, computer vision, and ML automation.",
-      "url": "https://rydertech.ng",
-      "logo": "https://rydertech.ng/logo.svg",
-      "image": "https://rydertech.ng/og-image.jpg",
+      "url": "https://www.rydertech.ng",
+      "logo": "https://www.rydertech.ng/logo.svg",
+      "image": "https://www.rydertech.ng/og-image.jpg",
       "priceRange": "₦₦₦",
       "address": {
         "@type": "PostalAddress",

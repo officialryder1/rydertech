@@ -147,7 +147,7 @@
         "domain": "your-whatsapp-number",
         "from": "whatsapp:+14155238886",
         "to": "={{ 'whatsapp:' + $json.entry?.[0]?.changes?.[0]?.value?.messages?.[0]?.from }}",
-        "message": "Hi {{ $json.customer_name || 'there' }}!\n\n✅ Order confirmed!\n{{ $json.quantity }}x {{ $json.product_name }}\nTotal: ₦{{ Math.round($json.quantity * ($('Check Inventory').item.json?.price) * 100) / 100 }}\n\n💳 Pay here: {{ $('Create Paystack Invoice').item.json?.data?.invoice_url }}\n\n📍 Delivery: {{ $json.delivery_address || 'Please confirm your address' }}\n\nWe'll start preparing your order once payment is confirmed. Track it at rydertech.ng/track",
+        "message": "Hi {{ $json.customer_name || 'there' }}!\n\n✅ Order confirmed!\n{{ $json.quantity }}x {{ $json.product_name }}\nTotal: ₦{{ Math.round($json.quantity * ($('Check Inventory').item.json?.price) * 100) / 100 }}\n\n💳 Pay here: {{ $('Create Paystack Invoice').item.json?.data?.invoice_url }}\n\n📍 Delivery: {{ $json.delivery_address || 'Please confirm your address' }}\n\nWe'll start preparing your order once payment is confirmed. Track it at www.rydertech.ng/track",
         "options": {}
       },
       "name": "Send Order Confirmation (Twilio Whatsapp)",
@@ -376,6 +376,6 @@
     "description": "WhatsApp Order Manager — AI-powered order intake for Nigerian SMEs. Uses n8n 2.0 AI Agent nodes to parse WhatsApp messages, check inventory in Google Sheets, generate Paystack invoices, and log orders to Supabase. Free template from RyderTech Labs.",
     "tags": ["WhatsApp", "M-Pesa", "Paystack", "AI Agent", "Order Management", "Nigeria", "SME"],
     "version": "1.0",
-    "source": "https://rydertech.ng/labs/agentic-workflow-cost"
+    "source": "https://www.rydertech.ng/labs/agentic-workflow-cost"
   }
 }

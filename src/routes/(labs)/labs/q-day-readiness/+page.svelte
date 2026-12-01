@@ -150,8 +150,8 @@
 	data={{
 		title: 'Q-Day Readiness Score — Quantum Crypto Risk Assessment | RyderTech',
 		description: 'Is your data at risk from the quantum threat? Take the Q-Day Readiness Score: assess your post-quantum cryptography exposure, estimate revenue at risk, and get a migration action plan.',
-		canonical: 'https://rydertech.ng/labs/q-day-readiness',
-		image: 'https://rydertech.ng/icons/og-image.png'
+		canonical: 'https://www.rydertech.ng/labs/q-day-readiness',
+		image: 'https://www.rydertech.ng/icons/og-image.png'
 	}}
 />
 

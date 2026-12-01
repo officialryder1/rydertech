@@ -14,12 +14,12 @@
   <meta property="og:description" content="How RyderTech collects, uses, and protects your personal data under the Nigeria Data Protection Act 2023." />
   <meta property="og:url" content="https://www.rydertech.ng/privacy" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://rydertech.ng/icons/og-image.png" />
+  <meta property="og:image" content="https://www.rydertech.ng/icons/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Privacy Policy | RyderTech" />
   <meta name="twitter:description" content="How RyderTech collects, uses, and protects your personal data under the Nigeria Data Protection Act 2023." />
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"PrivacyPolicy","name":"RyderTech Privacy Policy","url":"https://www.rydertech.ng/privacy","dateModified":"2026-10-15","organization":{"@type":"Organization","name":"RyderTech","url":"https://rydertech.ng"}}
+    {"@context":"https://schema.org","@type":"PrivacyPolicy","name":"RyderTech Privacy Policy","url":"https://www.rydertech.ng/privacy","dateModified":"2026-10-15","organization":{"@type":"Organization","name":"RyderTech","url":"https://www.rydertech.ng"}}
   </script>
 </svelte:head>
 

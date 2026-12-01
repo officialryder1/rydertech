@@ -88,22 +88,22 @@
 		name="description"
 		content="Published pricing for Prisync, Pricefy and Price2Spy side by side: plan ladders, metering models and provenance for every figure. Verified against vendor pages."
 	/>
-	<link rel="canonical" href="https://rydertech.ng/findings-ng" />
+	<link rel="canonical" href="https://www.rydertech.ng/findings-ng" />
 	<meta property="og:type" content="article" />
-	<meta property="og:url" content="https://rydertech.ng/findings-ng" />
+	<meta property="og:url" content="https://www.rydertech.ng/findings-ng" />
 	<meta property="og:title" content="Competitor Pricing for Price-Tracking SaaS | FindingsNg" />
 	<meta
 		property="og:description"
 		content="Plan ladders, metering models and provenance for Prisync, Pricefy and Price2Spy. Vendor-published figures only."
 	/>
-	<meta property="og:image" content="https://rydertech.ng/og-image.jpg" />
+	<meta property="og:image" content="https://www.rydertech.ng/og-image.jpg" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="Competitor Pricing for Price-Tracking SaaS | FindingsNg" />
 	<meta
 		name="twitter:description"
 		content="Plan ladders, metering models and provenance for Prisync, Pricefy and Price2Spy. Vendor-published figures only."
 	/>
-	<meta name="twitter:image" content="https://rydertech.ng/og-image.jpg" />
+	<meta name="twitter:image" content="https://www.rydertech.ng/og-image.jpg" />
 </svelte:head>
 
 <div class="findings-dark min-h-screen bg-[#0A0A0F] text-gray-200 antialiased">
@@ -296,7 +296,7 @@
 				Figures sourced 15 October 2026. Method: read the vendor pricing page, date it, cite it.
 			</p>
 			<a
-				href="https://rydertech.ng/labs"
+				href="https://www.rydertech.ng/labs"
 				class="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-[#06B6D4]"
 			>
 				More RyderTech research

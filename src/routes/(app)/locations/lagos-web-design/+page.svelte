@@ -4,9 +4,9 @@
 
   const title = 'Lagos Web Design — RyderTech Labs';
   const description = 'Professional web design and AI software in Lagos: responsive websites, e-commerce, SEO, and AI assistants for businesses in Lagos.';
-  const canonical = 'https://rydertech.ng/locations/lagos-web-design';
+  const canonical = 'https://www.rydertech.ng/locations/lagos-web-design';
   const keywords = 'Lagos web design, Lagos website design, web design Lagos, Nigeria web design';
-  const og = { title, description, type: 'website', url: canonical, image: 'https://rydertech.ng/icons/og-image.png' };
+  const og = { title, description, type: 'website', url: canonical, image: 'https://www.rydertech.ng/icons/og-image.png' };
   const twitter = { card: 'summary_large_image', site: '@rydertech', title, description, image: og.image };
 
   const breadcrumbs = [
@@ -23,11 +23,11 @@
     '@graph': [
       {
         '@type': 'LocalBusiness',
-        '@id': 'https://rydertech.ng/#business',
+        '@id': 'https://www.rydertech.ng/#business',
         name: 'RyderTech',
-        url: 'https://rydertech.ng',
-        logo: 'https://rydertech.ng/logo.png',
-        image: 'https://rydertech.ng/icons/og-image.png',
+        url: 'https://www.rydertech.ng',
+        logo: 'https://www.rydertech.ng/logo.png',
+        image: 'https://www.rydertech.ng/icons/og-image.png',
         description: 'Professional web design and software development agency serving businesses in Lagos, Nigeria.',
         telephone: '+234-903-314-7769',
         email: 'rydertech.ng@gmail.com',
@@ -52,10 +52,10 @@
       {
         '@type': 'Service',
         serviceType: 'Web Design',
-        provider: { '@id': 'https://rydertech.ng/#business' },
+        provider: { '@id': 'https://www.rydertech.ng/#business' },
         areaServed: 'Lagos, Nigeria',
         name: 'Lagos Web Design',
-        url: 'https://rydertech.ng/locations/lagos-web-design'
+        url: 'https://www.rydertech.ng/locations/lagos-web-design'
       }
     ]
   };

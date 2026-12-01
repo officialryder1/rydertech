@@ -8,7 +8,7 @@
 
   let { data }: { data: { course: Course } } = $props();
   const course = data.course;
-  const canonical = `https://rydertech.ng/courses/${course.slug}`;
+  const canonical = `https://www.rydertech.ng/courses/${course.slug}`;
 </script>
 
 <svelte:head>

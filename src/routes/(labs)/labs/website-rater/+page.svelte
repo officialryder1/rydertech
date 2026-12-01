@@ -102,7 +102,7 @@
 		description: review
 			? `Website analysis for ${reviewedUrl}: Overall score ${review.overallScore}/10. ${review.summary.slice(0, 150)}...`
 			: 'Get a free professional AI-powered review of your website. Analyze design, UX, performance, SEO, and accessibility in seconds.',
-		canonical: review ? `https://rydertech.ng/labs/website-rater/analysis?url=${encodeURIComponent(reviewedUrl)}` : 'https://rydertech.ng'
+		canonical: review ? `https://www.rydertech.ng/labs/website-rater/analysis?url=${encodeURIComponent(reviewedUrl)}` : 'https://www.rydertech.ng'
 	});
 
 	async function handleSubmit(e: Event) {
