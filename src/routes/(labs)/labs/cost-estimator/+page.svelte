@@ -3,8 +3,10 @@
   import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "$lib/components/ui/card";
   import { Progress } from "$lib/components/ui/progress";
   import { Badge } from "$lib/components/ui/badge";
-  import { ArrowLeft, ArrowRight, Calculator, Mail, MessageSquare, Sparkles, ChevronRight, Clock, Layers, Palette, Globe, DollarSign, RefreshCw } from "@lucide/svelte";
+  import { ArrowLeft, ArrowRight, Calculator, Mail, MessageSquare, Sparkles, ChevronRight, Clock, Layers, Palette, Globe, DollarSign, RefreshCw, Bot, PiggyBank, ShieldAlert, ListChecks } from "@lucide/svelte";
   import { fade } from "svelte/transition";
+  import { sendLeadEmail } from "$lib/email";
+  import { track } from "@vercel/analytics/sveltekit";
 
 
   
@@ -42,6 +44,21 @@
   // Lead capture
   let userEmail = '';
   let emailSubmitted = false;
+
+  // AI build plan (Gemini, via /api/cost-estimate/ai)
+  interface AiPlanLineItem { item: string; detail: string; costUSD: number; }
+  interface AiPlan {
+    summary: string;
+    lineItems: AiPlanLineItem[];
+    timelineWeeks: { min: number; max: number };
+    priorities: string[];
+    risks: string[];
+    savings: string[];
+    aiOpportunities: string[];
+  }
+  let aiPlan: AiPlan | null = null;
+  let aiLoading = false;
+  let aiError = '';
 
   // Question options with NGN equivalents in descriptions
   const projectOptions = [
@@ -97,11 +114,23 @@
       description: 'Backend for managing content and users',
       costUSD: 200
     },
-    { 
+    {
       id: 'integrations', 
       label: 'Third-party Integrations', 
       description: 'Connect with other services (CRM, email, etc.)',
       costUSD: 300
+    },
+    {
+      id: 'ai-chatbot',
+      label: 'AI Chatbot / Assistant',
+      description: 'LLM-powered chat on your site or WhatsApp',
+      costUSD: 450
+    },
+    {
+      id: 'whatsapp-automation',
+      label: 'WhatsApp Automation',
+      description: 'Auto-replies, order flows and reminders via WhatsApp',
+      costUSD: 350
     }
   ];
 
@@ -239,6 +268,9 @@
     showResults = false;
     emailSubmitted = false;
     userEmail = '';
+    aiPlan = null;
+    aiLoading = false;
+    aiError = '';
   }
 
   // Estimation logic
@@ -317,26 +349,69 @@
     try { localStorage.setItem('rydertech_lead_captured', '1'); } catch {}
   }
 
-  function submitEmail() {
-    if (userEmail && userEmail.includes('@')) {
-      // In production: Send to your backend/email service
-      console.log('Email captured:', userEmail, {
-        projectType,
-        pageCount,
-        features,
-        hasDesigns,
-        timeline,
-        budget,
-        costRangeUSD,
-        selectedCurrency
+  async function generateAiPlan() {
+    if (aiLoading) return;
+    aiLoading = true;
+    aiError = '';
+    aiPlan = null;
+    try {
+      const res = await fetch('/api/cost-estimate/ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          projectType,
+          projectLabel: projectOptions.find(p => p.id === projectType)?.label ?? String(projectType),
+          pageCount: String(pageCount),
+          features: features.map(f => featureOptions.find(o => o.id === f)?.label ?? f),
+          hasDesigns: String(hasDesigns),
+          timeline: String(timeline),
+          budget: String(budget),
+          rangeMinUSD: costRangeUSD.min,
+          rangeMaxUSD: costRangeUSD.max,
+          exchangeRate
+        })
       });
-      emailSubmitted = true;
-      
-      // Optional: Redirect to contact page after 2 seconds
-      setTimeout(() => {
-        // window.location.href = '/contact';
-      }, 2000);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error || 'Request failed');
+      aiPlan = data.plan as AiPlan;
+      track('cost_estimator_ai_plan', { project: projectType ?? 'unknown', items: aiPlan?.lineItems?.length ?? 0 });
+    } catch (e) {
+      aiError = e instanceof Error ? e.message : 'Could not generate the AI plan right now.';
+    } finally {
+      aiLoading = false;
     }
+  }
+
+  async function submitEmail() {
+    if (!userEmail || !userEmail.includes('@')) return;
+    const featureLabels = features.map(f => featureOptions.find(o => o.id === f)?.label ?? f).join(', ') || 'none';
+    const message = [
+      'Website Cost Estimator lead',
+      `Project: ${projectOptions.find(p => p.id === projectType)?.label ?? projectType}`,
+      `Pages: ${pageCount}`,
+      `Features: ${featureLabels}`,
+      `Designs: ${hasDesigns}`,
+      `Timeline: ${timeline} (est. ${timelineEstimate})`,
+      `Budget band: ${budget}`,
+      `Estimate: $${costRangeUSD.min} - $${costRangeUSD.max} USD (${formatCurrency(convertToNGN(costRangeUSD.min), 'NGN')} - ${formatCurrency(convertToNGN(costRangeUSD.max), 'NGN')})`,
+      aiPlan ? 'AI build plan: generated' : 'AI build plan: not generated'
+    ].join('\n');
+    try {
+      await sendLeadEmail({
+        from_name: 'Website Cost Estimator',
+        from_email: userEmail,
+        message,
+        lead_type: 'lead_magnet_cost_estimator',
+        lead_source: '/labs/cost-estimator',
+        budget: `$${costRangeUSD.min}-$${costRangeUSD.max} USD`,
+        timeline: timelineEstimate
+      });
+      track('estimate_email_sent', { project: projectType ?? 'unknown' });
+    } catch (e) {
+      // always-unlock: a delivery failure must never block the prospect
+      console.warn('lead email delivery failed', e);
+    }
+    emailSubmitted = true;
   }
 
   // Get current cost range based on selected currency
@@ -787,6 +862,78 @@
                   </div>
                 </div>
 
+                <!-- AI Build Plan (Gemini) -->
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h3 class="text-xl font-semibold flex items-center gap-2">
+                      <Bot class="w-5 h-5 text-primary" />
+                      AI Build Plan
+                    </h3>
+                    {#if !aiPlan && !aiLoading}
+                      <Button size="sm" onclick={generateAiPlan} class="gap-2">
+                        <Sparkles class="w-4 h-4" />
+                        Generate with Gemini AI
+                      </Button>
+                    {/if}
+                  </div>
+                  <div class="p-4 rounded-lg bg-card border border-muted/50">
+                    {#if aiLoading}
+                      <div class="flex items-center gap-3 text-muted-foreground">
+                        <RefreshCw class="w-5 h-5 animate-spin text-primary" />
+                        <span class="text-sm">Gemini is drafting your build plan (about 5-10 seconds)...</span>
+                      </div>
+                    {:else if aiError}
+                      <p class="text-sm text-destructive">{aiError} You can still use the range above and talk to us for a fixed quote.</p>
+                    {:else if aiPlan}
+                      <div class="space-y-5">
+                        <p class="text-sm text-muted-foreground leading-relaxed">{aiPlan.summary}</p>
+                        <div>
+                          <div class="font-medium mb-2 text-sm">Line items (USD)</div>
+                          <div class="divide-y divide-muted/40 rounded-lg border border-muted/50">
+                            {#each aiPlan.lineItems as li}
+                              <div class="flex items-start justify-between gap-4 p-3">
+                                <div>
+                                  <div class="font-medium text-sm">{li.item}</div>
+                                  <div class="text-xs text-muted-foreground">{li.detail}</div>
+                                </div>
+                                <div class="text-sm font-semibold whitespace-nowrap">${Number(li.costUSD || 0).toLocaleString()}</div>
+                              </div>
+                            {/each}
+                          </div>
+                          <p class="text-xs text-muted-foreground mt-1">
+                            Line-item total approx {formatCurrency(convertToNGN(aiPlan.lineItems.reduce((s, l) => s + (Number(l.costUSD) || 0), 0)), 'NGN')} at N{exchangeRate.toLocaleString()}/USD.
+                          </p>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                          <Clock class="w-4 h-4 text-primary" />
+                          <span>Suggested timeline: <strong>{aiPlan.timelineWeeks.min}-{aiPlan.timelineWeeks.max} weeks</strong></span>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                          <div>
+                            <div class="font-medium text-sm mb-1 flex items-center gap-1.5"><ListChecks class="w-4 h-4 text-primary" /> Build priorities</div>
+                            <ul class="list-disc list-inside text-sm text-muted-foreground space-y-1">{#each aiPlan.priorities as p}<li>{p}</li>{/each}</ul>
+                          </div>
+                          <div>
+                            <div class="font-medium text-sm mb-1 flex items-center gap-1.5"><ShieldAlert class="w-4 h-4 text-amber-500" /> Risks to watch</div>
+                            <ul class="list-disc list-inside text-sm text-muted-foreground space-y-1">{#each aiPlan.risks as r}<li>{r}</li>{/each}</ul>
+                          </div>
+                          <div>
+                            <div class="font-medium text-sm mb-1 flex items-center gap-1.5"><PiggyBank class="w-4 h-4 text-emerald-500" /> Ways to save</div>
+                            <ul class="list-disc list-inside text-sm text-muted-foreground space-y-1">{#each aiPlan.savings as s}<li>{s}</li>{/each}</ul>
+                          </div>
+                          <div>
+                            <div class="font-medium text-sm mb-1 flex items-center gap-1.5"><Bot class="w-4 h-4 text-primary" /> AI add-ons that pay off</div>
+                            <ul class="list-disc list-inside text-sm text-muted-foreground space-y-1">{#each aiPlan.aiOpportunities as a}<li>{a}</li>{/each}</ul>
+                          </div>
+                        </div>
+                        <p class="text-xs text-muted-foreground">AI-generated and illustrative only. We confirm every line in a fixed quote after a free scoping call.</p>
+                      </div>
+                    {:else}
+                      <p class="text-sm text-muted-foreground">Get a line-item build plan, timeline, risks and savings tips drafted by Gemini from your answers above. Free, no email required.</p>
+                    {/if}
+                  </div>
+                </div>
+
                 <!-- Lead Capture -->
                 <div class="space-y-6 pt-6 border-t border-muted/30">
                   <div class="text-center space-y-2">
@@ -892,8 +1039,8 @@
                 <span class="text-xs font-medium text-primary">2</span>
               </div>
               <div>
-                <div class="font-medium">Get AI-Powered Estimate</div>
-                <div class="text-sm text-muted-foreground">Based on 50+ past projects</div>
+                <div class="font-medium">See Your Estimate + AI Plan</div>
+                <div class="text-sm text-muted-foreground">Instant range, then a Gemini-drafted build plan</div>
               </div>
             </div>
             <div class="flex items-start gap-3">
