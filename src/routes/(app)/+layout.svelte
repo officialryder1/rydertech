@@ -94,21 +94,21 @@ function applyUpdate() {
 </script>
 
 <svelte:head>
-	<title>RyderTech — Web, Mobile & AI Software Agency in Abuja, Nigeria</title>
-	<meta name="description" content="RyderTech is an Abuja-based web development & software agency building fast, AI-powered web, mobile, and cloud platforms — and making them intelligent with AI: LLM chatbots, computer vision, and ML automation. Need an AI website cost estimate in Nigeria? Use our free AI Website Cost Calculator for Lagos, Abuja & Port Harcourt businesses." />
+	<title>RyderTech - Web, Mobile & AI Software Agency in Abuja, Nigeria</title>
+	<meta name="description" content="RyderTech is an Abuja-based web development & software agency building fast, AI-powered web, mobile, and cloud platforms, and making them intelligent with AI: LLM chatbots, computer vision, and ML automation. Need an AI website cost estimate in Nigeria? Use our free AI Website Cost Calculator for Lagos, Abuja & Port Harcourt businesses." />
 
   <!-- Open Graph -->
    <meta property="og:type" content="website" />
    <meta property="og:url" content="https://www.rydertech.ng"/>
-   <meta property="og:title" content="RyderTech — Web, Mobile & AI Software Agency in Abuja, Nigeria" />
-   <meta property="og:description" content="RyderTech is an Abuja-based web development & software agency building fast, AI-powered web, mobile, and cloud platforms — and making them intelligent with AI: LLM chatbots, computer vision, and ML automation." />
+   <meta property="og:title" content="RyderTech - Web, Mobile & AI Software Agency in Abuja, Nigeria" />
+   <meta property="og:description" content="RyderTech is an Abuja-based web development & software agency building fast, AI-powered web, mobile, and cloud platforms, and making them intelligent with AI: LLM chatbots, computer vision, and ML automation." />
     <meta property="og:image" content="https://www.rydertech.ng/og-image.jpg" />
 
   <!-- Twitter Card -->
    <meta property="twitter:card" content="summary_large_image" />
    <meta property="twitter:url" content="https://www.rydertech.ng" />
-   <meta property="twitter:title" content="RyderTech — Web, Mobile & AI Software Agency in Abuja, Nigeria" />
-   <meta property="twitter:description" content="RyderTech is an Abuja-based web development & software agency building fast, AI-powered web, mobile, and cloud platforms — and making them intelligent with AI: LLM chatbots, computer vision, and ML automation." />
+   <meta property="twitter:title" content="RyderTech - Web, Mobile & AI Software Agency in Abuja, Nigeria" />
+   <meta property="twitter:description" content="RyderTech is an Abuja-based web development & software agency building fast, AI-powered web, mobile, and cloud platforms, and making them intelligent with AI: LLM chatbots, computer vision, and ML automation." />
    <meta property="twitter:image" content="https://www.rydertech.ng/og-image.jpg" />
 
    <!-- Additional SEO tags -->

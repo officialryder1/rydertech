@@ -1,12 +1,12 @@
 ---
 title: "How Much Revenue Your Slow Website Is Quietly Losing (And the 2-Second Rule)"
-description: "A slow website doesn't just annoy visitors — it bleeds revenue. Learn the conversion-decay rule, how to calculate your real monthly leak, and what a fix is worth for a Nigerian business."
+description: "A slow website doesn't just annoy visitors - it bleeds revenue. Learn the conversion-decay rule, how to calculate your real monthly leak, and what a fix is worth for a Nigerian business."
 date: 2026-08-20
 author: "RyderTech"
 slug: "slow-website-revenue-loss"
 category: "Web Performance"
 readTime: "8 min read"
-excerpt: "Every second past 2 seconds of load time quietly drains conversions. Here's how to calculate exactly what your slow site costs you each month — and what fixing it is worth."
+excerpt: "Every second past 2 seconds of load time quietly drains conversions. Here's how to calculate exactly what your slow site costs you each month - and what fixing it is worth."
 tags: ["web-performance", "conversion-rate", "nigeria", "core-web-vitals", "revenue"]
 image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop"
 views: 0

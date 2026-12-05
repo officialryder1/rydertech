@@ -6,7 +6,7 @@
         ArrowRight, CheckCircle, Star
     } from '@lucide/svelte';
 
-    // WhatsApp brand icon (not in this lucide version — inline SVG, same as WhatsAppFloat).
+    // WhatsApp brand icon (not in this lucide version - inline SVG, same as WhatsAppFloat).
     const WhatsAppIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="h-5 w-5 fill-current" aria-hidden="true"><path d="M16.02 3.2c-7.08 0-12.82 5.74-12.82 12.82 0 2.26.6 4.46 1.73 6.4L3.2 28.8l6.5-1.7a12.78 12.78 0 0 0 6.32 1.62h.01c7.07 0 12.81-5.74 12.81-12.82 0-3.42-1.33-6.64-3.75-9.06A12.74 12.74 0 0 0 16.02 3.2zm0 23.28h-.01a10.69 10.69 0 0 1-5.45-1.49l-.39-.23-3.86 1.01 1.03-3.76-.25-.39a10.65 10.65 0 0 1-1.63-5.66c0-5.92 4.82-10.74 10.75-10.74 2.87 0 5.57 1.12 7.6 3.15a10.68 10.68 0 0 1 3.15 7.6c0 5.92-4.82 10.74-10.74 10.74zm5.89-8.02c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.86-1.6-1.92-1.79-2.24-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.55-.73-.56-.19-.01-.4-.01-.62-.01a1.19 1.19 0 0 0-.86.4c-.3.32-1.13 1.1-1.13 2.69 0 1.58 1.16 3.11 1.32 3.33.16.21 2.27 3.47 5.5 4.86.77.33 1.37.53 1.84.68.77.25 1.48.21 2.03.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg>`;
     import { Button } from '$lib/components/ui/button';
     import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '$lib/components/ui/card';
@@ -36,7 +36,7 @@
     // WhatsApp is the reliable instant channel (confirmed working).
     const waPhone = '2349033147769';
     const waMessage = $derived(
-        `Hi Victor — I just tried your ${toolLabel} and want to talk about the fix. Can we do a quick 15-min scoping call?`
+        `Hi Victor - I just tried your ${toolLabel} and want to talk about the fix. Can we do a quick 15-min scoping call?`
     );
     const waUrl = $derived(`https://wa.me/${waPhone}?text=${encodeURIComponent(waMessage)}`);
 
@@ -163,7 +163,7 @@
 <svelte:head>
     <title>Book a Free Scoping Call - RyderTech</title>
     <link rel="canonical" href="https://www.rydertech.ng/contact" />
-    <meta name="description" content="Book a free 15-minute scoping call with RyderTech. Turn your ops drag, slow site, or event risk into a concrete build plan — WhatsApp reply in under 2 hours." />
+    <meta name="description" content="Book a free 15-minute scoping call with RyderTech. Turn your ops drag, slow site, or event risk into a concrete build plan - WhatsApp reply in under 2 hours." />
 </svelte:head>
 
 <div class="min-h-screen bg-background pt-32" transition:fade>
@@ -176,9 +176,9 @@
             </h1>
             <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
                 {#if tool}
-                    You ran the {toolLabel}. Book a call and we'll map the exact fix — no deck, just the numbers and a build quote.
+                    You ran the {toolLabel}. Book a call and we'll map the exact fix - no deck, just the numbers and a build quote.
                 {:else}
-                    Tell us where the drag is — manual processes, a slow site, or an event gate — and we'll scope the fix on a free 15-minute call.
+                    Tell us where the drag is - manual processes, a slow site, or an event gate - and we'll scope the fix on a free 15-minute call.
                 {/if}
             </p>
         </div>
@@ -223,7 +223,7 @@
                         <CardHeader>
                             <CardTitle class="text-2xl">Or Send Project Details</CardTitle>
                             <CardDescription>
-                                Prefer email? Fill this out and we'll get back within 24 hours — or WhatsApp us for an instant reply.
+                                Prefer email? Fill this out and we'll get back within 24 hours - or WhatsApp us for an instant reply.
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
@@ -232,7 +232,7 @@
                                     <CheckCircle class="w-16 h-16 text-green-500 mx-auto mb-4" />
                                     <h3 class="text-xl font-bold mb-2">Message Sent!</h3>
                                     <p class="text-muted-foreground mb-4">
-                                        Thanks — we'll reply within 24 hours. For a faster answer, WhatsApp Victor directly.
+                                        Thanks - we'll reply within 24 hours. For a faster answer, WhatsApp Victor directly.
                                     </p>
                                     <div class="flex flex-col sm:flex-row gap-3 justify-center">
                                         <a href={waUrl} target="_blank" rel="noopener noreferrer">

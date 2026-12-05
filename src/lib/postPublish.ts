@@ -9,7 +9,7 @@
  * therefore server-rendered (no `prerender = true`): a build-time gate would bake
  * the publish set into static HTML and every drip date would need a redeploy.
  *
- * Dates are compared as `YYYY-MM-DD` strings — lexicographic order on that shape is
+ * Dates are compared as `YYYY-MM-DD` strings - lexicographic order on that shape is
  * chronological order, and it avoids server-timezone drift (Vercel runs UTC, but a
  * `new Date(y, m, d)` comparison would silently depend on it).
  */

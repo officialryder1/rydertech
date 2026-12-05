@@ -33,7 +33,7 @@
           errorMsg = j.error ?? 'Could not start payment. Try again.';
           return;
         }
-        // Hosted redirect — immune to popup blockers, surfaces real errors.
+        // Hosted redirect - immune to popup blockers, surfaces real errors.
         window.location.href = j.authorization_url;
       })
       .catch(() => {
@@ -44,7 +44,7 @@
 </script>
 
 <svelte:head>
-  <title>Checkout — {data.course.title} | RyderTech</title>
+  <title>Checkout - {data.course.title} | RyderTech</title>
   <meta name="robots" content="noindex" />
 </svelte:head>
 

@@ -10,7 +10,7 @@
     {
       role: 'assistant',
       content:
-        "Hi! I'm Ryder, RyderTech's AI assistant. Ask me about our web, mobile, or AI services — or tell me what you're building and I'll point you the right way."
+        "Hi! I'm Ryder, RyderTech's AI assistant. Ask me about our web, mobile, or AI services - or tell me what you're building and I'll point you the right way."
     }
   ]);
   let input = $state('');
@@ -136,7 +136,7 @@
       <Brain class="h-5 w-5" />
       <div class="flex-1">
         <p class="text-sm font-semibold">Ryder · AI Assistant</p>
-        <p class="text-[11px] opacity-80">RyderTech — Web, Mobile & AI Studio</p>
+        <p class="text-[11px] opacity-80">RyderTech - Web, Mobile & AI Studio</p>
       </div>
       <button aria-label="Close" onclick={() => (open = false)} class="opacity-80 hover:opacity-100">
         <X class="h-4 w-4" />

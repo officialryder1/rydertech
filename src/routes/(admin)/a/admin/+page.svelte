@@ -226,7 +226,7 @@
   }
 
   function formatDate(dateStr) {
-    if (!dateStr) return '—';
+    if (!dateStr) return '-';
     return new Date(dateStr).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' });
   }
 
@@ -358,19 +358,19 @@
       // Templates matching internalNurture.ts
       const templates = {
         ops_drain: {
-          1: { subject: 'Your Ops Drain audit — the 1-line version', body: (n, u) => `Hi ${n},\n\nThanks for running the Ops Drain Calculator. The headline: you're losing hours every week to manual work that a simple workflow could handle.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${u}\n\nIn two days I'll send the 3 automations that recover the most staff time.\n\n— Victor, RyderTech` },
-          2: { subject: '3 automations that recover the most staff time', body: (n, u) => `Hi ${n},\n\nThe three workflows that consistently pay for themselves in month one:\n\n1. Invoicing & billing — webhook → PDF → auto-send. Kills monthly reconciliation.\n2. Client onboarding — self-serve forms → database → welcome sequence. No copy-paste.\n3. Reporting — scheduled job aggregates data → emails digest. Zero manual pulls.\n\nIf any of those are still human-powered in your shop, that's exactly what we'd automate first.\n\n— Victor, RyderTech` },
-          3: { subject: 'Worth a 15-minute scoping call?', body: (n, u) => `Hi ${n},\n\nI'll stop here. If the audit made you wince, the next step is a 15-minute scoping call — I'll show you what automating your top task actually looks like and what it costs.\n\nGrab a slot: https://www.rydertech.ng/contact\n\nIf the timing's off, just reply "later" and I'll check back next quarter.\n\n— Victor, RyderTech` }
+          1: { subject: 'Your Ops Drain audit - the 1-line version', body: (n, u) => `Hi ${n},\n\nThanks for running the Ops Drain Calculator. The headline: you're losing hours every week to manual work that a simple workflow could handle.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${u}\n\nIn two days I'll send the 3 automations that recover the most staff time.\n\n- Victor, RyderTech` },
+          2: { subject: '3 automations that recover the most staff time', body: (n, u) => `Hi ${n},\n\nThe three workflows that consistently pay for themselves in month one:\n\n1. Invoicing & billing - webhook → PDF → auto-send. Kills monthly reconciliation.\n2. Client onboarding - self-serve forms → database → welcome sequence. No copy-paste.\n3. Reporting - scheduled job aggregates data → emails digest. Zero manual pulls.\n\nIf any of those are still human-powered in your shop, that's exactly what we'd automate first.\n\n- Victor, RyderTech` },
+          3: { subject: 'Worth a 15-minute scoping call?', body: (n, u) => `Hi ${n},\n\nI'll stop here. If the audit made you wince, the next step is a 15-minute scoping call - I'll show you what automating your top task actually looks like and what it costs.\n\nGrab a slot: https://www.rydertech.ng/contact\n\nIf the timing's off, just reply "later" and I'll check back next quarter.\n\n- Victor, RyderTech` }
         },
         revleak: {
-          1: { subject: 'Your RevLeak audit — the 1-line version', body: (n, u) => `Hi ${n},\n\nThanks for running the RevLeak Auditor. The headline: your funnel has specific, measurable leaks — and each one is fixable.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${u}\n\nIn two days I'll send the 3 speed fixes that lift conversion fastest.\n\n— Victor, RyderTech` },
-          2: { subject: '3 speed fixes that lift conversion', body: (n, u) => `Hi ${n},\n\nThe three fixes that consistently lift funnel conversion:\n\n1. Above-the-fold clarity — headline + outcome + CTA in 3 seconds.\n2. Trust density — logos, outcomes, specifics near every ask.\n3. Friction removal — kill fields, auto-fill, one-click where possible.\n\nImplement those and your leak score drops 2-3 points. That's real revenue.\n\n— Victor, RyderTech` },
-          3: { subject: 'Worth a 15-minute CRO audit?', body: (n, u) => `Hi ${n},\n\nI'll stop here. If you want to close the leaks, the next step is a 15-minute CRO audit — I'll walk your live funnel, prioritize fixes, and quote the implementation.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n— Victor, RyderTech` }
+          1: { subject: 'Your RevLeak audit - the 1-line version', body: (n, u) => `Hi ${n},\n\nThanks for running the RevLeak Auditor. The headline: your funnel has specific, measurable leaks - and each one is fixable.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${u}\n\nIn two days I'll send the 3 speed fixes that lift conversion fastest.\n\n- Victor, RyderTech` },
+          2: { subject: '3 speed fixes that lift conversion', body: (n, u) => `Hi ${n},\n\nThe three fixes that consistently lift funnel conversion:\n\n1. Above-the-fold clarity - headline + outcome + CTA in 3 seconds.\n2. Trust density - logos, outcomes, specifics near every ask.\n3. Friction removal - kill fields, auto-fill, one-click where possible.\n\nImplement those and your leak score drops 2-3 points. That's real revenue.\n\n- Victor, RyderTech` },
+          3: { subject: 'Worth a 15-minute CRO audit?', body: (n, u) => `Hi ${n},\n\nI'll stop here. If you want to close the leaks, the next step is a 15-minute CRO audit - I'll walk your live funnel, prioritize fixes, and quote the implementation.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n- Victor, RyderTech` }
         },
         website_rater: {
-          1: { subject: 'Your Website Review — the 1-line version', body: (n, u) => `Hi ${n},\n\nThanks for running the Website Review. The headline: your site has specific, fixable gaps that are costing you leads and credibility every day.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${u}\n\nIn two days I'll send the 3 quick wins that move the needle fastest.\n\n— Victor, RyderTech` },
-          2: { subject: '3 quick wins for a higher-converting site', body: (n, u) => `Hi ${n},\n\nThe three fixes that consistently lift conversion for sites like yours:\n\n1. Above-the-fold clarity — headline + subhead + CTA in the first 3 seconds.\n2. Trust signals — logos, testimonials, concrete outcomes near every ask.\n3. Friction removal — kill fields, auto-fill, one-click actions where possible.\n\nImplement those and your score jumps 2-3 points. That's real revenue.\n\n— Victor, RyderTech` },
-          3: { subject: 'Worth a 15-minute CRO audit?', body: (n, u) => `Hi ${n},\n\nI'll stop here. If the review showed gaps you want to close, the next step is a 15-minute CRO audit — I'll walk your live site, prioritize the fixes, and quote the implementation.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n— Victor, RyderTech` }
+          1: { subject: 'Your Website Review - the 1-line version', body: (n, u) => `Hi ${n},\n\nThanks for running the Website Review. The headline: your site has specific, fixable gaps that are costing you leads and credibility every day.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${u}\n\nIn two days I'll send the 3 quick wins that move the needle fastest.\n\n- Victor, RyderTech` },
+          2: { subject: '3 quick wins for a higher-converting site', body: (n, u) => `Hi ${n},\n\nThe three fixes that consistently lift conversion for sites like yours:\n\n1. Above-the-fold clarity - headline + subhead + CTA in the first 3 seconds.\n2. Trust signals - logos, testimonials, concrete outcomes near every ask.\n3. Friction removal - kill fields, auto-fill, one-click actions where possible.\n\nImplement those and your score jumps 2-3 points. That's real revenue.\n\n- Victor, RyderTech` },
+          3: { subject: 'Worth a 15-minute CRO audit?', body: (n, u) => `Hi ${n},\n\nI'll stop here. If the review showed gaps you want to close, the next step is a 15-minute CRO audit - I'll walk your live site, prioritize the fixes, and quote the implementation.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n- Victor, RyderTech` }
         }
       };
     
@@ -392,7 +392,7 @@
   </script>
 
 <svelte:head>
-  <title>Admin Dashboard — RyderTech</title>
+  <title>Admin Dashboard - RyderTech</title>
   <meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -630,7 +630,7 @@
                                 <div class="font-medium text-gray-900">{lead.name}</div>
                                 <div class="text-sm text-gray-500">{lead.email}</div>
                               </td>
-                              <td class="px-4 py-3 text-sm">{lead.company || '—'}</td>
+                              <td class="px-4 py-3 text-sm">{lead.company || '-'}</td>
                               <td class="px-4 py-3 text-center">
                                 <span class="inline-flex w-10 h-10 rounded-full items-center justify-center text-sm font-bold bg-red-100 text-red-700">{lead.lead_score}</span>
                               </td>
@@ -698,7 +698,7 @@
         <div class="space-y-6">
           <div>
             <h2 class="text-2xl font-bold text-gray-900">FindingsNg Segment</h2>
-            <p class="text-gray-600 mt-1">Subscribers tagged <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">lead_tags @> ['findingsng']</code> — pricing-intel opt-ins from ops-drain leads.</p>
+            <p class="text-gray-600 mt-1">Subscribers tagged <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">lead_tags @> ['findingsng']</code> - pricing-intel opt-ins from ops-drain leads.</p>
           </div>
 
           <!-- Top Stats Row -->
@@ -774,8 +774,8 @@
                     {#each findingsng.subs as sub}
                       <tr class="hover:bg-gray-50">
                         <td class="px-6 py-4 text-sm text-gray-900">{sub.email}</td>
-                        <td class="px-6 py-4"><Badge variant="outline">{sub.source || sub.lead_source || '—'}</Badge></td>
-                        <td class="px-6 py-4 text-center">{#if sub.lead_score != null}<span class="font-medium">{sub.lead_score}</span>{:else}<span class="text-gray-400">—</span>{/if}</td>
+                        <td class="px-6 py-4"><Badge variant="outline">{sub.source || sub.lead_source || '-'}</Badge></td>
+                        <td class="px-6 py-4 text-center">{#if sub.lead_score != null}<span class="font-medium">{sub.lead_score}</span>{:else}<span class="text-gray-400">-</span>{/if}</td>
                         <td class="px-6 py-4"><Badge class={segmentColors[sub.lead_segment] || segmentColors.cold}>{segmentIcons[sub.lead_segment] || '📋'} {sub.lead_segment || 'cold'}</Badge></td>
                         <td class="px-6 py-4 text-sm text-gray-500">{formatDate(sub.subscribed_at)}</td>
                       </tr>
@@ -861,11 +861,11 @@
                   <tbody class="bg-white divide-y divide-gray-200">
                     {#each vendorData.tiers as tier}
                       <tr class="hover:bg-gray-50">
-                        <td class="px-6 py-4 font-medium text-gray-900">{tier.vendors?.name || '—'}</td>
+                        <td class="px-6 py-4 font-medium text-gray-900">{tier.vendors?.name || '-'}</td>
                         <td class="px-6 py-4 text-sm text-gray-900">{tier.plan_name}</td>
                         <td class="px-6 py-4 text-sm">{formatPrice(tier)}</td>
                         <td class="px-6 py-4 text-sm text-gray-600">{tier.billing_unit}</td>
-                        <td class="px-6 py-4 text-sm">{tier.unit_limit ?? '—'}</td>
+                        <td class="px-6 py-4 text-sm">{tier.unit_limit ?? '-'}</td>
                         <td class="px-6 py-4">
                           {#if tier.is_verified}
                             <Badge class={verifiedBadge}>
@@ -879,7 +879,7 @@
                           {#if tier.source_url}
                             <a href={tier.source_url} target="_blank" rel="noopener" class="text-[var(--primary)] hover:underline flex items-center gap-1">Link <ExternalLink class="w-3 h-3" /></a>
                           {:else}
-                            <span class="text-gray-400">—</span>
+                            <span class="text-gray-400">-</span>
                           {/if}
                         </td>
                       </tr>
@@ -924,14 +924,14 @@
                               {/each}
                             </div>
                           {:else}
-                            <span class="text-gray-400">—</span>
+                            <span class="text-gray-400">-</span>
                           {/if}
                         </td>
                         <td class="px-6 py-4 text-sm">
                           {#if b.source_url}
                             <a href={b.source_url} target="_blank" rel="noopener" class="text-[var(--primary)] hover:underline flex items-center gap-1">Link <ExternalLink class="w-3 h-3" /></a>
                           {:else}
-                            <span class="text-gray-400">—</span>
+                            <span class="text-gray-400">-</span>
                           {/if}
                         </td>
                       </tr>
@@ -1014,7 +1014,7 @@
                     {#each getFilteredSubmissions() as submission}
                       <tr class="hover:bg-gray-50">
                         <td class="px-6 py-4"><div class="font-medium text-gray-900">{submission.name}</div><div class="text-sm text-gray-500">{submission.email}</div></td>
-                        <td class="px-6 py-4 text-sm">{submission.company || '—'}</td>
+                        <td class="px-6 py-4 text-sm">{submission.company || '-'}</td>
                         <td class="px-6 py-4 text-center"><span class={`inline-flex w-10 h-10 rounded-full items-center justify-center text-sm font-bold ${submission.lead_score >= 70 ? 'bg-red-100 text-red-700' : submission.lead_score >= 40 ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-700'}`}>{submission.lead_score}</span></td>
                         <td class="px-6 py-4"><Badge class={segmentColors[submission.lead_segment] || segmentColors.cold}>{segmentIcons[submission.lead_segment] || '📋'} {submission.lead_segment}</Badge></td>
                         <td class="px-6 py-4"><Badge class={getStatusColor(submission.status)}>{submission.status}</Badge></td>
@@ -1075,7 +1075,7 @@
                       <tr class="hover:bg-gray-50">
                         <td class="px-6 py-4 text-sm">{lead.email}</td>
                         <td class="px-6 py-4"><Badge variant="outline">{lead.source || lead.lead_source}</Badge></td>
-                        <td class="px-6 py-4 text-sm">{lead.company || '—'}</td>
+                        <td class="px-6 py-4 text-sm">{lead.company || '-'}</td>
                         <td class="px-6 py-4 text-sm text-gray-500">{formatDate(lead.subscribed_at)}</td>
                       </tr>
                     {:else}
@@ -1118,8 +1118,8 @@
                     {#each getFilteredNewsletters() as sub}
                       <tr class="hover:bg-gray-50">
                         <td class="px-6 py-4 text-sm font-medium">{sub.email}</td>
-                        <td class="px-6 py-4 text-sm">{sub.source || sub.lead_source || '—'}</td>
-                        <td class="px-6 py-4 text-center">{#if sub.lead_score != null}<span class={`inline-flex w-10 h-10 rounded-full items-center justify-center text-sm font-bold ${sub.lead_score >= 70 ? 'bg-red-100 text-red-700' : sub.lead_score >= 40 ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-700'}`}>{sub.lead_score}</span>{:else}<span class="text-gray-400">—</span>{/if}</td>
+                        <td class="px-6 py-4 text-sm">{sub.source || sub.lead_source || '-'}</td>
+                        <td class="px-6 py-4 text-center">{#if sub.lead_score != null}<span class={`inline-flex w-10 h-10 rounded-full items-center justify-center text-sm font-bold ${sub.lead_score >= 70 ? 'bg-red-100 text-red-700' : sub.lead_score >= 40 ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-700'}`}>{sub.lead_score}</span>{:else}<span class="text-gray-400">-</span>{/if}</td>
                         <td class="px-6 py-4"><Badge class={segmentColors[sub.lead_segment] || segmentColors.cold}>{segmentIcons[sub.lead_segment] || '📋'} {sub.lead_segment || 'cold'}</Badge></td>
                         <td class="px-6 py-4 text-sm text-gray-500">{formatDate(sub.subscribed_at)}</td>
                       </tr>
@@ -1215,7 +1215,7 @@
                                         {touch.leadScore}
                                       </span>
                                     {:else}
-                                      <span class="text-gray-400">—</span>
+                                      <span class="text-gray-400">-</span>
                                     {/if}
                                   </td>
                                   <td class="px-6 py-4">
@@ -1225,7 +1225,7 @@
                                   </td>
                                 </tr>
                               {:else}
-                                <tr><td colspan="6" class="px-6 py-8 text-center text-gray-500">No touches due — all caught up!</td></tr>
+                                <tr><td colspan="6" class="px-6 py-8 text-center text-gray-500">No touches due - all caught up!</td></tr>
                               {/each}
                             </tbody>
                           </table>
@@ -1275,7 +1275,7 @@
                                     {:else if lead.nextTouch}
                                       <span class="text-sm font-medium text-blue-600">Touch {lead.nextTouch} ({lead.daysSinceCapture}d)</span>
                                     {:else}
-                                      <span class="text-gray-400">—</span>
+                                      <span class="text-gray-400">-</span>
                                     {/if}
                                   </td>
                                   <td class="px-6 py-4 text-sm text-gray-500">{formatDate(lead.capturedAt)}</td>
@@ -1293,7 +1293,7 @@
                                   </td>
                                 </tr>
                               {:else}
-                                <tr><td colspan="7" class="px-6 py-8 text-center text-gray-500">No leads enrolled yet — run a sync to enroll recent leads</td></tr>
+                                <tr><td colspan="7" class="px-6 py-8 text-center text-gray-500">No leads enrolled yet - run a sync to enroll recent leads</td></tr>
                               {/each}
                             </tbody>
                           </table>
@@ -1306,7 +1306,7 @@
                       <div class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
                         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
                           <div class="flex justify-between items-center mb-6">
-                            <h2 class="text-xl font-bold">Touch Preview — {previewTouchData.tool} • Touch {previewTouchData.touch}</h2>
+                            <h2 class="text-xl font-bold">Touch Preview - {previewTouchData.tool} • Touch {previewTouchData.touch}</h2>
                             <button onclick={() => previewTouchData = null} class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200"><X class="w-5 h-5" /></button>
                           </div>
                           <div class="space-y-4">
@@ -1371,10 +1371,10 @@
               <Card><CardContent class="space-y-2">
                 <div><span class="text-gray-600">Name:</span> <span class="font-medium">{selectedLead.name}</span></div>
                 <div><span class="text-gray-600">Email:</span> <span class="font-medium">{selectedLead.email}</span></div>
-                <div><span class="text-gray-600">Company:</span> <span class="font-medium">{selectedLead.company || '—'}</span></div>
+                <div><span class="text-gray-600">Company:</span> <span class="font-medium">{selectedLead.company || '-'}</span></div>
               </CardContent></Card>
               <Card><CardContent class="space-y-2">
-                <div><span class="text-gray-600">Budget:</span> <span class="font-medium">{selectedLead.budget || '—'}</span></div>
+                <div><span class="text-gray-600">Budget:</span> <span class="font-medium">{selectedLead.budget || '-'}</span></div>
                 <div><span class="text-gray-600">Status:</span> <Badge class={getStatusColor(selectedLead.status)}>{selectedLead.status}</Badge></div>
                 <div><span class="text-gray-600">Source:</span> <span class="font-medium">{selectedLead.lead_source || 'contact'}</span></div>
               </CardContent></Card>

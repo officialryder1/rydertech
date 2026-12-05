@@ -116,7 +116,7 @@
 
 	function summaryText() {
 		return [
-			`Business: ${businessName || '(not named)'} — ${category} in ${city}`,
+			`Business: ${businessName || '(not named)'} - ${category} in ${city}`,
 			`Local visibility score: ${result.score}/100 (${result.findability})`,
 			`Est. local searches / month: ${result.estMonthlySearches.toLocaleString()}`,
 			`Est. customers lost / month: ${result.estMissed.toLocaleString()}`,
@@ -139,7 +139,7 @@
 		}
 		isSubmitting = true;
 		try {
-			// Always unlock — a delivery failure must never block the prospect.
+			// Always unlock - a delivery failure must never block the prospect.
 			unlocked = true;
 			try {
 				localStorage.setItem('rydertech_visibility_email', email);
@@ -187,9 +187,9 @@
 
 <SEOMeta
 	data={{
-		title: 'Local Visibility Audit — Is Your Business Findable on Google? | RyderTech',
+		title: 'Local Visibility Audit - Is Your Business Findable on Google? | RyderTech',
 		description:
-			'Score how findable your business is on Google Maps and local search. Free 60-second audit shows the customers and revenue you lose to poor local visibility — no signup required.',
+			'Score how findable your business is on Google Maps and local search. Free 60-second audit shows the customers and revenue you lose to poor local visibility - no signup required.',
 		canonical: 'https://www.rydertech.ng/labs/visibility'
 	}}
 />
@@ -450,7 +450,7 @@
 						{#if !unlocked}
 							<h3 class="text-lg font-semibold">Get your fix plan</h3>
 							<p class="mt-1.5 text-sm text-muted-foreground">
-								We'll send the scoped fix for your exact visibility profile — the website, the
+								We'll send the scoped fix for your exact visibility profile - the website, the
 								Google Business Profile setup, and the local SEO that brings customers in.
 							</p>
 							<form onsubmit={handleSubmit} class="mt-4 space-y-3">

@@ -1,12 +1,12 @@
 ---
 title: "WhatsApp AI Assistant for Nigerian Businesses: A Practical 2026 Setup Guide"
-description: "How to build a WhatsApp AI assistant in Nigeria — FAQ bots, order status, bookings, and Paystack payments. Steps, pricing, and mistakes to avoid."
+description: "How to build a WhatsApp AI assistant in Nigeria - FAQ bots, order status, bookings, and Paystack payments. Steps, pricing, and mistakes to avoid."
 date: 2026-08-22
 author: "RyderTech"
 slug: "whatsapp-ai-assistant-nigeria"
 category: "AI & ML"
 readTime: "7 min read"
-excerpt: "How to build a WhatsApp AI assistant in Nigeria — FAQ bots, order status, bookings, and Paystack payments. Steps, pricing, and mistakes to avoid."
+excerpt: "How to build a WhatsApp AI assistant in Nigeria - FAQ bots, order status, bookings, and Paystack payments. Steps, pricing, and mistakes to avoid."
 tags: ["whatsapp", "ai-assistant", "llm", "nigeria", "chatbot"]
 image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=1000&auto=format&fit=crop"
 views: 0

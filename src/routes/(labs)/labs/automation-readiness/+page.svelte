@@ -162,13 +162,13 @@ function getReport() {
 		heroTone: result.severity === 'critical' || result.severity === 'high' ? 'bad' as const : 'neutral' as const,
 		verdict:
 			result.paybackMonths === null
-				? 'Automation does not yet pay back at this saving rate — but the recovered time is real.'
+				? 'Automation does not yet pay back at this saving rate - but the recovered time is real.'
 				: `Automation pays for itself in ${result.paybackMonths} months at ${result.firstYearRoiPct}% first-year ROI.`,
 		rows: [
 			{ label: 'Staff-days lost / year', value: `${Math.round(result.recoverableAnnualHours / 8).toLocaleString()} days`, tone: 'bad' as const },
 			{ label: 'Recoverable cost / year', value: money(result.recoverableAnnualCost), tone: 'good' as const },
 			{ label: 'Net annual saving', value: money(result.netAnnualSaving), tone: 'good' as const },
-			{ label: 'Payback period', value: result.paybackMonths === null ? '—' : `${result.paybackMonths} mo`, tone: 'neutral' as const },
+			{ label: 'Payback period', value: result.paybackMonths === null ? '-' : `${result.paybackMonths} mo`, tone: 'neutral' as const },
 			{ label: 'Lead score', value: `${leadScoreResult.points}/100 (${leadScoreResult.tier})`, tone: leadScoreResult.tier === 'hot' ? 'good' as const : leadScoreResult.tier === 'warm' ? 'neutral' as const : 'bad' as const }
 		],
 		recommendations: [
@@ -345,7 +345,7 @@ const tierColors: Record<string, string> = {
 
 <SEOMeta
 	data={{
-		title: 'Automation Readiness Diagnostic — Find Your Highest-ROI Workflows | RyderTech',
+		title: 'Automation Readiness Diagnostic - Find Your Highest-ROI Workflows | RyderTech',
 		description: 'Free diagnostic: map your manual processes, calculate automation ROI, get a prioritized Nigerian-cost roadmap. No signup to calculate. Instant results.',
 		canonical: 'https://www.rydertech.ng/labs/automation-readiness'
 	}}
@@ -488,7 +488,7 @@ const tierColors: Record<string, string> = {
 								Your manual tasks
 							</CardTitle>
 							<CardDescription>
-								Browse common Nigerian SMB workflows by category. Click to add — adjust numbers to match your reality.
+								Browse common Nigerian SMB workflows by category. Click to add - adjust numbers to match your reality.
 							</CardDescription>
 						</CardHeader>
 						<CardContent class="space-y-4">
@@ -687,7 +687,7 @@ const tierColors: Record<string, string> = {
 								</div>
 								<div>
 									<p class="font-medium">2. See the math</p>
-									<p>Annual cost, recoverable hours, payback, ROI — instantly.</p>
+									<p>Annual cost, recoverable hours, payback, ROI - instantly.</p>
 								</div>
 							</div>
 							<div class="flex gap-3">
@@ -721,7 +721,7 @@ const tierColors: Record<string, string> = {
 			<header class="mb-10 max-w-3xl" id="results">
 				<Badge variant="secondary" class="mb-3">Your Automation Roadmap</Badge>
 				<h1 class="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-					Here's what automation should touch first — ranked by ROI.
+					Here's what automation should touch first - ranked by ROI.
 				</h1>
 				<p class="mt-4 text-lg text-muted-foreground">
 					Based on your inputs, these are the highest-impact workflows to automate, with Nigerian build costs.
@@ -775,7 +775,7 @@ const tierColors: Record<string, string> = {
 								</div>
 								<div class="flex justify-between">
 									<dt class="text-muted-foreground">Top priority</dt>
-									<dd class="font-medium text-primary">{result.tasks.filter(t => t.recoverableCost > 0).sort((a, b) => b.recoverableCost - a.recoverableCost)[0]?.label || '—'}</dd>
+									<dd class="font-medium text-primary">{result.tasks.filter(t => t.recoverableCost > 0).sort((a, b) => b.recoverableCost - a.recoverableCost)[0]?.label || '-'}</dd>
 								</div>
 							</dl>
 						</CardContent>
@@ -856,7 +856,7 @@ const tierColors: Record<string, string> = {
 							<span>At this budget the automation costs more than it saves. Reduce scope or run cost.</span>
 						{:else}
 							<AlertTriangle class="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
-							<span>Payback is {result.paybackMonths} months — long. Trim scope or target higher-volume tasks first.</span>
+							<span>Payback is {result.paybackMonths} months - long. Trim scope or target higher-volume tasks first.</span>
 						{/if}
 					</div>
 				</section>
@@ -868,7 +868,7 @@ const tierColors: Record<string, string> = {
 							{#if !unlocked}
 								<h3 class="text-lg font-semibold">Get the full automation blueprint</h3>
 								<p class="mt-1.5 text-sm text-muted-foreground">
-									We'll email you the scoped build plan for your exact tasks — the systems, the
+									We'll email you the scoped build plan for your exact tasks - the systems, the
 									sequence, Nigerian vendor benchmarks, and what each phase costs.
 								</p>
 								<form onsubmit={handleSubmit} class="mt-4 space-y-3">
@@ -907,7 +907,7 @@ const tierColors: Record<string, string> = {
 								<div class="space-y-4">
 									<h3 class="flex items-center gap-2 text-lg font-semibold text-primary">
 										<CheckCircle2 class="h-5 w-5" />
-										Blueprint sent — check your inbox
+										Blueprint sent - check your inbox
 									</h3>
 									<ul class="space-y-3">
 										{#each stack.slice(0, 3) as item}

@@ -2,7 +2,7 @@
  * Event Access Risk Engine
  * Converts guest-check-in inputs into gate bottleneck time, gatecrash exposure,
  * staffing-cost delta, and the Veripasshub-shaped remediation.
- * Pure functions — no DOM, no network. Reuses opsDrain's formatMoney for output.
+ * Pure functions - no DOM, no network. Reuses opsDrain's formatMoney for output.
  */
 
 export type CheckInMethod = 'manual' | 'spreadsheet' | 'qr';
@@ -131,19 +131,19 @@ export function computeEventRisk(input: EngineInput): EngineResult {
 
 	const verdict =
 		severity === 'critical'
-			? 'Critical. Your gate will fail in public — long queues and a porous perimeter.'
+			? 'Critical. Your gate will fail in public - long queues and a porous perimeter.'
 			: severity === 'high'
 				? 'High risk. Expect visible queues and meaningful gatecrash exposure.'
 				: severity === 'moderate'
 					? 'Moderate friction. Guests feel the wait; a percentage walk in free.'
-					: 'Currently manageable — but QR removes the remaining drag and exposure.';
+					: 'Currently manageable - but QR removes the remaining drag and exposure.';
 
 	const enhancements = [
-		'Digital guest list with QR invitations — each invite signed, single-use, scanned in <1s at the gate.',
-		'Real-time gate dashboard — live headcount, check-in rate, and alerting the moment a gate backs up.',
-		'Pre-event self check-in / invite validation — guests confirm attendance, cutting gate friction by up to 40%.',
-		'Tiered access (VIP / GA / staff) encoded in the QR — no list-scanning, no disputes at the door.',
-		'Offline-capable scanner — gates keep working even if the venue network drops.'
+		'Digital guest list with QR invitations - each invite signed, single-use, scanned in <1s at the gate.',
+		'Real-time gate dashboard - live headcount, check-in rate, and alerting the moment a gate backs up.',
+		'Pre-event self check-in / invite validation - guests confirm attendance, cutting gate friction by up to 40%.',
+		'Tiered access (VIP / GA / staff) encoded in the QR - no list-scanning, no disputes at the door.',
+		'Offline-capable scanner - gates keep working even if the venue network drops.'
 	];
 
 	return {

@@ -1,12 +1,12 @@
 ---
 title: "Property Chatbot Demo: How Abuja Real Estate Agents Can Capture 24/7 Leads Without a Call Centre"
-description: "Stop losing leads after 6pm. Our 7-step property chatbot captures visitor contact details and inspection requests 24/7 — try the demo and see how it works for your listings."
+description: "Stop losing leads after 6pm. Our 7-step property chatbot captures visitor contact details and inspection requests 24/7 - try the demo and see how it works for your listings."
 date: 2026-10-28
 author: "RyderTech"
 slug: "property-chatbot-lead-capture-demo"
 category: "AI Agents"
 readTime: "4 min read"
-excerpt: "Stop losing leads after 6pm. Our 7-step property chatbot captures visitor contact details and inspection requests 24/7 — try the demo and see how it works for your listings."
+excerpt: "Stop losing leads after 6pm. Our 7-step property chatbot captures visitor contact details and inspection requests 24/7 - try the demo and see how it works for your listings."
 tags: ["property-chatbot", "lead-capture", "abudja", "real-estate", "ai-agent", "demo-tool"]
 image: "https://images.unsplash.com/photo-1560518866-6f5d2a5d0c0a?q=80&w=1000&auto=format&fit=crop"
 views: 0

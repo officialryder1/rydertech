@@ -17,7 +17,7 @@
             filter: 'Web Apps',
             category: 'Web & E-Commerce',
             tagline: 'Multi-vendor marketplace engine',
-            summary: 'A high-scale marketplace where hundreds of vendors sell from one storefront — vendor dashboards, commissions, and a frictionless checkout.',
+            summary: 'A high-scale marketplace where hundreds of vendors sell from one storefront - vendor dashboards, commissions, and a frictionless checkout.',
             image: FindsNg,
             metrics: [
                 { value: 'Multi-tenant', label: 'Vendor architecture' },
@@ -34,7 +34,7 @@
             filter: 'Mobile Apps',
             category: 'Mobile & Fintech',
             tagline: 'Secure banking & transactions app',
-            summary: 'A secure mobile banking experience with biometric auth and real-time transactions — built for trust and speed.',
+            summary: 'A secure mobile banking experience with biometric auth and real-time transactions - built for trust and speed.',
             image: '/image/ryderx.png',
             metrics: [
                 { value: 'Biometric', label: 'Auth layer' },
@@ -51,7 +51,7 @@
             filter: 'Custom Software',
             category: 'Custom Software',
             tagline: 'Booking & table management',
-            summary: 'An end-to-end reservation and operations system — live table management, order tracking, and a polished guest booking flow.',
+            summary: 'An end-to-end reservation and operations system - live table management, order tracking, and a polished guest booking flow.',
             image: KingCourt,
             metrics: [
                 { value: 'Live', label: 'Table grid' },
@@ -68,7 +68,7 @@
             filter: 'Mobile Apps',
             category: 'Mobile & PWA',
             tagline: 'Personal finance, simplified',
-            summary: 'A personal-finance PWA with expense tracking, budgets, and insights — installable like a native app, usable offline.',
+            summary: 'A personal-finance PWA with expense tracking, budgets, and insights - installable like a native app, usable offline.',
             image: '/flow.png',
             metrics: [
                 { value: 'PWA', label: 'Installable' },
@@ -202,7 +202,7 @@
         'Enterprise Software': Building2
     };
 
-    // Scroll-reveal action — uses INLINE styles (not a CSS class) so the element
+    // Scroll-reveal action - uses INLINE styles (not a CSS class) so the element
     // can never get stuck hidden. Once revealed we set opacity:1 and never reset it;
     // inline styles also beat any stylesheet rule, so there's no specificity race.
     function reveal(node) {
@@ -237,12 +237,12 @@
 </script>
 
 <svelte:head>
-    <title>Our Work — RyderTech Case Studies | Web, Mobile & AI Builds</title>
+    <title>Our Work - RyderTech Case Studies | Web, Mobile & AI Builds</title>
     <link rel="canonical" href="https://www.rydertech.ng/work" />
-    <meta name="description" content="Real RyderTech case studies: marketplaces, fintech apps, booking systems, and AI platforms we've shipped for clients across Nigeria and beyond. See the results — then build yours." />
+    <meta name="description" content="Real RyderTech case studies: marketplaces, fintech apps, booking systems, and AI platforms we've shipped for clients across Nigeria and beyond. See the results - then build yours." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Our Work — RyderTech Case Studies" />
-    <meta property="og:description" content="Marketplaces, fintech apps, booking systems, and AI platforms we've shipped. See what we built — and what it did for our clients." />
+    <meta property="og:title" content="Our Work - RyderTech Case Studies" />
+    <meta property="og:description" content="Marketplaces, fintech apps, booking systems, and AI platforms we've shipped. See what we built - and what it did for our clients." />
     <meta property="og:url" content="https://www.rydertech.ng/work" />
     <meta name="twitter:card" content="summary_large_image" />
     {@html `<script type="application/ld+json">${JSON.stringify({
@@ -273,7 +273,7 @@
             </h1>
 
             <p class="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mt-6 leading-relaxed">
-                See what we've built for founders and enterprises — and exactly what it did for their business.
+                See what we've built for founders and enterprises - and exactly what it did for their business.
                 <span class="text-gray-900 font-semibold">Then let's build yours.</span>
             </p>
 
@@ -454,7 +454,7 @@
             </div>
 
             {#if visible.length === 0}
-                <p class="text-center text-gray-500 py-12">No builds in this category yet — but we're shipping daily. <a href="/contact" class="text-[var(--primary)] font-semibold">Tell us what you need.</a></p>
+                <p class="text-center text-gray-500 py-12">No builds in this category yet - but we're shipping daily. <a href="/contact" class="text-[var(--primary)] font-semibold">Tell us what you need.</a></p>
             {/if}
         </div>
     </section>
@@ -478,7 +478,7 @@
         <div class="container mx-auto max-w-4xl text-center relative z-10 text-white" in:fade={{ duration: 500 }}>
             <h2 class="text-3xl md:text-5xl font-black mb-5">Your project could be our next case study.</h2>
             <p class="text-xl opacity-90 max-w-2xl mx-auto mb-10">
-                Tell us what you're building. We'll show you exactly how we'd ship it — with the same obsession for results our clients rave about.
+                Tell us what you're building. We'll show you exactly how we'd ship it - with the same obsession for results our clients rave about.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button href="/contact" size="lg" variant="secondary" class="text-base font-bold">

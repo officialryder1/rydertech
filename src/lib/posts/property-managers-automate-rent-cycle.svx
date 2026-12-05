@@ -1,6 +1,6 @@
 ---
 title: "Property Managers: Automate the Rent Cycle (and Stop Chasing Payments)"
-description: "WhatsApp triage, inspection scheduling, rent reconciliation, listing syndication — the property management loop repeats every month. Here's how to automate it and price the payback."
+description: "WhatsApp triage, inspection scheduling, rent reconciliation, listing syndication - the property management loop repeats every month. Here's how to automate it and price the payback."
 date: "2026-10-23"
 author: "Victor, RyderTech"
 slug: "property-managers-automate-rent-cycle"

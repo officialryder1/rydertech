@@ -4,7 +4,7 @@
 	import Breadcrumbs from '$lib/components/seo/Breadcrumbs.svelte';
 	import FAQSchema from '$lib/components/seo/FAQSchema.svelte';
 
-	const title = 'Abuja Web Development & Software Agency — RyderTech';
+	const title = 'Abuja Web Development & Software Agency - RyderTech';
 	const description = 'RyderTech is a leading Abuja web development agency and software agency. We build fast, conversion-focused websites, web apps, and AI automation for businesses in Abuja, Nigeria.';
 	const canonical = 'https://www.rydertech.ng/locations/abuja-web-design';
 	const keywords = 'Abuja web development agency, software agency Abuja, web development agency Abuja, software development agency Abuja, Abuja web developers, Abuja software developers, custom software Abuja, web design Abuja, AI automation Abuja, mobile app development Abuja';
@@ -77,8 +77,8 @@
       answer: 'A small business website from an Abuja web development agency usually starts around ₦250,000–₦550,000. E-commerce and custom web apps range from ₦500,000 to ₦1,500,000+. Use our free Website Cost Estimator for a tailored range.'
     },
     {
-      question: 'Do you build more than websites — can you build custom software?',
-      answer: 'Yes. RyderTech is both a web design company and a software development agency in Abuja. We build custom web apps, mobile apps, AI chatbots, and back-office automation — not just brochure sites.'
+      question: 'Do you build more than websites - can you build custom software?',
+      answer: 'Yes. RyderTech is both a web design company and a software development agency in Abuja. We build custom web apps, mobile apps, AI chatbots, and back-office automation - not just brochure sites.'
     },
     {
       question: 'How long does it take to build a website in Abuja?',
@@ -86,7 +86,7 @@
     },
     {
       question: 'Do you offer local SEO so Abuja customers can find me?',
-      answer: 'Yes. As an Abuja-based software agency we optimise every build for local search — structured data, Google Business Profile setup, and on-page SEO — so customers searching "web development agency Abuja" can find you.'
+      answer: 'Yes. As an Abuja-based software agency we optimise every build for local search - structured data, Google Business Profile setup, and on-page SEO - so customers searching "web development agency Abuja" can find you.'
     }
   ];
 </script>
@@ -110,15 +110,15 @@
 
 		<aside class="rounded-lg border p-5 bg-white/50">
 			<h3 class="font-semibold">Local to Abuja?</h3>
-			<p class="text-sm text-muted-foreground mt-2">We're based in Abuja (Jabi Lake Mall) and work with clients across Nigeria — onsite meetings available by appointment.</p>
+			<p class="text-sm text-muted-foreground mt-2">We're based in Abuja (Jabi Lake Mall) and work with clients across Nigeria - onsite meetings available by appointment.</p>
 			<dl class="mt-4 space-y-2 text-sm">
 				<div>
 					<dt class="font-medium">Typical project</dt>
-					<dd>Small business site: ₦250,000 — ₦550,000</dd>
+					<dd>Small business site: ₦250,000 - ₦550,000</dd>
 				</div>
 				<div>
 					<dt class="font-medium">E-commerce</dt>
-					<dd>From ₦500,000 — ₦1,500,000+</dd>
+					<dd>From ₦500,000 - ₦1,500,000+</dd>
 				</div>
 				<div>
 					<dt class="font-medium">Custom software / web app</dt>
@@ -149,9 +149,9 @@
 			<h3 class="text-xl font-semibold">Free tools to plan your project</h3>
 			<p class="text-muted-foreground">Before you talk to any web development agency in Abuja, estimate your budget and check your current visibility:</p>
 			<ul class="list-disc ml-5 space-y-2">
-				<li><a class="text-primary underline" href="/labs/cost-estimator">Website Cost Estimator</a> — get a tailored build range in minutes.</li>
-				<li><a class="text-primary underline" href="/labs/visibility">Local Visibility Audit</a> — see how findable your business is on Google in Abuja.</li>
-				<li><a class="text-primary underline" href="/labs/revleak">RevLeak Auditor</a> — calculate revenue lost to a slow website.</li>
+				<li><a class="text-primary underline" href="/labs/cost-estimator">Website Cost Estimator</a> - get a tailored build range in minutes.</li>
+				<li><a class="text-primary underline" href="/labs/visibility">Local Visibility Audit</a> - see how findable your business is on Google in Abuja.</li>
+				<li><a class="text-primary underline" href="/labs/revleak">RevLeak Auditor</a> - calculate revenue lost to a slow website.</li>
 			</ul>
 
 			<h3 class="text-xl font-semibold">Quick case studies</h3>

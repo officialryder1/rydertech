@@ -180,7 +180,7 @@
 
 <SEOMeta
 	data={{
-		title: 'AI Search Readiness Audit — Are You Cited by ChatGPT & Google AI? | RyderTech',
+		title: 'AI Search Readiness Audit - Are You Cited by ChatGPT & Google AI? | RyderTech',
 		description:
 			'Score how ready your business is to be quoted by AI answer engines (Google AI Overviews, ChatGPT, Gemini). Free 60-second AEO audit shows the customers you miss when AI names a competitor instead.',
 		canonical: 'https://www.rydertech.ng/labs/aeo-readiness'
@@ -200,12 +200,12 @@
 		<header class="mb-10 max-w-3xl">
 			<Badge variant="secondary" class="mb-3">Answer Engine Optimization (AEO)</Badge>
 			<h1 class="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-				When customers ask AI for a business like yours — does it name you?
+				When customers ask AI for a business like yours - does it name you?
 			</h1>
 			<p class="mt-4 text-lg text-muted-foreground">
 				Answer engines (Google AI Overviews, ChatGPT, Gemini, Siri) quote a <em>source</em>. If your
 				site isn't structured to be cited, the AI names a competitor. Score your AI-search readiness
-				in 60 seconds — no signup required.
+				in 60 seconds - no signup required.
 			</p>
 		</header>
 
@@ -373,7 +373,7 @@
 						{#if !unlocked}
 							<h3 class="text-lg font-semibold">Get your AEO fix plan</h3>
 							<p class="mt-1.5 text-sm text-muted-foreground">
-								We'll send the scoped plan for your exact readiness profile — the schema, the
+								We'll send the scoped plan for your exact readiness profile - the schema, the
 								FAQ content, and the authority work that makes AI name you first.
 							</p>
 							<form onsubmit={handleSubmit} class="mt-4 space-y-3">

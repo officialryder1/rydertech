@@ -140,7 +140,7 @@
 		].join('\n');
 	}
 
-	/** "Download My Audit Report" — captures the lead then unlocks the blueprint. */
+	/** "Download My Audit Report" - captures the lead then unlocks the blueprint. */
 	async function handleSubmit(e: Event) {
 		e.preventDefault();
 		error = null;
@@ -150,7 +150,7 @@
 		}
 		isSubmitting = true;
 		try {
-					// Always unlock — a delivery failure must never block the prospect.
+					// Always unlock - a delivery failure must never block the prospect.
 					unlocked = true;
 					submitted = true;
 					try {
@@ -204,7 +204,7 @@
 		}
 	}
 
-	/** Client-side branded PDF one-pager — no backend, no external service. */
+	/** Client-side branded PDF one-pager - no backend, no external service. */
 	function downloadReport() {
 		const report = buildOnePager();
 		const blob = new Blob([report], { type: 'application/pdf' });
@@ -273,7 +273,7 @@
 		push('WHERE THE MONEY GOES', 9, true, muted);
 		for (const t of result.tasks) {
 			push(
-				`${t.label} — ${Math.round(t.totalHours).toLocaleString()}h/yr, ${money(t.annualCost)}/yr (recoverable ${money(t.recoverableCost)})`,
+				`${t.label} - ${Math.round(t.totalHours).toLocaleString()}h/yr, ${money(t.annualCost)}/yr (recoverable ${money(t.recoverableCost)})`,
 				10
 			);
 		}
@@ -495,7 +495,7 @@
 					{:else}
 						<CircleAlert class="mt-0.5 h-4 w-4 shrink-0 text-gray-400" />
 						<span>
-							Payback is {result.paybackMonths} months — long. Trim scope or target higher-volume tasks first.
+							Payback is {result.paybackMonths} months - long. Trim scope or target higher-volume tasks first.
 						</span>
 					{/if}
 				</div>
@@ -513,7 +513,7 @@
 					</div>
 					<h3 class="text-lg font-semibold">Download My Audit Report</h3>
 					<p class="mt-1.5 text-sm text-gray-400">
-						Get the branded one-page breakdown of these numbers plus the scoped build plan — the
+						Get the branded one-page breakdown of these numbers plus the scoped build plan - the
 						systems, the sequence, and what each phase costs.
 					</p>
 					<form onsubmit={handleSubmit} class="mt-4 space-y-3">

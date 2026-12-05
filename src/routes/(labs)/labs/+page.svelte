@@ -61,14 +61,14 @@
 		},
 		{
 			title: "Event Access Risk Scanner",
-			description: "See how long your event gate backs up, how many guests slip in free, and what it costs — with a live QR demo.",
+			description: "See how long your event gate backs up, how many guests slip in free, and what it costs - with a live QR demo.",
 			icon: ScanLine,
 			href: "/labs/event-access-risk",
 			action: "Scan My Risk",
 			category: "Security"
 		},
 		{
-			title: "ClauseScan — Contract Risk",
+			title: "ClauseScan - Contract Risk",
 			description: "Paste a contract for an instant AI risk score and the worst clauses in plain English.",
 			icon: ScanLine,
 			href: "/labs/clausescan",
@@ -86,7 +86,7 @@
 		},
 		{
 			title: "Local Visibility Audit",
-			description: "Score how findable your business is on Google — and what missing customers cost you.",
+			description: "Score how findable your business is on Google - and what missing customers cost you.",
 			icon: Search,
 			href: "/labs/visibility",
 			action: "Audit My Visibility",
@@ -143,7 +143,7 @@
 		},
 		{
 		  title: "Agentic Workflow Cost",
-		  description: "Calculate what WhatsApp orders, M-Pesa reconciliation, and invoice chasing cost — and how an AI agent pays for itself.",
+		  description: "Calculate what WhatsApp orders, M-Pesa reconciliation, and invoice chasing cost - and how an AI agent pays for itself.",
 		  icon: Bot,
 		  href: "/labs/agentic-workflow-cost",
 		  action: "Calculate Savings",
@@ -152,7 +152,7 @@
 		},
 		{
 		  title: "Agent Template Library",
-		  description: "Free pre-built n8n templates for Nigerian SMEs — WhatsApp orders, inventory, M-Pesa, Paystack automation.",
+		  description: "Free pre-built n8n templates for Nigerian SMEs - WhatsApp orders, inventory, M-Pesa, Paystack automation.",
 		  icon: Bot,
 		  href: "/labs/agent-templates",
 		  action: "Browse Templates",
@@ -234,7 +234,7 @@
 </script>
 
 <svelte:head>
-	<title>RyderTech Labs — Free AI Tools for Founders</title>
+	<title>RyderTech Labs - Free AI Tools for Founders</title>
 	<link rel="canonical" href="https://www.rydertech.ng/labs" />
 	<meta
 		name="description"

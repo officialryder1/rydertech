@@ -1,6 +1,6 @@
 <script lang="ts">
 	/**
-	 * /automation-audit — RyderTech Automation Audit campaign landing page.
+	 * /automation-audit - RyderTech Automation Audit campaign landing page.
 	 *
 	 * Brand: premium dark (#0A0A0F base), cyan #06B6D4 + gold #D4AF37 accents,
 	 * Playfair Display headers + Roboto body (self-hosted below, no external request).
@@ -80,7 +80,7 @@
 		{
 			icon: FileInput,
 			title: 'Data Entry & Reconciliation',
-			body: 'Humans make errors. Systems do not — and they never call in sick.',
+			body: 'Humans make errors. Systems do not - and they never call in sick.',
 			stat: 'Manual entry runs a 1–4% error rate. On 10,000 rows, that is 400 mistakes.'
 		},
 		{
@@ -99,8 +99,8 @@
 
 	const comparisonRows = [
 		{ metric: 'Time per check-in', manual: '45–90 sec + queue', auto: '0.4 sec, self-serve' },
-		{ metric: 'Staff required', manual: '12 gate agents', auto: '0 — attendees self-scan' },
-		{ metric: 'Error / fraud rate', manual: 'Duplicate + fake entries', auto: '0 — cryptographic QR' },
+		{ metric: 'Staff required', manual: '12 gate agents', auto: '0 - attendees self-scan' },
+		{ metric: 'Error / fraud rate', manual: 'Duplicate + fake entries', auto: '0 - cryptographic QR' },
 		{ metric: 'Reporting', manual: 'Manual count, next morning', auto: 'Real-time dashboard' },
 		{ metric: 'Monthly staff cost', manual: '₦1.4M+', auto: '₦60K platform run cost' }
 	];
@@ -115,14 +115,14 @@
 		},
 		{
 			quote:
-				'I used to spend 3 hours a day on member management. Now it is automated — billing, check-in, audit logs. I focus on training my clients.',
+				'I used to spend 3 hours a day on member management. Now it is automated - billing, check-in, audit logs. I focus on training my clients.',
 			name: 'Gym Owner',
 			location: 'Abuja',
 			project: 'Gym House'
 		},
 		{
 			quote:
-				'Our invoicing went from 2 days to 2 minutes. Honestly, the calculator was not wrong — it was conservative.',
+				'Our invoicing went from 2 days to 2 minutes. Honestly, the calculator was not wrong - it was conservative.',
 			name: 'COO',
 			location: 'Logistics Firm',
 			project: 'RyderTech Automation'
@@ -138,9 +138,9 @@
 
 <SEOMeta
 	data={{
-		title: 'Automation Audit — How Much Is Manual Work Costing You Every Month? | RyderTech',
+		title: 'Automation Audit - How Much Is Manual Work Costing You Every Month? | RyderTech',
 		description:
-			'Find out what your manual ops drag costs — and whether automation pays for itself inside 12 months. Calculate your ops drain in naira, see your payback period, and book a free automation audit call.',
+			'Find out what your manual ops drag costs - and whether automation pays for itself inside 12 months. Calculate your ops drain in naira, see your payback period, and book a free automation audit call.',
 		canonical: 'https://www.rydertech.ng/automation-audit',
 		keywords: [
 			'automation audit',
@@ -184,7 +184,7 @@
 			</h1>
 
 			<p class="mx-auto mt-6 max-w-2xl text-lg text-gray-400 md:text-xl">
-				Answer a few questions. Get your automation ROI in 30 seconds — in naira, not vague promises.
+				Answer a few questions. Get your automation ROI in 30 seconds - in naira, not vague promises.
 			</p>
 
 			<div class="mt-10 flex flex-col items-center gap-4">
@@ -246,7 +246,7 @@
 			>
 				<p class="font-playfair text-2xl font-bold text-[#D4AF37]">10–30+ hours a week.</p>
 				<p class="mt-2 text-sm text-gray-400">
-					That is what we recover from most businesses we audit — before a single AI agent enters the
+					That is what we recover from most businesses we audit - before a single AI agent enters the
 					picture.
 				</p>
 			</div>
@@ -260,7 +260,7 @@
 				<div
 					class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-gray-400"
 				>
-					Step 1 — Run the numbers
+					Step 1 - Run the numbers
 				</div>
 				<h2 class="font-playfair text-3xl font-bold text-white md:text-4xl">
 					Your Ops Drain, <span class="text-[#06B6D4]">Calculated</span>
@@ -325,7 +325,7 @@
 		<div class="mt-6 grid gap-4 md:grid-cols-2">
 			<div class="rounded-xl border border-white/8 bg-white/[0.02] p-6">
 				<div class="flex items-start justify-between gap-3">
-					<h4 class="text-base font-semibold text-white">Veripasshub — event access control</h4>
+					<h4 class="text-base font-semibold text-white">Veripasshub - event access control</h4>
 					<span class="shrink-0 rounded bg-[#06B6D4]/10 px-2 py-0.5 text-[10px] text-[#06B6D4]"
 						>Production</span
 					>
@@ -351,7 +351,7 @@
 
 			<div class="rounded-xl border border-white/8 bg-white/[0.02] p-6">
 				<div class="flex items-start justify-between gap-3">
-					<h4 class="text-base font-semibold text-white">Gym House — gym SaaS platform</h4>
+					<h4 class="text-base font-semibold text-white">Gym House - gym SaaS platform</h4>
 					<span class="shrink-0 rounded bg-[#06B6D4]/10 px-2 py-0.5 text-[10px] text-[#06B6D4]"
 						>Production</span
 					>
@@ -393,7 +393,7 @@
 				{/if}
 				{#if result && result.recoverableAnnualHours / 52 >= 43.6}
 					<p class="mt-2 text-sm font-medium text-[#06B6D4]">
-						At your current workload, this pays for itself in under 90 days — recoverable manual
+						At your current workload, this pays for itself in under 90 days - recoverable manual
 						hours above 44/week hit that mark at today's rates.
 					</p>
 				{/if}
@@ -463,7 +463,7 @@
 
 			<p class="mx-auto mt-6 max-w-xl text-lg text-gray-400">
 				Book a free 20-minute automation audit call. We will map your top 3 automation opportunities and
-				project your ROI — before you spend a naira.
+				project your ROI - before you spend a naira.
 			</p>
 
 			<div class="mt-10 flex flex-col items-center gap-5">
@@ -531,7 +531,7 @@
 		font-family: 'Roboto', system-ui, sans-serif;
 	}
 
-	/* Naira glyph is absent from both variable subsets — render it from a system face. */
+	/* Naira glyph is absent from both variable subsets - render it from a system face. */
 	:global(.campaign-dark .font-playfair),
 	:global(.campaign-dark h1),
 	:global(.campaign-dark h2) {
@@ -542,7 +542,7 @@
 	   The global `.dark` block in app.css redefines `--primary` to near-white
 	   (oklch(0.929 …)) for shadcn surfaces. That is correct for admin dashboards
 	   but wrong here: every `bg-primary` button in this page's calculator renders
-	   white-on-white — measured contrast 1.23:1, i.e. literally invisible.
+	   white-on-white - measured contrast 1.23:1, i.e. literally invisible.
 	   Re-pin the brand tokens for the campaign scope only. Specificity
 	   `.campaign-dark.dark` (0,2,0) beats `.dark` (0,1,0) deterministically. */
 	:global(.campaign-dark.dark) {
@@ -552,7 +552,7 @@
 		--card-foreground: #f3f4f6;
 		--popover: #12121a;
 		--popover-foreground: #f3f4f6;
-		--primary: #1e40af; /* brand deep blue — white text now reads 8.6:1 */
+		--primary: #1e40af; /* brand deep blue - white text now reads 8.6:1 */
 		--primary-foreground: #ffffff;
 		--secondary: #d4af37; /* brand gold */
 		--secondary-foreground: #0a0a0f;
@@ -567,7 +567,7 @@
 
 	/* The global navbar is built for the light site: transparent bar, gray-700
 	   links, navy gradient logo. Over this page's #0A0A0F hero the links measure
-	   1.74:1 — invisible. Re-color only while a .campaign-dark page is mounted.
+	   1.74:1 - invisible. Re-color only while a .campaign-dark page is mounted.
 	   (Pixel-sampled: link luminance 26 on a 19 background.) */
 	:global(body:has(.campaign-dark) nav a) {
 		color: #e5e7eb;
@@ -582,7 +582,7 @@
 	/* …but `-webkit-text-fill-color` INHERITS, so the white fill above also
 	   repaints the gold "TECH" child span (which only sets `color`). Re-pin the
 	   brand gold on the child so the logo keeps its two-tone treatment.
-	   Gold on #0A0A0F measures 9.4:1 — passes comfortably. */
+	   Gold on #0A0A0F measures 9.4:1 - passes comfortably. */
 	:global(body:has(.campaign-dark) nav a span.bg-clip-text span.text-\[\#D4AF37\]) {
 		-webkit-text-fill-color: #d4af37;
 		color: #d4af37;

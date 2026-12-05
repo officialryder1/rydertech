@@ -1,12 +1,12 @@
 ---
 title: "GPT-6 Astra: What OpenAI's Most Powerful Model Means for Your Business"
-description: "OpenAI just launched GPT-6 Astra — a model so capable it triggered internal security locks. We break down what's new, where it beats the competition, and how businesses can actually use it."
+description: "OpenAI just launched GPT-6 Astra - a model so capable it triggered internal security locks. We break down what's new, where it beats the competition, and how businesses can actually use it."
 date: 2026-09-05
 author: "RyderTech"
 slug: "gpt-6-astra-what-it-means-for-your-business"
 category: "AI & ML"
 readTime: "9 min read"
-excerpt: "GPT-6 Astra isn't just a faster chatbot. It can operate your computer, write production code, and solve scientific problems. Here's what businesses need to know — and how to start using it today."
+excerpt: "GPT-6 Astra isn't just a faster chatbot. It can operate your computer, write production code, and solve scientific problems. Here's what businesses need to know - and how to start using it today."
 tags: ["gpt-6", "openai", "ai-agents", "llm", "artificial-intelligence", "business-ai"]
 image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1000&auto=format&fit=crop"
 views: 0

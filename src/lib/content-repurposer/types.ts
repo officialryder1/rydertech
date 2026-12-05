@@ -1,4 +1,4 @@
-// AI Content Repurposer — Types
+// AI Content Repurposer - Types
 export interface PlatformContent {
   platform: string;
   content: string;

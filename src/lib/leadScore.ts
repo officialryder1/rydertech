@@ -1,11 +1,11 @@
 /**
- * leadScore.ts — universal lead-scoring engine for RyderTech /labs tools.
+ * leadScore.ts - universal lead-scoring engine for RyderTech /labs tools.
  * Pure functions (no DOM/network). Each tool passes the result metrics that
  * make a lead "hotter"; we return a 0-100 points score + tier + reasons.
  *
  * Principle: a visitor who quantifies a BIG problem (huge ops drain, large
  * revenue leak, invisible locally, uncited by AI, long event gate risk) is a
- * hotter lead than one with a trivial result — regardless of which tool.
+ * hotter lead than one with a trivial result - regardless of which tool.
  */
 
 export type Tier = 'cool' | 'warm' | 'hot';
@@ -58,7 +58,7 @@ export function scoreLead(input: ScoreInput): ScoreResult {
 	const imp = impactSubscore(input.impactValue);
 	if (imp > 0) {
 		points += imp;
-		if (imp >= 30) reasons.push('Large quantified impact — high willingness to fix');
+		if (imp >= 30) reasons.push('Large quantified impact - high willingness to fix');
 		else if (imp >= 15) reasons.push('Solid quantified impact');
 	}
 

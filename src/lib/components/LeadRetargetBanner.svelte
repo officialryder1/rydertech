@@ -65,7 +65,7 @@
 								{TIER_LABEL[tier]} lead · {points}/100
 							</span>
 						{/if}
-						<span class="text-sm font-semibold text-foreground">Your audit is unlocked — don't stop here.</span>
+						<span class="text-sm font-semibold text-foreground">Your audit is unlocked - don't stop here.</span>
 					</div>
 					<p class="mt-1.5 text-sm text-muted-foreground">
 						Businesses that run more than one diagnostic convert faster. Explore the others free:

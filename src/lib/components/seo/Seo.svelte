@@ -20,7 +20,7 @@
   // Optional JSON-LD structured data object (e.g. LocalBusiness, Service).
   // We build the full <script> element as an HTML string and inject it with
   // {@html} because Svelte does NOT process template directives inside a
-  // <script> tag nested within <svelte:head> — it passes that tag through raw.
+  // <script> tag nested within <svelte:head> - it passes that tag through raw.
   export let jsonLd: Record<string, unknown> | null = null;
   const jsonLdHtml = jsonLd
     ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}<\/script>`

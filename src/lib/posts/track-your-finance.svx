@@ -15,11 +15,11 @@ readingTime: "5 min read"
 
 # SEO fields
 slug: "scaling-multi-vendor-marketplace-nigeria"
-seoTitle: "Scaling Discova.ng — Resilient Multi‑Vendor Marketplace Lessons"
+seoTitle: "Scaling Discova.ng - Resilient Multi‑Vendor Marketplace Lessons"
 keywords: "multi-vendor marketplace Nigeria, scale marketplace, marketplace architecture, SvelteKit marketplace, ecommerce Nigeria, adaptive images, edge caching, payment orchestration"
-ogTitle: "Scaling Discova.ng — Resilient Multi‑Vendor Marketplace Lessons"
+ogTitle: "Scaling Discova.ng - Resilient Multi‑Vendor Marketplace Lessons"
 ogDescription: "A technical case study from RyderTech on scaling Discova.ng: multi-tenant architecture, image orchestration, edge caching and payment orchestration that improved performance and vendor trust in Nigeria."
-twitterText: "How RyderTech scaled Discova.ng with SvelteKit, edge caching & payment orchestration — actionable engineering lessons for Nigerian marketplaces."
+twitterText: "How RyderTech scaled Discova.ng with SvelteKit, edge caching & payment orchestration - actionable engineering lessons for Nigerian marketplaces."
 labs_tool: "ops-drain"
 ---
 ## Tired of Guessing Where Your Money Goes?

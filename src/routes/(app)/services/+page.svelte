@@ -13,7 +13,7 @@
         {
             icon: Globe,
             title: 'Web Development',
-            description: 'Custom web applications built with SvelteKit, React, and Node.js — with AI features like smart search, recommendations, and LLM assistants baked in.',
+            description: 'Custom web applications built with SvelteKit, React, and Node.js - with AI features like smart search, recommendations, and LLM assistants baked in.',
             features: ['Responsive Design', 'SEO Optimized', 'AI-Ready UI/UX', 'Modern Frameworks'],
             price: 'From $500 / ₦500,000',
             timeline: '4-8 weeks',
@@ -22,7 +22,7 @@
         {
             icon: Smartphone,
             title: 'Mobile Apps',
-            description: 'Cross-platform iOS/Android apps with on-device and cloud AI — chat, vision, and personalization that keep users engaged.',
+            description: 'Cross-platform iOS/Android apps with on-device and cloud AI - chat, vision, and personalization that keep users engaged.',
             features: ['Native Performance', 'Offline Capability', 'On-device AI', 'Push Notifications'],
             price: 'From $700 / ₦1,000,000',
             timeline: '6-12 weeks',
@@ -31,7 +31,7 @@
         {
             icon: Database,
             title: 'Backend & APIs',
-            description: 'Scalable server architecture and APIs — including vector stores and model-serving endpoints that power your AI features.',
+            description: 'Scalable server architecture and APIs - including vector stores and model-serving endpoints that power your AI features.',
             features: ['RESTful APIs', 'Microservices', 'Vector DBs', 'API Documentation'],
             price: 'From $600 / ₦700,000',
             timeline: '4-10 weeks',
@@ -40,7 +40,7 @@
         {
             icon: Cloud,
             title: 'Cloud & MLOps',
-            description: 'Deployment, migration, and managed cloud on AWS/Azure/GCP — plus MLOps pipelines and serverless inference for your models.',
+            description: 'Deployment, migration, and managed cloud on AWS/Azure/GCP - plus MLOps pipelines and serverless inference for your models.',
             features: ['Cloud Migration', 'DevOps', 'MLOps Pipelines', 'Auto Scaling'],
             price: 'From $1,000 / ₦1,200,000',
             timeline: '2-6 weeks',
@@ -49,7 +49,7 @@
         {
             icon: Shield,
             title: 'Security & Compliance',
-            description: 'Enterprise-grade security and compliance — extended to AI systems with model risk, data governance, and safe-deployment reviews.',
+            description: 'Enterprise-grade security and compliance - extended to AI systems with model risk, data governance, and safe-deployment reviews.',
             features: ['Security Audits', 'GDPR Compliance', 'Data Protection', 'AI Risk Review'],
             price: 'From $1,000 / ₦1,500,000',
             timeline: '2-4 weeks',
@@ -58,7 +58,7 @@
         {
             icon: Code,
             title: 'Custom Software',
-            description: 'Tailored software that solves your unique challenges — from internal tools to full AI products, built end-to-end.',
+            description: 'Tailored software that solves your unique challenges - from internal tools to full AI products, built end-to-end.',
             features: ['Custom Workflows', 'AI Integration', 'Maintenance', 'Technical Support'],
             price: 'Custom Quote',
             timeline: 'Varies',
@@ -67,7 +67,7 @@
         {
             icon: Cpu,
             title: 'LLM Chatbots & Agents',
-            description: 'Conversational assistants and autonomous agents for support, bookings, and tasks — grounded in your business data, on WhatsApp or web.',
+            description: 'Conversational assistants and autonomous agents for support, bookings, and tasks - grounded in your business data, on WhatsApp or web.',
             features: ['Customer Support Bots', 'Autonomous Agents', 'RAG Knowledge Base', 'WhatsApp / Web'],
             price: 'From $800 / ₦900,000',
             timeline: '2-5 weeks',
@@ -76,7 +76,7 @@
         {
             icon: Zap,
             title: 'ML & Intelligent Automation',
-            description: 'Machine-learning models and process automation that cut manual work — forecasting, classification, and document processing.',
+            description: 'Machine-learning models and process automation that cut manual work - forecasting, classification, and document processing.',
             features: ['Predictive Models', 'Workflow Automation', 'Document Intelligence', 'PoC to Production'],
             price: 'From $900 / ₦1,000,000',
             timeline: '3-8 weeks',
@@ -85,7 +85,7 @@
         {
             icon: Sparkles,
             title: 'Computer Vision',
-            description: 'Image and video AI for detection, recognition, and inspection — from retail analytics to quality control.',
+            description: 'Image and video AI for detection, recognition, and inspection - from retail analytics to quality control.',
             features: ['Object Detection', 'OCR / Face Recognition', 'Visual Inspection', 'Camera Analytics'],
             price: 'From $1,000 / ₦1,200,000',
             timeline: '3-8 weeks',
@@ -136,7 +136,7 @@
 <svelte:head>
     <title>Our Services - RyderTech | Web, Mobile, Cloud & AI Development</title>
     <link rel="canonical" href="https://www.rydertech.ng/services" />
-    <meta name="description" content="RyderTech builds web, mobile, and cloud software — and makes it intelligent with AI: LLM chatbots, computer vision, and ML automation for Nigerian and global businesses." />
+    <meta name="description" content="RyderTech builds web, mobile, and cloud software - and makes it intelligent with AI: LLM chatbots, computer vision, and ML automation for Nigerian and global businesses." />
     <meta name="keywords" content="software development Nigeria, web development, mobile apps, cloud MLOps, AI chatbot, computer vision, ML automation, custom software Lagos, Abuja" />
 </svelte:head>
 
@@ -149,7 +149,7 @@
                 Software & <span class="bg-linear-to-r from-primary to-primary/60 bg-clip-text text-transparent">AI Solutions</span>
             </h1>
             <p class="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-                We build the platforms that run your business — and make them intelligent. From web and mobile apps to LLM chatbots, computer vision, and ML automation, all under one roof. 
+                We build the platforms that run your business - and make them intelligent. From web and mobile apps to LLM chatbots, computer vision, and ML automation, all under one roof. 
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href="/contact">

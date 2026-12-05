@@ -1,12 +1,12 @@
 ---
 title: "AI Chatbots for Nigerian Businesses: A 2026 Guide to LLM Bots & WhatsApp Assistants"
-description: "How LLM chatbots and WhatsApp AI assistants help Nigerian businesses cut support costs and close more leads — with real use cases, honest pricing, and mistakes to avoid."
+description: "How LLM chatbots and WhatsApp AI assistants help Nigerian businesses cut support costs and close more leads - with real use cases, honest pricing, and mistakes to avoid."
 date: 2026-08-20
 author: "RyderTech"
 slug: "ai-chatbot-nigeria"
 category: "AI & ML"
 readTime: "7 min read"
-excerpt: "How LLM chatbots and WhatsApp AI assistants help Nigerian businesses cut support costs and close more leads — with real use cases, pricing reality, and what to watch out for before you build."
+excerpt: "How LLM chatbots and WhatsApp AI assistants help Nigerian businesses cut support costs and close more leads - with real use cases, pricing reality, and what to watch out for before you build."
 tags: ["ai-chatbot", "llm", "whatsapp", "nigeria", "customer-support"]
 image: "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?q=80&w=1000&auto=format&fit=crop"
 views: 0

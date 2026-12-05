@@ -71,7 +71,7 @@
     <h3 class="text-lg font-bold text-gray-900">Free Download: Website Cost Guide 2026</h3>
   </div>
   <p class="text-sm text-muted-foreground mb-4">
-    Get the complete pricing breakdown for Nigerian websites — typical ranges, payment gateways, hidden costs, and a pre-launch checklist. Enter your email to unlock the PDF.
+    Get the complete pricing breakdown for Nigerian websites - typical ranges, payment gateways, hidden costs, and a pre-launch checklist. Enter your email to unlock the PDF.
   </p>
 
   {#if !unlocked}
@@ -107,7 +107,7 @@
     <div class="space-y-3">
       <div class="flex items-center gap-2 text-green-700 bg-green-50 border border-green-200 rounded-lg px-3 py-2 text-sm">
         <CheckCircle class="w-4 h-4" />
-        Your guide is ready — download below.
+        Your guide is ready - download below.
       </div>
       <a
         href={pdfUrl}

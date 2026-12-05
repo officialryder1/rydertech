@@ -28,7 +28,7 @@
     }
     isSubmitting = true;
     try {
-          // Reveal success state immediately — never block the prospect.
+          // Reveal success state immediately - never block the prospect.
           submitted = true;
           try {
             localStorage.setItem('rydertech_course_lead', email);
@@ -113,7 +113,7 @@
     <div class="space-y-3">
       <div class="flex items-center gap-2 text-green-700 bg-green-50 border border-green-200 rounded-lg px-3 py-2 text-sm">
         <CheckCircle class="w-4 h-4" />
-        You're on the list — check your inbox.
+        You're on the list - check your inbox.
       </div>
       <a
         href="/courses"

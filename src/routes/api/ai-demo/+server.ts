@@ -2,11 +2,11 @@ import { json } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
 import type { RequestHandler } from './$types';
 
-// Live AI demo backend — proxies chat to Google Gemini.
+// Live AI demo backend - proxies chat to Google Gemini.
 // The API key stays server-side (never shipped to the client).
 // Model: gemini-1.5-flash (free tier, fast). Override via GEMINI_MODEL.
 
-const SYSTEM_PROMPT = `You are Ryder, the AI assistant for RyderTech — a Nigeria-based software studio specializing in web, mobile, cloud, and AI/ML solutions (LLM chatbots, computer vision, ML automation, WhatsApp AI assistants).
+const SYSTEM_PROMPT = `You are Ryder, the AI assistant for RyderTech - a Nigeria-based software studio specializing in web, mobile, cloud, and AI/ML solutions (LLM chatbots, computer vision, ML automation, WhatsApp AI assistants).
 
 Your job:
 - Answer visitor questions about RyderTech's services clearly and concisely.

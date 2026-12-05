@@ -1,12 +1,12 @@
 ---
 title: "Web Development Agency in Abuja: How to Choose the Right One in 2026"
-description: "A practical guide to hiring a web development agency or software agency in Abuja — what to look for, what it costs, and the questions that separate a brochure site from a growth engine."
+description: "A practical guide to hiring a web development agency or software agency in Abuja - what to look for, what it costs, and the questions that separate a brochure site from a growth engine."
 date: 2026-08-29
 author: "RyderTech"
 slug: "web-development-agency-abuja"
 category: "Web & Software"
 readTime: "8 min read"
-excerpt: "Hiring a web development agency in Abuja? Here's how to choose the right software agency for your business — typical costs, the questions to ask, and how to avoid a site that looks good but ranks nowhere."
+excerpt: "Hiring a web development agency in Abuja? Here's how to choose the right software agency for your business - typical costs, the questions to ask, and how to avoid a site that looks good but ranks nowhere."
 tags: ["web-development-agency-abuja", "software-agency-abuja", "abuja", "web-design", "small-business", "nigeria"]
 image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop"
 views: 0

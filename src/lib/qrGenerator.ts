@@ -3,7 +3,7 @@ import QRCode from 'qrcode';
 /**
  * Reuses the Veripasshub QR engine pattern (qrcode.toDataURL).
  * Generates a scannable invite QR for the Event Access Risk Scanner live demo.
- * Client-only — best-effort, never blocks the page on failure.
+ * Client-only - best-effort, never blocks the page on failure.
  */
 export async function generateInviteQR(value: string): Promise<string> {
 	try {

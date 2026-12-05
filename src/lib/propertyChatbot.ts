@@ -1,6 +1,6 @@
 /**
  * propertyChatbot.ts - Engine for the "Property Match Lead-Gen" demo chatbot.
- * Pure TS only — no DOM, no network, no process.*. SSR-safe.
+ * Pure TS only - no DOM, no network, no process.*. SSR-safe.
  *
  * Simulates a real-estate chatbot conversation that funnels a prospect
  * from property interest -> location -> property detail -> name -> phone ->

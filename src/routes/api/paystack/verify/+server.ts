@@ -8,7 +8,7 @@ const SECRET = env.PAYSTACK_SECRET_KEY;
 
 // Verifies a transaction with Paystack and enrolls the CURRENT session user.
 // Uses the authenticated session to identify the user, but writes the purchase
-// via the ADMIN client — purchases has no INSERT RLS policy, so the user session
+// via the ADMIN client - purchases has no INSERT RLS policy, so the user session
 // client cannot insert (would silently fail -> 'not enrolled').
 export const POST: RequestHandler = async ({ request, locals }) => {
   const {
@@ -25,7 +25,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
   const j = await res.json().catch(() => ({}));
   const tx = j?.data;
   if (!res.ok || j?.status !== true || tx?.status !== 'success') {
-    // Still pending or failed — let the client poll again.
+    // Still pending or failed - let the client poll again.
     return json({ paid: false });
   }
 

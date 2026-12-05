@@ -1,6 +1,6 @@
 ---
 title: "Why Your AI Agent Fails Without Proper Workflow Automation First"
-description: "AI agents don't fix broken workflows — they just automate the chaos faster. Why the automation has to come before the agent, and how to sequence it so the gains actually hold."
+description: "AI agents don't fix broken workflows - they just automate the chaos faster. Why the automation has to come before the agent, and how to sequence it so the gains actually hold."
 date: "2026-10-17"
 author: "Victor, RyderTech"
 slug: "ai-agent-fails-without-workflow-automation"

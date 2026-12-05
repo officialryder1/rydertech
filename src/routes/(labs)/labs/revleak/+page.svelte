@@ -113,7 +113,7 @@
 		}
 		isSubmitting = true;
 		try {
-			// Always unlock — a delivery failure must never block the prospect.
+			// Always unlock - a delivery failure must never block the prospect.
 			unlocked = true;
 			try {
 				localStorage.setItem('rydertech_revleak_email', email);
@@ -163,9 +163,9 @@
 
 <SEOMeta
 	data={{
-		title: 'RevLeak Auditor — How Much Revenue Your Slow Site Is Losing | RyderTech',
+		title: 'RevLeak Auditor - How Much Revenue Your Slow Site Is Losing | RyderTech',
 		description:
-			'Calculate the revenue your slow website leaks every month from lost conversions. Free diagnostic from RyderTech — enter your traffic, conversion, and load time to see the cost.',
+			'Calculate the revenue your slow website leaks every month from lost conversions. Free diagnostic from RyderTech - enter your traffic, conversion, and load time to see the cost.',
 		canonical: 'https://www.rydertech.ng/labs/revleak'
 	}}
 />
@@ -187,7 +187,7 @@
 			</h1>
 			<p class="mt-4 text-lg text-muted-foreground">
 				Speed isn't a vanity metric. Every second past 2s silently bleeds conversions. Enter your
-				real numbers and see exactly what your site loses each month — and what a fix is worth.
+				real numbers and see exactly what your site loses each month - and what a fix is worth.
 			</p>
 		</header>
 
@@ -331,7 +331,7 @@
 						{#if !unlocked}
 							<h3 class="text-lg font-semibold">Get the speed-fix blueprint</h3>
 							<p class="mt-1.5 text-sm text-muted-foreground">
-								We'll send the scoped performance plan for your exact leak — the audit, the rebuild,
+								We'll send the scoped performance plan for your exact leak - the audit, the rebuild,
 								and the projected revenue recovery.
 							</p>
 							<form onsubmit={handleSubmit} class="mt-4 space-y-3">

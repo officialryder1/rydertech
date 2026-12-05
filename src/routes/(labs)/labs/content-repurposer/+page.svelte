@@ -206,9 +206,9 @@
 
 <SEOMeta
 	data={{
-		title: 'AI Content Repurposer — Turn One Post Into 6 Platform Posts',
+		title: 'AI Content Repurposer - Turn One Post Into 6 Platform Posts',
 		description:
-			'Turn your blog posts, articles, and video transcripts into platform-native LinkedIn posts, Twitter threads, newsletter blurbs, and TikTok scripts — all AI-powered. Free to try.',
+			'Turn your blog posts, articles, and video transcripts into platform-native LinkedIn posts, Twitter threads, newsletter blurbs, and TikTok scripts - all AI-powered. Free to try.',
 		canonical: 'https://www.rydertech.ng/labs/content-repurposer'
 	}}
 />
@@ -340,7 +340,7 @@
 							</form>
 							{#if leadCaptured}
 								<p class="mt-2 text-center text-xs text-muted-foreground">
-									✓ Check your inbox — headline sheet coming right away.
+									✓ Check your inbox - headline sheet coming right away.
 								</p>
 							{/if}
 						</CardContent>
@@ -449,7 +449,7 @@
 							</form>
 							{#if leadCaptured}
 								<p class="mt-2 text-center text-xs text-muted-foreground">
-									✓ Check your inbox — we saved your result.
+									✓ Check your inbox - we saved your result.
 								</p>
 							{/if}
 						</CardContent>

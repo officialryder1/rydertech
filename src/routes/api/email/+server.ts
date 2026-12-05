@@ -66,11 +66,11 @@ export async function POST({ request }) {
       <h2>New Lead: ${data.lead_type || 'Contact Form'}</h2>
       <p><strong>Name:</strong> ${data.from_name}</p>
       <p><strong>Email:</strong> ${data.from_email}</p>
-      <p><strong>Company:</strong> ${data.company || '—'}</p>
-      <p><strong>Budget:</strong> ${data.budget || '—'}</p>
-      <p><strong>Timeline:</strong> ${data.timeline || '—'}</p>
-      <p><strong>Lead Score:</strong> ${data.lead_score ?? '—'} (${data.lead_tier || '—'})</p>
-      <p><strong>Source:</strong> ${data.lead_source || '—'}</p>
+      <p><strong>Company:</strong> ${data.company || '-'}</p>
+      <p><strong>Budget:</strong> ${data.budget || '-'}</p>
+      <p><strong>Timeline:</strong> ${data.timeline || '-'}</p>
+      <p><strong>Lead Score:</strong> ${data.lead_score ?? '-'} (${data.lead_tier || '-'})</p>
+      <p><strong>Source:</strong> ${data.lead_source || '-'}</p>
       <hr />
       <p><strong>Message:</strong></p>
       <pre>${data.message}</pre>
@@ -85,7 +85,7 @@ export async function POST({ request }) {
 			reply_to: data.from_email
 		});
 
-		// Server-side Supabase write (service role, bypasses RLS) — guaranteed audit trail
+		// Server-side Supabase write (service role, bypasses RLS) - guaranteed audit trail
 		let dbError: { table: string; message: string } | null = null;
 		try {
 			const admin = createSupabaseAdminClient();

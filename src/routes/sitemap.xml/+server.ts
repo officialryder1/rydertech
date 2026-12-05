@@ -4,7 +4,7 @@ import { publishedOnly } from '$lib/postPublish';
 export const GET: RequestHandler = async () => {
   const baseUrl = 'https://www.rydertech.ng';
 
-  // Blog post URLs are DERIVED from the post files, not hardcoded — a hardcoded
+  // Blog post URLs are DERIVED from the post files, not hardcoded - a hardcoded
   // list rots every time a post is added, and it cannot know about publish dates.
   // Gating here matters: a future-dated post in the sitemap is a 404 Google will
   // crawl and index as an error.

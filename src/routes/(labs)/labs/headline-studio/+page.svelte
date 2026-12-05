@@ -142,7 +142,7 @@
 		}
 		isSubmitting = true;
 		try {
-			// Always unlock — delivery failure must never block the prospect.
+			// Always unlock - delivery failure must never block the prospect.
 			unlocked = true;
 			leadCaptured = true;
 			try {
@@ -198,9 +198,9 @@
 
 <SEOMeta
 	data={{
-		title: 'AI Headline Studio — Generate Viral Headlines for Your Topic',
+		title: 'AI Headline Studio - Generate Viral Headlines for Your Topic',
 		description:
-			"Generate 8-12 viral headline variants across proven copywriting formulas — Curiosity, How-To, Listicle, Question, PAS, and more. Free AI tool by RyderTech. No signup.",
+			"Generate 8-12 viral headline variants across proven copywriting formulas - Curiosity, How-To, Listicle, Question, PAS, and more. Free AI tool by RyderTech. No signup.",
 		canonical: 'https://www.rydertech.ng/labs/headline-studio'
 	}}
 />
@@ -328,7 +328,7 @@
 							<CardDescription>
 								The same headline engine powers our
 								<a href="/labs/content-repurposer" class="text-primary hover:underline">AI Content Repurposer</a>
-								— turn one blog post into 6 platform-native posts.
+								- turn one blog post into 6 platform-native posts.
 							</CardDescription>
 						</CardHeader>
 						<CardContent>
@@ -349,7 +349,7 @@
 							</form>
 							{#if leadCaptured}
 								<p class="mt-2 text-center text-xs text-muted-foreground">
-									✓ Check your inbox — we’ll send the Repurposer link + headline tips.
+									✓ Check your inbox - we’ll send the Repurposer link + headline tips.
 								</p>
 							{/if}
 						</CardContent>
@@ -516,7 +516,7 @@
 							</form>
 							{#if leadCaptured}
 								<p class="mt-2 text-center text-xs text-muted-foreground">
-									✓ Check your inbox — formula sheet + Repurposer link on the way.
+									✓ Check your inbox - formula sheet + Repurposer link on the way.
 								</p>
 							{/if}
 						</CardContent>

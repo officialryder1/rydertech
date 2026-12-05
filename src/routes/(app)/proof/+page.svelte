@@ -164,7 +164,7 @@
 
 <SEOMeta
 	data={{
-		title: "Proof — RyderTech",
+		title: "Proof - RyderTech",
 		description: "Real-time proof that RyderTech runs its own business on the machines we sell you. Live nurture automation stats, 17 production Labs tools, deploy history, and the email pipeline that never sleeps.",
 		canonical: "https://www.rydertech.ng/proof"
 	}}
@@ -175,7 +175,7 @@
 		{JSON.stringify({
 			"@context": "https://schema.org",
 			"@type": "WebPage",
-			"name": "Proof — RyderTech",
+			"name": "Proof - RyderTech",
 			"description": "Real-time proof that RyderTech runs its own business on the machines we sell you. Live nurture automation stats, 17 production Labs tools, deploy history, and the email pipeline that never sleeps.",
 			"url": "https://www.rydertech.ng/proof",
 			"publisher": {
@@ -193,13 +193,13 @@
 			<div class="text-center max-w-3xl mx-auto mb-16">
 				<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
 					<Zap class="w-4 h-4" />
-					<span>Live Systems — No Mock Data</span>
+					<span>Live Systems - No Mock Data</span>
 				</div>
 				<h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 mb-6">
 					We build software <span class="text-primary">you can audit</span>
 				</h1>
 				<p class="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-					Every agency claims capability. Few expose their own live systems. This page shows our actual automation telemetry — nurture pipelines, 17 production tools, deploy history, and the email engine that runs while we sleep.
+					Every agency claims capability. Few expose their own live systems. This page shows our actual automation telemetry - nurture pipelines, 17 production tools, deploy history, and the email engine that runs while we sleep.
 				</p>
 				<div class="flex flex-wrap items-center justify-center gap-4">
 					<Button variant="outline" size="lg" class="gap-2" onclick={() => document.getElementById('nurture')?.scrollIntoView({ behavior: 'smooth' })}>
@@ -222,7 +222,7 @@
 				<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
 				<span id="live-indicator">LIVE</span>
 				<span class="text-gray-500">Updated</span>
-				<span class="font-mono">{lastRefreshed || '—'}</span>
+				<span class="font-mono">{lastRefreshed || '-'}</span>
 			</div>
 		</div>
 	</section>
@@ -232,7 +232,7 @@
 		<div class="max-w-7xl mx-auto">
 			<div class="flex items-center justify-between mb-12">
 				<div>
-					<h2 class="text-3xl font-bold text-gray-900">Nurture Automation — Live</h2>
+					<h2 class="text-3xl font-bold text-gray-900">Nurture Automation - Live</h2>
 					<p class="text-gray-600 mt-1">Our internal lead nurture pipeline: auto-enrollment, 3-touch sequences, Gmail MCP delivery, Supabase state tracking.</p>
 				</div>
 				<Button variant="outline" size="sm" onclick={loadAllData} disabled={loading} class="gap-2">
@@ -293,13 +293,13 @@
 					<ProcessCard
 						step="02"
 						title="Nurture"
-						description="3-touch sequence: Day 0 (audit link), Day +2 (educational insight), Day +5 (soft CTA) — all personalized"
+						description="3-touch sequence: Day 0 (audit link), Day +2 (educational insight), Day +5 (soft CTA) - all personalized"
 						icon={Mail}
 					/>
 					<ProcessCard
 						step="03"
 						title="Track"
-						description="Every send logged to nurture_send_log, state in nurture_state — idempotent, auditable, zero manual work"
+						description="Every send logged to nurture_send_log, state in nurture_state - idempotent, auditable, zero manual work"
 						icon={BarChart2}
 					/>
 				</div>
@@ -320,7 +320,7 @@
 			<div class="flex items-center justify-between mb-12">
 				<div>
 					<h2 class="text-3xl font-bold text-gray-900">17 Production Labs Tools</h2>
-					<p class="text-gray-600 mt-1">Every tool below is live at www.rydertech.ng/labs/... — real engines, real lead capture, real nurture enrollment.</p>
+					<p class="text-gray-600 mt-1">Every tool below is live at www.rydertech.ng/labs/... - real engines, real lead capture, real nurture enrollment.</p>
 				</div>
 				<div class="flex items-center gap-4 text-sm text-gray-500">
 					<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span> Live</span>
@@ -354,7 +354,7 @@
 		<div class="max-w-7xl mx-auto">
 			<div class="flex items-center justify-between mb-12">
 				<div>
-					<h2 class="text-3xl font-bold text-gray-900">Deploy History — Last 10</h2>
+					<h2 class="text-3xl font-bold text-gray-900">Deploy History - Last 10</h2>
 					<p class="text-gray-600 mt-1">Every push to main triggers Vercel build → deploy. Zero manual steps. Build logs public via GitHub Actions.</p>
 				</div>
 				<a href="https://github.com/officialryder1/rydertech/actions" target="_blank" rel="noopener" class="flex items-center gap-2 text-sm text-primary hover:underline">
@@ -476,7 +476,7 @@
 		<footer class="py-8 px-6 md:px-12 lg:px-20 bg-gray-50 border-t border-gray-100">
 			<div class="max-w-7xl mx-auto text-center text-sm text-gray-500">
 				<p>All data on this page is real telemetry from RyderTech's production systems. No mocked numbers, no staged screenshots.</p>
-				<p class="mt-1">Last refreshed: {lastRefreshed || '—'} · <a href="https://github.com/officialryder1/rydertech" target="_blank" rel="noopener" class="text-primary hover:underline">View source on GitHub</a> · <a href="/14" class="text-primary hover:underline">View 14-Day Proof offer →</a></p>
+				<p class="mt-1">Last refreshed: {lastRefreshed || '-'} · <a href="https://github.com/officialryder1/rydertech" target="_blank" rel="noopener" class="text-primary hover:underline">View source on GitHub</a> · <a href="/14" class="text-primary hover:underline">View 14-Day Proof offer →</a></p>
 			</div>
 		</footer>
 	</div>

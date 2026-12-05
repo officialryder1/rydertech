@@ -35,7 +35,7 @@
    'agentic-cost': 'Agentic Workflow Cost Calculator',
    visibility: 'Local Visibility Audit',
    aeo: 'AI Search Readiness Audit',
-   clausescan: 'ClauseScan — Contract Risk',
+   clausescan: 'ClauseScan - Contract Risk',
    'gateway-calc': 'Payment Gateway Fee Calculator',
    'gpt6-checker': 'GPT-6 Readiness Checker',
    'headline-studio': 'AI Headline Studio',

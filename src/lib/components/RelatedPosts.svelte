@@ -24,7 +24,7 @@
 
   // Build posts list with metadata.
   // Gated: this component globs the posts itself, so it needs its own publish
-  // filter — otherwise it links to future-dated posts that 404, which is a
+  // filter - otherwise it links to future-dated posts that 404, which is a
   // crawl error and a dead click for the reader.
   let allPosts = $derived(
     publishedOnly(
@@ -45,7 +45,7 @@
   let relatedPosts = $derived.by(() => {
     const currentTags = Array.isArray(tags) ? tags : [];
     if (currentTags.length === 0) {
-      // No tags — show 3 most recent posts
+      // No tags - show 3 most recent posts
       return allPosts.slice(0, 3);
     }
 

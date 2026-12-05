@@ -32,7 +32,7 @@
     {
       role: 'assistant',
       content:
-        "Hi! I'm Ryder, RyderTech's AI assistant. Tap the mic and tell me what you're building — or type it. I'll help you find the right solution."
+        "Hi! I'm Ryder, RyderTech's AI assistant. Tap the mic and tell me what you're building - or type it. I'll help you find the right solution."
     }
   ]);
   let input = $state('');
@@ -308,7 +308,7 @@
     {#if !supported}
       <p class="mb-2 flex items-center gap-1 text-xs text-amber-600">
         <AlertCircle class="h-3 w-3" />
-        Voice not supported in this browser — type your message below.
+        Voice not supported in this browser - type your message below.
       </p>
     {/if}
     <div class="flex items-center gap-2">
@@ -345,10 +345,10 @@
       </button>
     </div>
     {#if listening}
-      <p class="mt-1.5 text-center text-xs text-red-500">● Listening — tap the mic to stop</p>
+      <p class="mt-1.5 text-center text-xs text-red-500">● Listening - tap the mic to stop</p>
     {:else if speaking}
       <p class="mt-1.5 text-center text-xs text-primary">
-        <Volume2 class="inline h-3 w-3" /> Speaking — tap the header to stop
+        <Volume2 class="inline h-3 w-3" /> Speaking - tap the header to stop
       </p>
     {/if}
   </div>

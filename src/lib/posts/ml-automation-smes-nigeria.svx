@@ -1,12 +1,12 @@
 ---
 title: "ML & Intelligent Automation for Nigerian SMEs: Where It Actually Pays Off"
-description: "How machine learning and process automation help Nigerian SMEs with forecasting, churn prediction, fraud detection, and document processing — with pricing and use cases."
+description: "How machine learning and process automation help Nigerian SMEs with forecasting, churn prediction, fraud detection, and document processing - with pricing and use cases."
 date: 2026-08-23
 author: "RyderTech"
 slug: "ml-automation-smes-nigeria"
 category: "AI & ML"
 readTime: "6 min read"
-excerpt: "How machine learning and process automation help Nigerian SMEs with forecasting, churn prediction, fraud detection, and document processing — with pricing and use cases."
+excerpt: "How machine learning and process automation help Nigerian SMEs with forecasting, churn prediction, fraud detection, and document processing - with pricing and use cases."
 tags: ["ml", "automation", "ai", "sme", "nigeria"]
 image: "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?q=80&w=1000&auto=format&fit=crop"
 views: 0

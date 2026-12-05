@@ -2,7 +2,7 @@
  * Agentic Workflow Cost Calculator Engine
  *
  * Estimates the annual cost of manual coordination tasks that AI agents
- * (RPA + LLM reasoning) can automate. Pure functions — no DOM, no network.
+ * (RPA + LLM reasoning) can automate. Pure functions - no DOM, no network.
  * Unit-testable via node.
  *
  * Inputs model the most common manual "glue work" an African SMB does every day:
@@ -170,15 +170,15 @@ function verdictOf(hours: number, payback: number | null, net: number): string {
 		return 'High drag. A single agentic workflow can reclaim weeks of staff time every year.';
 	if (hours >= 200)
 		return 'Meaningful leakage. Automation pays for itself and frees your team for higher-value work.';
-	return 'Light-touch optimization. The savings are real but modest — automation is polish, not rescue.';
+	return 'Light-touch optimization. The savings are real but modest - automation is polish, not rescue.';
 }
 
 const defaultEnhancements = [
-	'AI triage agent — classify and auto-reply to customer WhatsApp messages, escalating only exceptions to a human.',
-	'M-Pesa reconciliation agent — match incoming payments to invoices automatically via Daraja API + Paystack.',
-	'Invoice chase agent — send polite reminders, escalate to phone/SMS, and follow up on unpaid balances.',
-	'Inventory sync agent — reconcile stock across WhatsApp orders, Excel sheets, and your point-of-sale system.',
-	'Central ops dashboard — all agent runs tracked in one place so the recovered time stays recovered.'
+	'AI triage agent - classify and auto-reply to customer WhatsApp messages, escalating only exceptions to a human.',
+	'M-Pesa reconciliation agent - match incoming payments to invoices automatically via Daraja API + Paystack.',
+	'Invoice chase agent - send polite reminders, escalate to phone/SMS, and follow up on unpaid balances.',
+	'Inventory sync agent - reconcile stock across WhatsApp orders, Excel sheets, and your point-of-sale system.',
+	'Central ops dashboard - all agent runs tracked in one place so the recovered time stays recovered.'
 ];
 
 export function formatMoney(n: number, currency: 'NGN' | 'USD'): string {
@@ -195,21 +195,21 @@ export function recommendAgenticStack(tasks: TaskResult[]): string[] {
 	const has = (kw: string) => tasks.some((t) => t.label.toLowerCase().includes(kw));
 
 	if (has('whatsapp'))
-		recs.push('WhatsApp order intake agent — auto-catalog incoming orders, confirm with buyer, sync to inventory.');
+		recs.push('WhatsApp order intake agent - auto-catalog incoming orders, confirm with buyer, sync to inventory.');
 	if (has('m-pesa') || has('payment') || has('reconcil'))
-		recs.push('M-Pesa reconciliation agent — pull Daraja API transactions, match by reference code, flag discrepancies, generate daily reports.');
+		recs.push('M-Pesa reconciliation agent - pull Daraja API transactions, match by reference code, flag discrepancies, generate daily reports.');
 	if (has('invoice') || has('billing') || has('chase'))
-		recs.push('Invoice follow-up agent — send reminders, escalate to SMS/calls, update CRM status on payment.');
+		recs.push('Invoice follow-up agent - send reminders, escalate to SMS/calls, update CRM status on payment.');
 	if (has('inventory') || has('stock'))
-		recs.push('Inventory sync agent — reconcile WhatsApp orders + Excel sheets + POS into a single source of truth.');
+		recs.push('Inventory sync agent - reconcile WhatsApp orders + Excel sheets + POS into a single source of truth.');
 	if (has('customer') || has('support') || has('question'))
-		recs.push('Customer Q&A agent — auto-answer FAQs in WhatsApp/Web chat, escalate only complex queries.');
+		recs.push('Customer Q&A agent - auto-answer FAQs in WhatsApp/Web chat, escalate only complex queries.');
 	if (has('report') || has('data entry') || has('entry'))
-		recs.push('Data entry + reporting agent — extract data from emails/WhatsApp/PDFs, update sheets, generate daily digests.');
+		recs.push('Data entry + reporting agent - extract data from emails/WhatsApp/PDFs, update sheets, generate daily digests.');
 
 	if (recs.length === 0)
-		recs.push('Custom agentic workflow — API-first backend replacing the manual handoffs identified above.');
+		recs.push('Custom agentic workflow - API-first backend replacing the manual handoffs identified above.');
 
-	recs.push('Central ops dashboard so the recovered time stays recovered — visibility on every agent run.');
+	recs.push('Central ops dashboard so the recovered time stays recovered - visibility on every agent run.');
 	return recs;
 }

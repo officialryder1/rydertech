@@ -23,7 +23,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 
   return {
     email: user.email,
-    // NOTE: do NOT include `icon` — it's a Svelte component (function) and is
+    // NOTE: do NOT include `icon` - it's a Svelte component (function) and is
     // not serializable across the server->client boundary (causes a 500).
     // The client resolves the icon from courseBySlug(c.slug) instead.
     myCourses: myCourses.map((c) => ({

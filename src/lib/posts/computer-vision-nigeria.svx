@@ -1,12 +1,12 @@
 ---
 title: "Computer Vision for Nigerian Businesses: Use Cases, Pricing & What to Build in 2026"
-description: "How computer vision helps Nigerian businesses with retail analytics, quality control, OCR, and face recognition — with real local use cases and honest pricing."
+description: "How computer vision helps Nigerian businesses with retail analytics, quality control, OCR, and face recognition - with real local use cases and honest pricing."
 date: 2026-08-21
 author: "RyderTech"
 slug: "computer-vision-nigeria"
 category: "AI & ML"
 readTime: "6 min read"
-excerpt: "How computer vision helps Nigerian businesses with retail analytics, quality control, OCR, and face recognition — with real local use cases and honest pricing."
+excerpt: "How computer vision helps Nigerian businesses with retail analytics, quality control, OCR, and face recognition - with real local use cases and honest pricing."
 tags: ["computer-vision", "ai", "nigeria", "image-recognition"]
 image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=1000&auto=format&fit=crop"
 views: 0

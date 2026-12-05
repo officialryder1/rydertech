@@ -1,7 +1,7 @@
 /**
  * Ops Drain Engine
  * Converts manual-process inputs into annual cost, automation ROI, and payback.
- * Pure functions — no DOM, no network. Unit-testable via node.
+ * Pure functions - no DOM, no network. Unit-testable via node.
  */
 
 export type Frequency = 'daily' | 'weekly' | 'monthly';
@@ -154,21 +154,21 @@ export function recommendStack(tasks: TaskResult[]): string[] {
 	const has = (kw: string) => tasks.some((t) => t.label.toLowerCase().includes(kw));
 
 	if (has('invoic') || has('billing'))
-		recs.push('Automated invoicing pipeline — Paystack/Stripe webhook → PDF generation → email dispatch.');
+		recs.push('Automated invoicing pipeline - Paystack/Stripe webhook → PDF generation → email dispatch.');
 	if (has('onboard'))
-		recs.push('Self-serve onboarding portal — SvelteKit forms → Supabase → templated welcome sequence.');
+		recs.push('Self-serve onboarding portal - SvelteKit forms → Supabase → templated welcome sequence.');
 	if (has('report'))
-		recs.push('Scheduled reporting service — cron job aggregates Postgres → generated dashboard + email digest.');
+		recs.push('Scheduled reporting service - cron job aggregates Postgres → generated dashboard + email digest.');
 	if (has('data entry') || has('entry'))
 		recs.push('Ingestion API + OCR/LLM extraction replacing keystroke entry, with validation rules.');
 	if (has('support') || has('enquir') || has('inquir'))
-		recs.push('AI triage layer — classify and auto-draft responses, escalate only true exceptions.');
+		recs.push('AI triage layer - classify and auto-draft responses, escalate only true exceptions.');
 	if (has('schedul') || has('booking'))
 		recs.push('Booking engine with calendar sync and automated reminders.');
 
 	if (recs.length === 0)
-		recs.push('Custom workflow automation — API-first backend replacing the manual handoffs identified above.');
+		recs.push('Custom workflow automation - API-first backend replacing the manual handoffs identified above.');
 
-	recs.push('Central ops dashboard so the recovered time stays recovered — visibility on every automated run.');
+	recs.push('Central ops dashboard so the recovered time stays recovered - visibility on every automated run.');
 	return recs;
 }

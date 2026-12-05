@@ -62,10 +62,10 @@
 	].filter(Boolean).join("|") || "direct");
 
 	const riskConfig: Record<RiskLevel, { label: string; color: string; icon: any }> = {
-		low: { label: 'Low Risk — Watchful Waiting', color: 'text-green-600', icon: ShieldCheck },
-		moderate: { label: 'Moderate Risk — Plan Now', color: 'text-amber-600', icon: Info },
-		high: { label: 'High Risk — Act Within 12 Months', color: 'text-orange-600', icon: AlertTriangle },
-		critical: { label: 'Critical Risk — Act Within 90 Days', color: 'text-red-600', icon: ShieldX }
+		low: { label: 'Low Risk - Watchful Waiting', color: 'text-green-600', icon: ShieldCheck },
+		moderate: { label: 'Moderate Risk - Plan Now', color: 'text-amber-600', icon: Info },
+		high: { label: 'High Risk - Act Within 12 Months', color: 'text-orange-600', icon: AlertTriangle },
+		critical: { label: 'Critical Risk - Act Within 90 Days', color: 'text-red-600', icon: ShieldX }
 	};
 
 	function validate(): string | null {
@@ -96,7 +96,7 @@
 		}
 		isSubmitting = true;
 		try {
-					// Always unlock — the user gets the report regardless.
+					// Always unlock - the user gets the report regardless.
 					unlocked = true;
 					localStorage.setItem('ryday_qday_email', email);
 
@@ -130,7 +130,7 @@
 			}
 		} catch (err) {
 			console.warn('Lead email failed:', err);
-			// User is already unlocked — report still shows
+			// User is already unlocked - report still shows
 		} finally {
 			isSubmitting = false;
 		}
@@ -148,7 +148,7 @@
 
 <SEOMeta
 	data={{
-		title: 'Q-Day Readiness Score — Quantum Crypto Risk Assessment | RyderTech',
+		title: 'Q-Day Readiness Score - Quantum Crypto Risk Assessment | RyderTech',
 		description: 'Is your data at risk from the quantum threat? Take the Q-Day Readiness Score: assess your post-quantum cryptography exposure, estimate revenue at risk, and get a migration action plan.',
 		canonical: 'https://www.rydertech.ng/labs/q-day-readiness',
 		image: 'https://www.rydertech.ng/icons/og-image.png'
@@ -337,7 +337,7 @@
 					href="/blog/q-day-post-quantum-cryptography-2026"
 					class="inline-flex items-center text-[var(--primary)] font-medium hover:underline"
 				>
-					Read: Q-Day Is Coming — Why Post-Quantum Cryptography Defines 2026
+					Read: Q-Day Is Coming - Why Post-Quantum Cryptography Defines 2026
 					<ArrowRight class="w-4 h-4 ml-1" />
 				</a>
 			</div>

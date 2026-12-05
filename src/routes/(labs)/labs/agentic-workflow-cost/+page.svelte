@@ -146,7 +146,7 @@
     }
     isSubmitting = true;
     try {
-      // Always unlock — a delivery failure must never block the prospect.
+      // Always unlock - a delivery failure must never block the prospect.
       unlocked = true;
       try {
         localStorage.setItem('rydertech_agentic_cost_email', email);
@@ -198,13 +198,13 @@
     low: 'Lean operation. Automation here is optimisation, not rescue.',
     moderate: 'Meaningful drag. An AI agent can reclaim weeks of staff time every year.',
     high: 'Serious leakage. Your team is spending nearly full-time on glue work an agent could own.',
-    critical: 'Critical. Manual coordination is now your largest hidden cost centre — and your biggest opportunity.',
+    critical: 'Critical. Manual coordination is now your largest hidden cost centre - and your biggest opportunity.',
   };
 </script>
 
 <SEOMeta
   data={{
-    title: 'Agentic Workflow Cost Calculator — What Manual Coordination Costs Your Business | RyderTech',
+    title: 'Agentic Workflow Cost Calculator - What Manual Coordination Costs Your Business | RyderTech',
     description:
       'Calculate the annual cost of WhatsApp orders, M-Pesa reconciliation, invoice chasing, and other manual tasks an AI agent could automate. Free, instant, no signup to calculate.',
     canonical: 'https://www.rydertech.ng/labs/agentic-workflow-cost',
@@ -227,7 +227,7 @@
         Your manual coordination has a price tag.
       </h1>
       <p class="mt-4 text-lg text-muted-foreground">
-        WhatsApp orders, M-Pesa reconciliation, invoice chasing — these glue tasks consume real staff time every day. Enter your numbers and see what an AI agent could reclaim for your business.
+        WhatsApp orders, M-Pesa reconciliation, invoice chasing - these glue tasks consume real staff time every day. Enter your numbers and see what an AI agent could reclaim for your business.
       </p>
     </header>
 
@@ -278,7 +278,7 @@
               <MessageSquare class="h-4 w-4 text-primary" />
               Manual coordination tasks
             </CardTitle>
-            <CardDescription>Add every repeated task your team does by hand — WhatsApp orders, M-Pesa reconciliation, invoice chasing, etc.</CardDescription>
+            <CardDescription>Add every repeated task your team does by hand - WhatsApp orders, M-Pesa reconciliation, invoice chasing, etc.</CardDescription>
           </CardHeader>
           <CardContent class="space-y-4">
             {#each tasks as task, i (task.id)}
@@ -421,7 +421,7 @@
                 <span>At this budget the automation costs more than it saves. Reduce scope or run cost.</span>
               {:else}
                 <AlertTriangle class="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
-                <span>Payback is {result.paybackMonths} months — long. Trim scope or target higher-volume tasks first.</span>
+                <span>Payback is {result.paybackMonths} months - long. Trim scope or target higher-volume tasks first.</span>
               {/if}
             </div>
           </CardContent>
@@ -432,7 +432,7 @@
             {#if !unlocked}
               <h3 class="text-lg font-semibold">Get the agentic blueprint</h3>
               <p class="mt-1.5 text-sm text-muted-foreground">
-                We'll send the scoped build plan for the exact tasks you entered — which agents to deploy, which APIs to connect, and what each phase costs.
+                We'll send the scoped build plan for the exact tasks you entered - which agents to deploy, which APIs to connect, and what each phase costs.
               </p>
               <form onsubmit={handleSubmit} class="mt-4 space-y-3">
                 <Input type="text" bind:value={company} placeholder="Company" />

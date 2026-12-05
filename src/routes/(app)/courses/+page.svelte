@@ -24,7 +24,7 @@
         Learn the AI Skills We <span class="bg-linear-to-r from-primary to-primary/60 bg-clip-text text-transparent">Sell on Client Projects</span>
       </h1>
       <p class="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-        Practical, project-based courses in AI automation, generative video, and LLM agents — built by the studio that ships them. No fluff, just systems you can run.
+        Practical, project-based courses in AI automation, generative video, and LLM agents - built by the studio that ships them. No fluff, just systems you can run.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a href="#catalog">
@@ -108,7 +108,7 @@
         <h2 class="text-3xl md:text-4xl font-bold mb-4">Practitioner-Led, Not Theory-Led</h2>
       </div>
       <div class="grid md:grid-cols-3 gap-8">
-        {#each [{ t: 'Built on Real Client Work', d: 'Our automations and agents run in production for paying clients — you learn the same patterns.' }, { t: 'Project-Based', d: 'Each course ends with a deployable asset: a workflow, an ad video, or a live bot.' }, { t: 'Tool-Agnostic Foundations', d: 'We teach the mental model so you can swap n8n, Gumloop, or your own stack later.' }] as benefit}
+        {#each [{ t: 'Built on Real Client Work', d: 'Our automations and agents run in production for paying clients - you learn the same patterns.' }, { t: 'Project-Based', d: 'Each course ends with a deployable asset: a workflow, an ad video, or a live bot.' }, { t: 'Tool-Agnostic Foundations', d: 'We teach the mental model so you can swap n8n, Gumloop, or your own stack later.' }] as benefit}
           <div class="text-center group">
             <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-300 mb-5">
               <Star class="w-7 h-7 text-primary" />
@@ -127,7 +127,7 @@
       <div>
         <h2 class="text-3xl md:text-4xl font-bold mb-6">Get Early-Bird Pricing</h2>
         <p class="text-xl opacity-90 mb-8 max-w-xl">
-          New cohorts and course drops go to our list first — often at founder pricing. Join below.
+          New cohorts and course drops go to our list first - often at founder pricing. Join below.
         </p>
         <a href="/contact" class="inline-flex">
           <Button variant="secondary" size="lg" class="text-lg">

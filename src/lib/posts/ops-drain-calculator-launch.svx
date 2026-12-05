@@ -1,12 +1,12 @@
 ---
 title: "We Built a Calculator That Shows Exactly How Much Manual Work Costs You"
-description: "How much is manual work costing your Nigerian business every month? Our Ops Drain Calculator reveals the real cost in naira — and how fast automation actually pays for itself."
+description: "How much is manual work costing your Nigerian business every month? Our Ops Drain Calculator reveals the real cost in naira - and how fast automation actually pays for itself."
 date: "2026-10-12"
 author: "Victor, RyderTech"
 slug: "ops-drain-calculator-launch"
 category: "Automation"
 readTime: "5 min read"
-excerpt: "Every ROI calculator we tried used American salary inputs — so the number was useless here. We built one that prices manual work in naira. Here's why that one detail changes the entire decision."
+excerpt: "Every ROI calculator we tried used American salary inputs - so the number was useless here. We built one that prices manual work in naira. Here's why that one detail changes the entire decision."
 tags: ["automation", "ops-drain", "roi-calculator", "nigeria", "process-automation"]
 image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1000&auto=format&fit=crop"
 views: 0

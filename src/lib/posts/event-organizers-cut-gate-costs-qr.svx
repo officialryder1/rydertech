@@ -1,12 +1,12 @@
 ---
 title: "Event Organizers: Cut Gate Costs With QR Check-In Automation"
-description: "A practical playbook for event organizers on replacing manual gate checks with automated QR check-in — clear times, gatecrash exposure, and the real staffing math."
+description: "A practical playbook for event organizers on replacing manual gate checks with automated QR check-in - clear times, gatecrash exposure, and the real staffing math."
 date: "2026-10-21"
 author: "Victor, RyderTech"
 slug: "event-organizers-cut-gate-costs-qr"
 category: "Case Study"
 readTime: "6 min read"
-excerpt: "The gate is where events lose money and momentum. Here's the operator's version of the fix — what to change, what it costs, and what it returns."
+excerpt: "The gate is where events lose money and momentum. Here's the operator's version of the fix - what to change, what it costs, and what it returns."
 tags: ["event-automation", "qr-check-in", "event-management", "gate-operations", "nigeria"]
 image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1000&auto=format&fit=crop"
 views: 0

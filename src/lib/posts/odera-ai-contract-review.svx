@@ -2,7 +2,7 @@
 title: "Odera: The AI Contract Review Tool Built for Nigerian Businesses Who Sign Without a Lawyer"
 date: 2026-11-22
 author: "Kenneth Victor"
-excerpt: "Most Nigerian founders and freelancers sign contracts they don't fully understand. Odera changes that — an AI that reads your contracts, flags the risky clauses in plain English, and gives you negotiation-ready recommendations. Built by RyderTech, live at odera-beta.vercel.app."
+excerpt: "Most Nigerian founders and freelancers sign contracts they don't fully understand. Odera changes that - an AI that reads your contracts, flags the risky clauses in plain English, and gives you negotiation-ready recommendations. Built by RyderTech, live at odera-beta.vercel.app."
 readTime: "7 min read"
 tags: ["ai contract review", "nigerian startups", "freelancer tools", "legal tech nigeria", "contract risk", "rydertech"]
 image: "https://www.rydertech.ng/images/blog/odera-contract-review.jpg"

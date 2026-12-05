@@ -24,7 +24,7 @@
 	const faqs: FAQItem[] = [
 		{
 			question: 'What exactly do I get in 14 days?',
-			answer: 'A working, deployable slice of your product — one core user flow (e.g., lead capture → nurture → booking, or checkout → webhook → dashboard). Running in your repo, on your infrastructure, with a live demo at day 14.'
+			answer: 'A working, deployable slice of your product - one core user flow (e.g., lead capture → nurture → booking, or checkout → webhook → dashboard). Running in your repo, on your infrastructure, with a live demo at day 14.'
 		},
 		{
 			question: 'What happens after the 14-day pilot?',
@@ -48,7 +48,7 @@
 		},
 		{
 			question: 'How do you define scope for the pilot?',
-			answer: 'We agree on exactly ONE user journey with 3–5 acceptance criteria before day 1. Example: "Anonymous visitor → fills form → receives personalized email → sees dashboard with their data." No vague "build an MVP" — a testable slice.'
+			answer: 'We agree on exactly ONE user journey with 3–5 acceptance criteria before day 1. Example: "Anonymous visitor → fills form → receives personalized email → sees dashboard with their data." No vague "build an MVP" - a testable slice.'
 		}
 	];
 
@@ -69,7 +69,7 @@
 
 <SEOMeta
 	data={{
-		title: '14-Day Proof — RyderTech',
+		title: '14-Day Proof - RyderTech',
 		description: 'Fixed-scope paid pilot: we build a working slice of your product in your repo in 14 days. Demo at day 14 or the milestone isn\'t billed. ₦150k–₦400k credited toward full build.',
 		canonical: 'https://www.rydertech.ng/14'
 	}}
@@ -88,13 +88,13 @@
 			<div class="text-center max-w-3xl mx-auto">
 				<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
 					<Zap class="w-4 h-4" />
-					<span>14-Day Proof — Fixed Scope • Your Repo • Your Credentials</span>
+					<span>14-Day Proof - Fixed Scope • Your Repo • Your Credentials</span>
 				</div>
 				<h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 mb-6">
 					We build a working slice of <span class="text-primary">your product</span> in 14 days
 				</h1>
 				<p class="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-					No vague proposals. No upfront commitment to a full project. One core user flow — running in your repo, on your infra, demo at day 14. If it's not working, you don't pay.
+					No vague proposals. No upfront commitment to a full project. One core user flow - running in your repo, on your infra, demo at day 14. If it's not working, you don't pay.
 				</p>
 				<div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
 					<Button size="lg" variant="default" href="/contact" class="gap-2 text-lg px-8 py-3">
@@ -140,7 +140,7 @@
 				<StepCard
 					step="03"
 					title="Build & Daily Syncs (Day 3–13)"
-					description="We build the agreed flow. You get a daily 2-min Loom + commit log. No black box — you see progress in real time."
+					description="We build the agreed flow. You get a daily 2-min Loom + commit log. No black box - you see progress in real time."
 					icon={Zap}
 				/>
 				<StepCard
@@ -164,7 +164,7 @@
 			<div class="grid md:grid-cols-3 gap-8">
 				<DeliverableCard
 					title="Working Code"
-					description="One complete user flow — typed, tested, deployed. Not a prototype. Runs on your Vercel, reads/writes your Supabase."
+					description="One complete user flow - typed, tested, deployed. Not a prototype. Runs on your Vercel, reads/writes your Supabase."
 					icon={Zap}
 					items={['Feature branch + PR in your repo', 'TypeScript + Zod validation', 'Unit + integration tests', 'Deployed to your Vercel preview']}
 				/>
@@ -252,7 +252,7 @@
 	<section class="py-16 px-6 md:px-12 lg:px-20 bg-primary">
 		<div class="max-w-3xl mx-auto text-center">
 			<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to prove it?</h2>
-			<p class="text-primary-100 text-lg mb-8">Book a 30-minute scoping call. We'll define the pilot scope, agree acceptance criteria, and set the day-1 start date. No pressure — just clarity.</p>
+			<p class="text-primary-100 text-lg mb-8">Book a 30-minute scoping call. We'll define the pilot scope, agree acceptance criteria, and set the day-1 start date. No pressure - just clarity.</p>
 			<Button size="lg" variant="secondary" href="/contact" class="gap-2 text-lg px-8 py-3">
 				<Zap class="w-5 h-5" />
 				Start My 14-Day Proof
@@ -262,7 +262,7 @@
 
 	<footer class="py-8 px-6 md:px-12 lg:px-20 bg-gray-50 border-t border-gray-100">
 		<div class="max-w-7xl mx-auto text-center text-sm text-gray-500">
-			<p>14-Day Proof — Fixed scope. Your repo. Your credentials. Demo at day 14 or the milestone isn't billed.</p>
+			<p>14-Day Proof - Fixed scope. Your repo. Your credentials. Demo at day 14 or the milestone isn't billed.</p>
 			<p class="mt-1"><a href="/proof" class="text-primary hover:underline">See our live systems →</a></p>
 		</div>
 	</footer>

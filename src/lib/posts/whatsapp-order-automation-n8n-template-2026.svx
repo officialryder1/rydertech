@@ -1,6 +1,6 @@
 ---
 title: "How to Automate WhatsApp Orders for a Nigerian Small Business (Free n8n Template)"
-description: "Replace your order-taker's 16 hours/week with an AI agent that reads WhatsApp messages, checks inventory, generates Paystack invoices, and logs orders — for free with our n8n template."
+description: "Replace your order-taker's 16 hours/week with an AI agent that reads WhatsApp messages, checks inventory, generates Paystack invoices, and logs orders - for free with our n8n template."
 date: "2026-09-28"
 author: "Victor, RyderTech"
 image: "https://v3b.fal.media/files/b/0aac4457/KOnKmcnDiug5rChEKTr_Q_Nql0FKlt.png"

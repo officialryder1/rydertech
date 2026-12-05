@@ -49,6 +49,6 @@ export async function sendLeadEmail(params: LeadEmailParams): Promise<void> {
 	// 2. Fallback: EmailJS (client-side, no server dependency)
 	if (await tryEmailJS(params)) return;
 
-	// 3. Both failed — caller handles error (Supabase backup runs regardless)
+	// 3. Both failed - caller handles error (Supabase backup runs regardless)
 	throw new Error('Both Resend and EmailJS failed');
 }

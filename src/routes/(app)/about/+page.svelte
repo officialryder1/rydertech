@@ -17,22 +17,22 @@
     ];
 
     const values = [
-        { icon: Target, title: 'Outcome obsession', description: 'We measure success by the result, not the deliverable — revenue, efficiency, and growth.' },
+        { icon: Target, title: 'Outcome obsession', description: 'We measure success by the result, not the deliverable - revenue, efficiency, and growth.' },
         { icon: Sparkles, title: 'Craft', description: 'Senior engineers and designers. No shortcuts, no template slop. Every line earns its place.' },
         { icon: ShieldCheck, title: 'Trust & discretion', description: 'NDA-grade handling of your data, your IP, and the details you would not post publicly.' },
-        { icon: Globe, title: 'Global standard', description: 'We build to the bar of the best studios in the world — then price for the markets we know best.' }
+        { icon: Globe, title: 'Global standard', description: 'We build to the bar of the best studios in the world - then price for the markets we know best.' }
     ];
 
     const process = [
         { icon: Compass, step: '01', title: 'Discover', description: 'We pressure-test the idea, map the users, and define what "winning" looks like in numbers.' },
-        { icon: Layers, step: '02', title: 'Design', description: 'Product-thinking and interface design that feel inevitable — fast, clear, and on-brand.' },
+        { icon: Layers, step: '02', title: 'Design', description: 'Product-thinking and interface design that feel inevitable - fast, clear, and on-brand.' },
         { icon: Code2, step: '03', title: 'Build', description: 'Modern web, mobile, and cloud stacks with AI baked in where it actually moves the needle.' },
-        { icon: Rocket, step: '04', title: 'Scale', description: 'We ship, measure, and harden — then hand you the keys with docs and a path to scale.' }
+        { icon: Rocket, step: '04', title: 'Scale', description: 'We ship, measure, and harden - then hand you the keys with docs and a path to scale.' }
     ];
 
     const regions = [
         { icon: MapPin, name: 'Lagos', note: 'Commercial & fintech hub' },
-        { icon: MapPin, name: 'Abuja', note: 'HQ — strategy & delivery' },
+        { icon: MapPin, name: 'Abuja', note: 'HQ - strategy & delivery' },
         { icon: MapPin, name: 'Port Harcourt', note: 'Enterprise & energy' },
         { icon: Globe, name: 'Remote / Worldwide', note: 'Async, borderless delivery' }
     ];
@@ -50,10 +50,10 @@
 </script>
 
 <svelte:head>
-    <title>About RyderTech — Software & AI Studio, Built for the World</title>
+    <title>About RyderTech - Software & AI Studio, Built for the World</title>
     <link rel="canonical" href="https://www.rydertech.ng/about" />
-    <meta name="description" content="RyderTech is a software and AI studio born in Nigeria and built for a global stage — engineering web, mobile, and AI products that compete worldwide." />
-    <meta property="og:title" content="About RyderTech — Software & AI Studio" />
+    <meta name="description" content="RyderTech is a software and AI studio born in Nigeria and built for a global stage - engineering web, mobile, and AI products that compete worldwide." />
+    <meta property="og:title" content="About RyderTech - Software & AI Studio" />
     <meta property="og:description" content="Born in Nigeria. Built for the world. We engineer web, mobile, and AI products that compete on a global stage." />
     <meta property="og:url" content="https://www.rydertech.ng/about" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -78,7 +78,7 @@
 
             <p class="text-xl md:text-2xl text-white/80 max-w-3xl mt-6 leading-relaxed">
                 RyderTech is a software &amp; AI studio that engineers web, mobile, and cloud products
-                to a global standard — then ships them from Lagos to London, Abuja to anywhere.
+                to a global standard - then ships them from Lagos to London, Abuja to anywhere.
             </p>
 
             <div class="flex flex-col sm:flex-row gap-4 mt-10">
@@ -116,12 +116,12 @@
                     <h2 class="text-3xl md:text-4xl font-black mb-5 leading-tight">A studio with a global bar and a founder's obsession.</h2>
                     <p class="text-lg text-gray-600 leading-relaxed mb-4">
                         RyderTech started with a simple, stubborn belief: businesses in Nigeria and across Africa
-                        deserve software that is as sharp, fast, and reliable as anything shipped from Silicon Valley or London —
+                        deserve software that is as sharp, fast, and reliable as anything shipped from Silicon Valley or London -
                         without the enterprise price tag or the hand-off to juniors.
                     </p>
                     <p class="text-lg text-gray-600 leading-relaxed mb-4">
                         Six years on, we engineer production-grade web apps, mobile products, and AI systems for founders,
-                        enterprises, and governments — and we do it with the same discipline we'd demand for our own company.
+                        enterprises, and governments - and we do it with the same discipline we'd demand for our own company.
                     </p>
                     <p class="text-lg text-gray-600 leading-relaxed">
                         We are not an agency that disappears after launch. We are the technical co-founder you wish you'd hired earlier.
@@ -158,7 +158,7 @@
             <div class="text-center mb-14" in:fly={{ y: 20, duration: 500, easing: cubicOut }}>
                 <Badge variant="outline" class="mb-4">What we believe</Badge>
                 <h2 class="text-3xl md:text-4xl font-black mb-4">Four standards we never trade.</h2>
-                <p class="text-xl text-gray-500 max-w-2xl mx-auto">The principles that show up in every engagement — from first call to final deploy.</p>
+                <p class="text-xl text-gray-500 max-w-2xl mx-auto">The principles that show up in every engagement - from first call to final deploy.</p>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {#each values as v}
@@ -180,7 +180,7 @@
             <div class="text-center mb-14" in:fly={{ y: 20, duration: 500, easing: cubicOut }}>
                 <Badge class="mb-4 bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20">How we work</Badge>
                 <h2 class="text-3xl md:text-4xl font-black mb-4">From idea to scale, in four moves.</h2>
-                <p class="text-xl text-gray-500 max-w-2xl mx-auto">A clear, senior-led process — no mystery, no junior gap.</p>
+                <p class="text-xl text-gray-500 max-w-2xl mx-auto">A clear, senior-led process - no mystery, no junior gap.</p>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {#each process as p}
@@ -201,7 +201,7 @@
             <div class="text-center mb-14" in:fly={{ y: 20, duration: 500, easing: cubicOut }}>
                 <Badge variant="outline" class="mb-4">Leadership &amp; craft</Badge>
                 <h2 class="text-3xl md:text-4xl font-black mb-4">Senior by default.</h2>
-                <p class="text-xl text-gray-500 max-w-2xl mx-auto">The people who own your outcome — and the disciplines behind every build.</p>
+                <p class="text-xl text-gray-500 max-w-2xl mx-auto">The people who own your outcome - and the disciplines behind every build.</p>
             </div>
 
             <!-- anchor founder -->
@@ -239,7 +239,7 @@
         <div class="container mx-auto max-w-4xl text-center relative z-10" in:fade={{ duration: 500 }}>
             <h2 class="text-3xl md:text-5xl font-black mb-5">Let's build something the world notices.</h2>
             <p class="text-xl opacity-90 max-w-2xl mx-auto mb-10">
-                Tell us what you're making. We'll show you exactly how we'd ship it — with the same bar we hold for every client.
+                Tell us what you're making. We'll show you exactly how we'd ship it - with the same bar we hold for every client.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href="/contact">

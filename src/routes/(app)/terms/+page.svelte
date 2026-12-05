@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Terms & Conditions for RyderTech — Abuja-based web development & AI agency.
+	// Terms & Conditions for RyderTech - Abuja-based web development & AI agency.
 	// These apply to all client projects, labs tools, courses, and lead magnets.
 	// Last updated: 2026-10-03.
 	const effectiveDate = '2026-10-03';

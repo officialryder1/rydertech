@@ -1,5 +1,5 @@
 /**
- * Readiness Audit Engine — 9-question "90-Day Automation Audit" scorer.
+ * Readiness Audit Engine - 9-question "90-Day Automation Audit" scorer.
  *
  * Pure functions. No DOM, no network, no Supabase. Headless-smoke-testable:
  *   node --experimental-strip-types smoke.mts
@@ -32,40 +32,40 @@ export type Sector =
 export type Confidence = 'HIGH' | 'MEDIUM' | 'LOW';
 export type Severity = 'low' | 'moderate' | 'high' | 'critical';
 
-/** Q2 — dropdown ranges, midpoint used and disclosed on the report face. */
+/** Q2 - dropdown ranges, midpoint used and disclosed on the report face. */
 export type HoursRange = 'lt5' | '5to10' | '10to20' | '20to40' | 'gt40';
-/** Q3 — error frequency, mapped to an implied rate. */
+/** Q3 - error frequency, mapped to an implied rate. */
 export type ErrorFrequency = 'rarely' | 'monthly' | 'weekly' | 'daily';
-/** Q8 — staff cost ranges for the team doing the work. */
+/** Q8 - staff cost ranges for the team doing the work. */
 export type StaffCostRange = 'lt200k' | '200to500k' | '500kto1m' | '1mto2m' | 'gt2m';
-/** Q6 / Q9 — 1-5 scales. */
+/** Q6 / Q9 - 1-5 scales. */
 export type Scale15 = 1 | 2 | 3 | 4 | 5;
 
 export interface AuditInput {
 	sector: Sector;
-	/** Q1 — selected manual workflows. */
+	/** Q1 - selected manual workflows. */
 	manualTasks: string[];
-	/** Q2 — hours/week combined across the team. */
+	/** Q2 - hours/week combined across the team. */
 	hoursRange: HoursRange;
-	/** Q3 — error frequency. */
+	/** Q3 - error frequency. */
 	errorFrequency: ErrorFrequency;
-	/** Q4 — biggest consequence of errors. */
+	/** Q4 - biggest consequence of errors. */
 	consequence: string;
-	/** Q5 — data state. */
+	/** Q5 - data state. */
 	dataState: string;
-	/** Q6 — self-assessed data quality. */
+	/** Q6 - self-assessed data quality. */
 	dataQuality: Scale15;
-	/** Q7 — tools already in use. */
+	/** Q7 - tools already in use. */
 	tools: string[];
-	/** Q8 — average monthly staff cost for the team doing this work. */
+	/** Q8 - average monthly staff cost for the team doing this work. */
 	staffCostRange: StaffCostRange;
-	/** Q9 — team comfort with technology. */
+	/** Q9 - team comfort with technology. */
 	techComfort: Scale15;
 	/** Team size, used only to convert a monthly cost into a loaded hourly rate. */
 	teamSize?: number;
 	/**
 	 * Recurring monthly cost to run the automation (hosting, APIs, retainer).
-	 * Not a question — it is a platform assumption, defaulted from the shipped
+	 * Not a question - it is a platform assumption, defaulted from the shipped
 	 * ops-drain preset and disclosed in the report's assumptions block.
 	 */
 	monthlyRunCost?: number;
@@ -95,7 +95,7 @@ export interface RoiEstimate {
 }
 
 export interface AuditResult {
-	/** Stored, not user-supplied — computed on insert. */
+	/** Stored, not user-supplied - computed on insert. */
 	confidence: Confidence;
 	/** Present only when confidence !== 'LOW'. */
 	roi_estimate: RoiEstimate | null;
@@ -105,13 +105,13 @@ export interface AuditResult {
 	/** 0-100 readiness index across the three dimensions. */
 	readiness_score: number;
 	dimensions: { process_maturity: number; data_readiness: number; team_capability: number };
-	/** Report section 1 — the single biggest gap. */
+	/** Report section 1 - the single biggest gap. */
 	top_gap: { title: string; finding: string; next_step: string };
-	/** Report section 2 — 3 prioritised moves. */
+	/** Report section 2 - 3 prioritised moves. */
 	automation_sequence: { priority: number; title: string; approach: string; complexity: 'low' | 'medium' | 'high' }[];
-	/** Report section 3 — assumptions footnote rendered on the face of the report. */
+	/** Report section 3 - assumptions footnote rendered on the face of the report. */
 	assumptions: string[];
-	/** Verbatim citation strings — never paraphrase these. */
+	/** Verbatim citation strings - never paraphrase these. */
 	citations: string[];
 }
 
@@ -119,7 +119,7 @@ export interface AuditResult {
 // Lookup tables
 // ---------------------------------------------------------------------------
 
-/** Q2 midpoints — disclosed on the report face. */
+/** Q2 midpoints - disclosed on the report face. */
 export const HOURS_MIDPOINT: Record<HoursRange, number> = {
 	lt5: 2.5,
 	'5to10': 7.5,
@@ -145,7 +145,7 @@ export const ERROR_RATE_PCT: Record<ErrorFrequency, number> = {
 	daily: 18
 };
 
-/** Q8 midpoints — monthly NGN for the team doing the work. */
+/** Q8 midpoints - monthly NGN for the team doing the work. */
 export const STAFF_COST_MIDPOINT: Record<StaffCostRange, number> = {
 	lt200k: 150_000,
 	'200to500k': 350_000,
@@ -154,11 +154,11 @@ export const STAFF_COST_MIDPOINT: Record<StaffCostRange, number> = {
 	gt2m: 2_500_000
 };
 
-/** Working hours per person per month — converts a monthly cost to a loaded hourly rate. */
+/** Working hours per person per month - converts a monthly cost to a loaded hourly rate. */
 export const WORK_HOURS_PER_MONTH = 160;
 
 /**
- * Default recurring cost to run a shipped automation. Not a question — it mirrors the
+ * Default recurring cost to run a shipped automation. Not a question - it mirrors the
  * shipped ops-drain preset (NGN 60,000/mo platform run cost) and is disclosed in the
  * report's assumptions block. Pass `monthlyRunCost` to override.
  */
@@ -262,7 +262,7 @@ export function confidenceOf(input: AuditInput): { confidence: Confidence; reaso
 
 	if (!hasHours || !hasCost) {
 		const missing = [!hasHours && 'hours/week', !hasCost && 'staff cost'].filter(Boolean).join(' and ');
-		return { confidence: 'LOW', reason: `ROI withheld — ${missing} not provided.` };
+		return { confidence: 'LOW', reason: `ROI withheld - ${missing} not provided.` };
 	}
 	if (!hasError) return { confidence: 'MEDIUM', reason: null };
 	return { confidence: 'HIGH', reason: null };
@@ -293,11 +293,11 @@ export function computeAudit(input: AuditInput): AuditResult {
 		const netMonthly = monthlySaving - monthlyRunCost;
 		const netPayback = netMonthly > 0 ? round(pilot_cost / netMonthly, 1) : null;
 
-		// Suppress the headline when the automation's own run cost eats the saving —
+		// Suppress the headline when the automation's own run cost eats the saving -
 		// same discipline as the confidence flag: withhold rather than overstate.
 		const headlineSuppressed =
 			netMonthly <= 0
-				? `Headline withheld — at ${formatNaira(monthlyRunCost)}/month to run, this automation costs more than the manual work it replaces. Reduce scope or raise the workload.`
+				? `Headline withheld - at ${formatNaira(monthlyRunCost)}/month to run, this automation costs more than the manual work it replaces. Reduce scope or raise the workload.`
 				: null;
 
 		const threshold = ninetyDayThresholdHrsWk(pilot_cost, hourly);
@@ -361,7 +361,7 @@ export function computeAudit(input: AuditInput): AuditResult {
 			`Midpoint used for range answers (${HOURS_LABEL[input.hoursRange]} -> ${HOURS_MIDPOINT[input.hoursRange]} hrs/wk).`
 		);
 	} else {
-		assumptions.push('Hours per week not provided — no time-cost figure is shown.');
+		assumptions.push('Hours per week not provided - no time-cost figure is shown.');
 	}
 
 	if (hasCost) {
@@ -369,7 +369,7 @@ export function computeAudit(input: AuditInput): AuditResult {
 			`Staff cost converted to a loaded hourly rate using the midpoint of the selected range (NGN ${STAFF_COST_MIDPOINT[input.staffCostRange].toLocaleString()}/mo per person) divided by ${WORK_HOURS_PER_MONTH} working hours/month, then applied to your combined weekly hours.`
 		);
 	} else {
-		assumptions.push('Staff cost not provided — no ROI figure is shown.');
+		assumptions.push('Staff cost not provided - no ROI figure is shown.');
 	}
 
 	if (hasError) {
@@ -377,7 +377,7 @@ export function computeAudit(input: AuditInput): AuditResult {
 			`Error frequency (${input.errorFrequency}) mapped to an implied ${ERROR_RATE_PCT[input.errorFrequency]}% rework rate.`
 		);
 	} else {
-		assumptions.push('Error frequency not provided — rework cost is excluded from the estimate.');
+		assumptions.push('Error frequency not provided - rework cost is excluded from the estimate.');
 	}
 
 	assumptions.push(`Pilot priced at the ${complexity}-complexity ${input.sector.replace(/_/g, ' ')} rate.`);
@@ -408,7 +408,7 @@ function buildTopGap(dim: string, input: AuditInput): AuditResult['top_gap'] {
 		return {
 			title: 'Manual process load',
 			finding: `Your team spends ${HOURS_LABEL[input.hoursRange]} on ${input.manualTasks.length} manual workflow${input.manualTasks.length === 1 ? '' : 's'}, with errors occurring ${input.errorFrequency}. That is the single largest recoverable cost in the business.`,
-			next_step: 'Automate the highest-frequency workflow first — that is where the hours are.'
+			next_step: 'Automate the highest-frequency workflow first - that is where the hours are.'
 		};
 	}
 	if (dim === 'data_readiness') {

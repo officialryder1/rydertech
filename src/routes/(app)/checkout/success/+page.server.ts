@@ -8,7 +8,7 @@ const SECRET = env.PAYSTACK_SECRET_KEY;
 
 // Server-side enrollment: when Paystack redirects back here with ?reference=...,
 // verify the transaction and write the purchase row DIRECTLY (admin client, RLS
-// bypass). This runs on page load — no client-side JS poll needed, so a paid
+// bypass). This runs on page load - no client-side JS poll needed, so a paid
 // user is enrolled instantly and can never be stuck "confirming".
 // Falls back to the client poll only if the server check is inconclusive.
 async function enrollFromReference(reference: string, user: any) {
@@ -52,7 +52,7 @@ export const load: PageServerLoad = async ({ url, locals }) => {
     throw redirect(302, `/login?redirect=${encodeURIComponent(url.pathname + url.search)}`);
   }
 
-  // Server-side enroll on load (robust — no client JS dependency).
+  // Server-side enroll on load (robust - no client JS dependency).
   // Paystack may return the reference in either ?reference= or ?trxref=; try both.
   if (reference) await enrollFromReference(reference, user);
   if (trxref && trxref !== reference) await enrollFromReference(trxref, user);

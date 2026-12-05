@@ -1,6 +1,6 @@
 /**
  * Nigerian Payment Gateway Fee & Payout Speed Calculator Engine
- * Pure functions — no DOM, no network. Unit-testable.
+ * Pure functions - no DOM, no network. Unit-testable.
  */
 
 export interface GatewayInput {

@@ -3,7 +3,7 @@
  * Assesses how prepared an organisation is for the quantum-computing threat to
  * classical cryptography (a.k.a. "Q-Day").
  *
- * Pure functions — no DOM, no network. Unit-testable via node.
+ * Pure functions - no DOM, no network. Unit-testable via node.
  */
 
 export interface QDayInput {
@@ -105,7 +105,7 @@ export function computeQDayRisk(input: QDayInput): QDayResult {
 		},
 		{
 			label: 'Endpoint Patchability',
-			description: `${pct(input.endpointPatchablePct)}% of endpoints have automated patch capability — essential for deploying post-quantum updates.`,
+			description: `${pct(input.endpointPatchablePct)}% of endpoints have automated patch capability - essential for deploying post-quantum updates.`,
 			impact: pct(input.endpointPatchablePct) < 30 ? 'critical'
 				: pct(input.endpointPatchablePct) < 60 ? 'high'
 					: pct(input.endpointPatchablePct) < 85 ? 'moderate' : 'low',

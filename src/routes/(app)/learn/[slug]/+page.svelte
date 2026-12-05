@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-  <title>{data.course.title} — Watch | RyderTech</title>
+  <title>{data.course.title} - Watch | RyderTech</title>
   <meta name="robots" content="noindex" />
 </svelte:head>
 

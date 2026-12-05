@@ -142,7 +142,7 @@
 		}
 		isSubmitting = true;
 		try {
-			// Always unlock — a delivery failure must never block the prospect.
+			// Always unlock - a delivery failure must never block the prospect.
 			unlocked = true;
 			try {
 				localStorage.setItem('rydertech_ops_drain_email', email);
@@ -174,7 +174,7 @@
 					});
 
 					// Best-effort DB backup, non-blocking if Supabase is off.
-					// supabase-js does NOT throw on a rejected write — it returns
+					// supabase-js does NOT throw on a rejected write - it returns
 					// { error }. The old bare `catch` never fired, so a schema drift
 					// (missing column) silently dropped every lead with no alert.
 					// Check the returned error explicitly and log it.
@@ -215,7 +215,7 @@
 
 <SEOMeta
 	data={{
-		title: 'Ops Drain Calculator — What Manual Processes Really Cost You | RyderTech',
+		title: 'Ops Drain Calculator - What Manual Processes Really Cost You | RyderTech',
 		description:
 			'Calculate the annual cost of your manual business processes, the hours automation recovers, and the payback period on an automation build. Free, instant, no signup to calculate.',
 		canonical: 'https://www.rydertech.ng/labs/ops-drain'
@@ -409,7 +409,7 @@
 							{:else}
 								<AlertTriangle class="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
 								<span>
-									Payback is {result.paybackMonths} months — long. Trim scope or target higher-volume tasks first.
+									Payback is {result.paybackMonths} months - long. Trim scope or target higher-volume tasks first.
 								</span>
 							{/if}
 						</div>
@@ -421,7 +421,7 @@
 						{#if !unlocked}
 							<h3 class="text-lg font-semibold">Get the full automation blueprint</h3>
 							<p class="mt-1.5 text-sm text-muted-foreground">
-								We'll send the scoped build plan for the exact tasks you entered — the systems, the
+								We'll send the scoped build plan for the exact tasks you entered - the systems, the
 								sequence, and what each phase costs.
 							</p>
 							<form onsubmit={handleSubmit} class="mt-4 space-y-3">

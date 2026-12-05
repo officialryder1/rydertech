@@ -73,7 +73,7 @@
         </p>
         <p class="text-xs text-gray-500">Reference: {data.reference}</p>
       {:else}
-        <!-- Webhook/verify not yet confirmed — still let the user reach the course (it self-enrolls). -->
+        <!-- Webhook/verify not yet confirmed - still let the user reach the course (it self-enrolls). -->
         <Loader2 class="w-14 h-14 text-primary mx-auto" />
         <h1 class="text-2xl font-bold">Opening your course…</h1>
         <p class="text-muted-foreground">

@@ -2,7 +2,7 @@
   import Seo from '$lib/components/seo/Seo.svelte';
   import Breadcrumbs from '$lib/components/seo/Breadcrumbs.svelte';
 
-  const title = 'Port Harcourt Web Design — RyderTech Labs';
+  const title = 'Port Harcourt Web Design - RyderTech Labs';
   const description = 'Web design and AI software services for Port Harcourt businesses: responsive sites, local SEO, e-commerce, and automation solutions.';
   const canonical = 'https://www.rydertech.ng/locations/port-harcourt-web-design';
   const keywords = 'Port Harcourt web design, Port Harcourt website design, web design Port Harcourt';
@@ -83,11 +83,11 @@
       <dl class="mt-4 space-y-2 text-sm">
         <div>
           <dt class="font-medium">Typical project</dt>
-          <dd>Small business site: ₦250,000 — ₦500,000+</dd>
+          <dd>Small business site: ₦250,000 - ₦500,000+</dd>
         </div>
         <div>
           <dt class="font-medium">E-commerce</dt>
-          <dd>From ₦500,000 — ₦1,500,000+</dd>
+          <dd>From ₦500,000 - ₦1,500,000+</dd>
         </div>
       </dl>
       <a href="/contact" class="mt-4 inline-block text-sm font-medium text-primary">Contact us →</a>
@@ -166,7 +166,7 @@
         </svg>
       </button>
       {#if faq2}
-        <p class="mt-2 text-muted-foreground">Yes — we integrate local payment gateways and international processors depending on your needs.</p>
+        <p class="mt-2 text-muted-foreground">Yes - we integrate local payment gateways and international processors depending on your needs.</p>
       {/if}
     </div>
   </section>

@@ -7,10 +7,10 @@ import {
 import type { Component } from 'svelte';
 
 /**
- * RyderTech Courses — single source of truth for the /courses catalog.
+ * RyderTech Courses - single source of truth for the /courses catalog.
  *
  * To add a course: append one object to `courses` below. The hub page, the
- * [slug] detail page, the sitemap, and the JSON-LD all read from this array —
+ * [slug] detail page, the sitemap, and the JSON-LD all read from this array -
  * no new route code required.
  *
  * `checkoutUrl` points at the external host (Gumroad/Podia) that owns payment
@@ -60,7 +60,7 @@ export const courses: Course[] = [
     format: 'Self-paced video',
     outcome: 'Ship 5 production automations (lead capture → CRM → follow-up) by graduation.',
     description:
-      'The flagship RyderTech course. Learn to design, build, and operate real business automations using n8n / Make, LLM agents, and webhooks — wired into the tools SMEs already use (Gmail, Sheets, WhatsApp, Calendly). We go beyond toy demos: error handling, rate limits, human-in-the-loop approvals, and monitoring so your flows survive contact with production.',
+      'The flagship RyderTech course. Learn to design, build, and operate real business automations using n8n / Make, LLM agents, and webhooks - wired into the tools SMEs already use (Gmail, Sheets, WhatsApp, Calendly). We go beyond toy demos: error handling, rate limits, human-in-the-loop approvals, and monitoring so your flows survive contact with production.',
     outcomes: [
       'Architect automation workflows with n8n / Make + LLM nodes',
       'Connect Gmail, Google Sheets, WhatsApp, and Calendly via webhooks',
@@ -151,7 +151,7 @@ export const courses: Course[] = [
     format: 'Self-paced video',
     outcome: 'Cut a real weekly manual process by 70%.',
     description:
-      'A pragmatic entry point for non-technical operators. Map your recurring busywork, then apply AI assistants and simple automations to reclaim hours every week. Connects directly to the Ops-Drain diagnostic on RyderTech /labs — bring a process, leave with it automated.',
+      'A pragmatic entry point for non-technical operators. Map your recurring busywork, then apply AI assistants and simple automations to reclaim hours every week. Connects directly to the Ops-Drain diagnostic on RyderTech /labs - bring a process, leave with it automated.',
     outcomes: [
       'Map and score repetitive processes',
       'Set up AI assistants for drafts & summaries',

@@ -218,7 +218,7 @@
 
 <SEOMeta
 	data={{
-		title: 'ClauseScan — Free AI Contract Risk Review | RyderTech',
+		title: 'ClauseScan - Free AI Contract Risk Review | RyderTech',
 		description:
 			'Paste a contract and get an instant AI risk score, the worst clauses flagged in plain English, and a full report with redline wording. ₦2,500 one-time. No signup to scan.',
 		canonical: 'https://www.rydertech.ng/labs/clausescan'
@@ -241,7 +241,7 @@
 				Don't sign what you haven't read.
 			</h1>
 			<p class="mt-4 text-lg text-muted-foreground">
-				Paste a contract and ClauseScan flags the risky clauses in plain English — free. Unlock the full
+				Paste a contract and ClauseScan flags the risky clauses in plain English - free. Unlock the full
 				report for ₦2,500 and get redline wording for every problem clause.
 			</p>
 		</header>
@@ -265,7 +265,7 @@
 								{/each}
 							</select>
 						</div>
-						<CardDescription>Paste the contract body. PDF upload is on the way — for now copy the text in.</CardDescription>
+						<CardDescription>Paste the contract body. PDF upload is on the way - for now copy the text in.</CardDescription>
 					</CardHeader>
 					<CardContent class="space-y-3">
 						<Textarea
@@ -383,7 +383,7 @@
 									{#if paying}
 										<Loader2 class="mr-2 h-4 w-4 animate-spin" /> Opening Paystack…
 									{:else}
-										Unlock full report — ₦{CLAUSESCAN_PRICE_NGN.toLocaleString()}
+										Unlock full report - ₦{CLAUSESCAN_PRICE_NGN.toLocaleString()}
 									{/if}
 								</Button>
 							</form>

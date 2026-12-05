@@ -1,5 +1,5 @@
 /**
- * Internal Lead Nurture Automation — RyderTech
+ * Internal Lead Nurture Automation - RyderTech
  *
  * This module automates our own lead nurture pipeline:
  * 1. Watches for new leads in Supabase (contact_submissions + newsletter_subscriptions)
@@ -100,198 +100,198 @@ const TOOL_URLS: Record<string, string> = {
 const EXTENDED_TEMPLATES: Record<string, Record<number, { subject: string; body: (name: string, toolUrl: string) => string }>> = {
 	website_rater: {
 		1: {
-			subject: 'Your Website Review — the 1-line version',
-			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the Website Review. The headline: your site has specific, fixable gaps that are costing you leads and credibility every day.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 quick wins that move the needle fastest.\n\n— Victor, RyderTech`
+			subject: 'Your Website Review - the 1-line version',
+			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the Website Review. The headline: your site has specific, fixable gaps that are costing you leads and credibility every day.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 quick wins that move the needle fastest.\n\n- Victor, RyderTech`
 		},
 		2: {
 			subject: '3 quick wins for a higher-converting site',
-			body: (name, toolUrl) => `Hi ${name},\n\nThe three fixes that consistently lift conversion for sites like yours:\n\n1. Above-the-fold clarity — headline + subhead + CTA in the first 3 seconds.\n2. Trust signals — logos, testimonials, concrete outcomes near every ask.\n3. Friction removal — kill fields, auto-fill, one-click actions where possible.\n\nImplement those and your score jumps 2-3 points. That's real revenue.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nThe three fixes that consistently lift conversion for sites like yours:\n\n1. Above-the-fold clarity - headline + subhead + CTA in the first 3 seconds.\n2. Trust signals - logos, testimonials, concrete outcomes near every ask.\n3. Friction removal - kill fields, auto-fill, one-click actions where possible.\n\nImplement those and your score jumps 2-3 points. That's real revenue.\n\n- Victor, RyderTech`
 		},
 		3: {
 			subject: 'Worth a 15-minute CRO audit?',
-			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If the review showed gaps you want to close, the next step is a 15-minute CRO audit — I'll walk your live site, prioritize the fixes, and quote the implementation.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If the review showed gaps you want to close, the next step is a 15-minute CRO audit - I'll walk your live site, prioritize the fixes, and quote the implementation.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n- Victor, RyderTech`
 		}
 	},
 	visibility: {
 		1: {
-			subject: 'Your Local Visibility audit — the 1-line version',
-			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the Local Visibility Audit. The headline: customers near you are searching for what you do — and they're finding competitors instead.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 local SEO moves that actually move the map pin.\n\n— Victor, RyderTech`
+			subject: 'Your Local Visibility audit - the 1-line version',
+			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the Local Visibility Audit. The headline: customers near you are searching for what you do - and they're finding competitors instead.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 local SEO moves that actually move the map pin.\n\n- Victor, RyderTech`
 		},
 		2: {
 			subject: '3 local SEO moves that move the map pin',
-			body: (name, toolUrl) => `Hi ${name},\n\nThe three things that consistently improve local rank for Nigerian businesses:\n\n1. GBP completeness — every field filled, photos weekly, Q&A answered.\n2. Review velocity — a system that asks happy customers at the moment of delight.\n3. Location pages — one per service area, with schema, not a single "Contact Us".\n\nDo those three and the map pack clicks compound.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nThe three things that consistently improve local rank for Nigerian businesses:\n\n1. GBP completeness - every field filled, photos weekly, Q&A answered.\n2. Review velocity - a system that asks happy customers at the moment of delight.\n3. Location pages - one per service area, with schema, not a single "Contact Us".\n\nDo those three and the map pack clicks compound.\n\n- Victor, RyderTech`
 		},
 		3: {
 			subject: 'Worth a 15-minute local audit?',
-			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want more map-pack visibility, the next step is a 15-minute local audit — I'll check your GBP health, citation consistency, and review gap vs competitors.\n\nBook it: https://www.rydertech.ng/contact\n\nIf the timing's off, reply "later" and I'll circle back.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want more map-pack visibility, the next step is a 15-minute local audit - I'll check your GBP health, citation consistency, and review gap vs competitors.\n\nBook it: https://www.rydertech.ng/contact\n\nIf the timing's off, reply "later" and I'll circle back.\n\n- Victor, RyderTech`
 		}
 	},
 	aeo: {
 		1: {
-			subject: 'Your AI Search Readiness audit — the 1-line version',
-			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the AI Search Readiness Audit. The headline: AI answer engines are citing your competitors for queries you should own.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 content patterns that get cited.\n\n— Victor, RyderTech`
+			subject: 'Your AI Search Readiness audit - the 1-line version',
+			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the AI Search Readiness Audit. The headline: AI answer engines are citing your competitors for queries you should own.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 content patterns that get cited.\n\n- Victor, RyderTech`
 		},
 		2: {
 			subject: '3 content patterns that get cited by AI',
-			body: (name, toolUrl) => `Hi ${name},\n\nThe three patterns AI engines consistently cite:\n\n1. Direct answers — H2 question → 40-60 word definitive answer → cite source.\n2. Structured data — FAQ, HowTo, Product schema on every key page.\n3. Authority signals — author bios, dates, citations, unique data points.\n\nPublish in that format and you become the source, not the alternative.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nThe three patterns AI engines consistently cite:\n\n1. Direct answers - H2 question → 40-60 word definitive answer → cite source.\n2. Structured data - FAQ, HowTo, Product schema on every key page.\n3. Authority signals - author bios, dates, citations, unique data points.\n\nPublish in that format and you become the source, not the alternative.\n\n- Victor, RyderTech`
 		},
 		3: {
 			subject: 'Worth a 15-minute AEO audit?',
-			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want to be the answer AI gives, the next step is a 15-minute AEO audit — I'll check your current citations, schema coverage, and content gaps vs competitors.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want to be the answer AI gives, the next step is a 15-minute AEO audit - I'll check your current citations, schema coverage, and content gaps vs competitors.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n- Victor, RyderTech`
 		}
 	},
 	clausescan: {
 		1: {
-			subject: 'Your Contract Risk scan — the 1-line version',
-			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running ClauseScan. The headline: your contract has clauses that could cost you — and they're fixable before you sign.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 red flags every Nigerian contract should check.\n\n— Victor, RyderTech`
+			subject: 'Your Contract Risk scan - the 1-line version',
+			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running ClauseScan. The headline: your contract has clauses that could cost you - and they're fixable before you sign.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 red flags every Nigerian contract should check.\n\n- Victor, RyderTech`
 		},
 		2: {
 			subject: '3 red flags in every Nigerian contract',
-			body: (name, toolUrl) => `Hi ${name},\n\nThe three clauses that most often bite Nigerian businesses:\n\n1. One-sided indemnity — you indemnify them for everything; they indemnify you for nothing.\n2. Unilateral termination — they can fire you for convenience; you need cause.\n3. IP assignment — your work product becomes theirs, even pre-existing IP.\n\nRedline those three and you've neutralized 80% of the downside.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nThe three clauses that most often bite Nigerian businesses:\n\n1. One-sided indemnity - you indemnify them for everything; they indemnify you for nothing.\n2. Unilateral termination - they can fire you for convenience; you need cause.\n3. IP assignment - your work product becomes theirs, even pre-existing IP.\n\nRedline those three and you've neutralized 80% of the downside.\n\n- Victor, RyderTech`
 		},
 		3: {
 			subject: 'Worth a 15-minute contract review?',
-			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you have a contract in play, the next step is a 15-minute review — I'll flag the risky clauses and give you redline wording.\n\nBook it: https://www.rydertech.ng/contact\n\nIf the deal's not ready, reply "later" and I'll check back.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you have a contract in play, the next step is a 15-minute review - I'll flag the risky clauses and give you redline wording.\n\nBook it: https://www.rydertech.ng/contact\n\nIf the deal's not ready, reply "later" and I'll check back.\n\n- Victor, RyderTech`
 		}
 	},
 	gateway_calc: {
 		1: {
-			subject: 'Your Payment Gateway audit — the 1-line version',
-			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the Payment Gateway Calculator. The headline: you're likely overpaying on processing fees — and the gap compounds monthly.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 fee traps Nigerian merchants miss.\n\n— Victor, RyderTech`
+			subject: 'Your Payment Gateway audit - the 1-line version',
+			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the Payment Gateway Calculator. The headline: you're likely overpaying on processing fees - and the gap compounds monthly.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 fee traps Nigerian merchants miss.\n\n- Victor, RyderTech`
 		},
 		2: {
 			subject: '3 fee traps Nigerian merchants miss',
-			body: (name, toolUrl) => `Hi ${name},\n\nThe three places fees hide:\n\n1. International card markup — 3.5-4.5% on foreign cards vs 1.5% local.\n2. Settlement delay cost — T+3 vs T+1 is free float for them, cash gap for you.\n3. Chargeback fees — ₦2,000-5,000 per dispute, often avoidable with 3DS.\n\nSwitch the right gateway and the savings pay for the migration in month one.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nThe three places fees hide:\n\n1. International card markup - 3.5-4.5% on foreign cards vs 1.5% local.\n2. Settlement delay cost - T+3 vs T+1 is free float for them, cash gap for you.\n3. Chargeback fees - ₦2,000-5,000 per dispute, often avoidable with 3DS.\n\nSwitch the right gateway and the savings pay for the migration in month one.\n\n- Victor, RyderTech`
 		},
 		3: {
 			subject: 'Worth a 15-minute gateway optimization?',
-			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want to stop leaking margin to processors, the next step is a 15-minute gateway audit — I'll model your exact volume mix and quote the switch.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll circle back.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want to stop leaking margin to processors, the next step is a 15-minute gateway audit - I'll model your exact volume mix and quote the switch.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll circle back.\n\n- Victor, RyderTech`
 		}
 	},
 	agentic_cost: {
 		1: {
-			subject: 'Your Agentic Workflow audit — the 1-line version',
-			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the Agentic Workflow Cost Calculator. The headline: manual WhatsApp orders, M-Pesa reconciliation, and invoice chasing are costing you staff-days every month — and an AI agent pays for itself fast.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 agent patterns that recover the most time.\n\n— Victor, RyderTech`
+			subject: 'Your Agentic Workflow audit - the 1-line version',
+			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the Agentic Workflow Cost Calculator. The headline: manual WhatsApp orders, M-Pesa reconciliation, and invoice chasing are costing you staff-days every month - and an AI agent pays for itself fast.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 agent patterns that recover the most time.\n\n- Victor, RyderTech`
 		},
 		2: {
 			subject: '3 agent patterns that recover the most staff time',
-			body: (name, toolUrl) => `Hi ${name},\n\nThe three AI agent deployments with the fastest payback for Nigerian ops:\n\n1. WhatsApp order agent — reads messages, creates orders, confirms stock, replies.\n2. Reconciliation agent — matches Paystack/Flutterwave to invoices, flags gaps.\n3. Invoice chaser — polite follow-ups on overdue, escalates only real exceptions.\n\nEach replaces 2-4 hours of daily human work. The ROI is measurable in week one.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nThe three AI agent deployments with the fastest payback for Nigerian ops:\n\n1. WhatsApp order agent - reads messages, creates orders, confirms stock, replies.\n2. Reconciliation agent - matches Paystack/Flutterwave to invoices, flags gaps.\n3. Invoice chaser - polite follow-ups on overdue, escalates only real exceptions.\n\nEach replaces 2-4 hours of daily human work. The ROI is measurable in week one.\n\n- Victor, RyderTech`
 		},
 		3: {
 			subject: 'Worth a 15-minute agent scoping call?',
-			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want to deploy an agent that actually executes (not just chats), the next step is a 15-minute scoping call — I'll map your workflow and quote the build.\n\nBook it: https://www.rydertech.ng/contact\n\nIf the timing's off, reply "later" and I'll check back next quarter.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want to deploy an agent that actually executes (not just chats), the next step is a 15-minute scoping call - I'll map your workflow and quote the build.\n\nBook it: https://www.rydertech.ng/contact\n\nIf the timing's off, reply "later" and I'll check back next quarter.\n\n- Victor, RyderTech`
 		}
 	},
 	q_day: {
 		1: {
-			subject: 'Your Q-Day Readiness audit — the 1-line version',
-			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the Q-Day Readiness Checker. The headline: post-quantum crypto is coming — and the migration window is narrower than most teams think.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 PQC migration steps to start now.\n\n— Victor, RyderTech`
+			subject: 'Your Q-Day Readiness audit - the 1-line version',
+			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the Q-Day Readiness Checker. The headline: post-quantum crypto is coming - and the migration window is narrower than most teams think.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 PQC migration steps to start now.\n\n- Victor, RyderTech`
 		},
 		2: {
 			subject: '3 PQC migration steps to start now',
-			body: (name, toolUrl) => `Hi ${name},\n\nThe three things you can do today without breaking production:\n\n1. Inventory — list every TLS cert, SSH key, JWT signing key, VPN cert.\n2. Hybrid — enable hybrid KEM (X25519+Kyber) on load balancers and APIs.\n3. Crypto-agility — abstract key generation behind an interface so you can swap algorithms.\n\nStart these three and you're ahead of 95% of the market when standards finalize.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nThe three things you can do today without breaking production:\n\n1. Inventory - list every TLS cert, SSH key, JWT signing key, VPN cert.\n2. Hybrid - enable hybrid KEM (X25519+Kyber) on load balancers and APIs.\n3. Crypto-agility - abstract key generation behind an interface so you can swap algorithms.\n\nStart these three and you're ahead of 95% of the market when standards finalize.\n\n- Victor, RyderTech`
 		},
 		3: {
 			subject: 'Worth a 15-minute crypto-agility audit?',
-			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want a concrete migration plan with timelines, the next step is a 15-minute crypto-agility audit — I'll inventory your surface and quote the phased migration.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll circle back.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want a concrete migration plan with timelines, the next step is a 15-minute crypto-agility audit - I'll inventory your surface and quote the phased migration.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll circle back.\n\n- Victor, RyderTech`
 		}
 	},
 	gpt6_checker: {
 		1: {
-			subject: 'Your GPT-6 Readiness audit — the 1-line version',
-			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the GPT-6 Readiness Checker. The headline: autonomous agents are coming — and the businesses that prepare their data, workflows, and permissions now will deploy first.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 prep steps that unlock agent readiness.\n\n— Victor, RyderTech`
+			subject: 'Your GPT-6 Readiness audit - the 1-line version',
+			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the GPT-6 Readiness Checker. The headline: autonomous agents are coming - and the businesses that prepare their data, workflows, and permissions now will deploy first.\n\nHere's your branded audit you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 prep steps that unlock agent readiness.\n\n- Victor, RyderTech`
 		},
 		2: {
 			subject: '3 prep steps that unlock agent readiness',
-			body: (name, toolUrl) => `Hi ${name},\n\nThe three foundations every agent deployment needs:\n\n1. Structured data — APIs with OpenAPI specs, not scraped HTML.\n2. Permission scopes — least-privilege tokens per agent task, not admin keys.\n3. Observability — every agent action logged, replayable, auditable.\n\nBuild those three and you can deploy agents safely the day models are ready.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nThe three foundations every agent deployment needs:\n\n1. Structured data - APIs with OpenAPI specs, not scraped HTML.\n2. Permission scopes - least-privilege tokens per agent task, not admin keys.\n3. Observability - every agent action logged, replayable, auditable.\n\nBuild those three and you can deploy agents safely the day models are ready.\n\n- Victor, RyderTech`
 		},
 		3: {
 			subject: 'Worth a 15-minute agent-readiness audit?',
-			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want to be agent-ready, the next step is a 15-minute readiness audit — I'll check your API surface, auth model, and data contracts.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want to be agent-ready, the next step is a 15-minute readiness audit - I'll check your API surface, auth model, and data contracts.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n- Victor, RyderTech`
 		}
 	},
 	headline_studio: {
 		1: {
-			subject: 'Your Headline Studio results — the 1-line version',
-			body: (name, toolUrl) => `Hi ${name},\n\nThanks for using the Headline Studio. The headline: your best headline scored well — but the gap to "viral" is specific and closable.\n\nHere's your branded report you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 formulas that consistently outperform.\n\n— Victor, RyderTech`
+			subject: 'Your Headline Studio results - the 1-line version',
+			body: (name, toolUrl) => `Hi ${name},\n\nThanks for using the Headline Studio. The headline: your best headline scored well - but the gap to "viral" is specific and closable.\n\nHere's your branded report you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 formulas that consistently outperform.\n\n- Victor, RyderTech`
 		},
 		2: {
 			subject: '3 headline formulas that consistently outperform',
-			body: (name, toolUrl) => `Hi ${name},\n\nThe three formulas with the highest CTR across Nigerian audiences:\n\n1. Curiosity + Number — "7 things your [competitor] won't tell you about [topic]"\n2. How-To + Outcome — "How to [achieve outcome] without [pain point]"\n3. Social Proof + Specificity — "How [known company] cut [metric] by [%] in [time]"\n\nTest those three formats and your CTR lifts 20-40%.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nThe three formulas with the highest CTR across Nigerian audiences:\n\n1. Curiosity + Number - "7 things your [competitor] won't tell you about [topic]"\n2. How-To + Outcome - "How to [achieve outcome] without [pain point]"\n3. Social Proof + Specificity - "How [known company] cut [metric] by [%] in [time]"\n\nTest those three formats and your CTR lifts 20-40%.\n\n- Victor, RyderTech`
 		},
 		3: {
 			subject: 'Worth a 15-minute content strategy call?',
-			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want a content system that compounds, the next step is a 15-minute strategy call — I'll map your topics to the formulas that convert.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want a content system that compounds, the next step is a 15-minute strategy call - I'll map your topics to the formulas that convert.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back.\n\n- Victor, RyderTech`
 		}
 	},
 	content_repurposer: {
 		1: {
-			subject: 'Your Content Repurposer results — the 1-line version',
-			body: (name, toolUrl) => `Hi ${name},\n\nThanks for using the Content Repurposer. The headline: one piece of content just became 6 platform-native posts — and the distribution is where the leverage lives.\n\nHere's your branded report you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 distribution habits that compound reach.\n\n— Victor, RyderTech`
+			subject: 'Your Content Repurposer results - the 1-line version',
+			body: (name, toolUrl) => `Hi ${name},\n\nThanks for using the Content Repurposer. The headline: one piece of content just became 6 platform-native posts - and the distribution is where the leverage lives.\n\nHere's your branded report you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 distribution habits that compound reach.\n\n- Victor, RyderTech`
 		},
 		2: {
 			subject: '3 distribution habits that compound reach',
-			body: (name, toolUrl) => `Hi ${name},\n\nThe three habits that turn one post into sustained traffic:\n\n1. LinkedIn first (long-form) → Twitter thread (hooks) → Newsletter (deep dive) same week.\n2. Remix: each platform gets native formatting, not cross-posted screenshots.\n3. Republish: the LinkedIn post becomes next month's newsletter intro with new data.\n\nSystematize those three and one idea feeds your calendar for 30 days.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nThe three habits that turn one post into sustained traffic:\n\n1. LinkedIn first (long-form) → Twitter thread (hooks) → Newsletter (deep dive) same week.\n2. Remix: each platform gets native formatting, not cross-posted screenshots.\n3. Republish: the LinkedIn post becomes next month's newsletter intro with new data.\n\nSystematize those three and one idea feeds your calendar for 30 days.\n\n- Victor, RyderTech`
 		},
 		3: {
 			subject: 'Worth a 15-minute content system call?',
-			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want a content flywheel, the next step is a 15-minute call — I'll design your repurposing pipeline and the automation that runs it.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll circle back.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want a content flywheel, the next step is a 15-minute call - I'll design your repurposing pipeline and the automation that runs it.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll circle back.\n\n- Victor, RyderTech`
 		}
 	},
 	property_chatbot: {
 		1: {
-			subject: 'Your Property Chatbot lead — the 1-line version',
-			body: (name, toolUrl) => `Hi ${name},\n\nThanks for trying the Property Chatbot. The headline: a qualified prospect just told you exactly what they want, where, and when — and the lead is warm.\n\nHere's your branded lead report you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 follow-up moves that convert property leads.\n\n— Victor, RyderTech`
+			subject: 'Your Property Chatbot lead - the 1-line version',
+			body: (name, toolUrl) => `Hi ${name},\n\nThanks for trying the Property Chatbot. The headline: a qualified prospect just told you exactly what they want, where, and when - and the lead is warm.\n\nHere's your branded lead report you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 follow-up moves that convert property leads.\n\n- Victor, RyderTech`
 		},
 		2: {
 			subject: '3 follow-up moves that convert property leads',
-			body: (name, toolUrl) => `Hi ${name},\n\nThe three moves that consistently close inspection-to-offer:\n\n1. Call within 2 hours — reference the specific property they viewed.\n2. Send a 1-page brochure — photos, price, amenities, location map.\n3. Propose 2 inspection slots — "Thursday 10am or Saturday 2pm?" reduces friction.\n\nDo those three and your inspection-to-offer rate jumps.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nThe three moves that consistently close inspection-to-offer:\n\n1. Call within 2 hours - reference the specific property they viewed.\n2. Send a 1-page brochure - photos, price, amenities, location map.\n3. Propose 2 inspection slots - "Thursday 10am or Saturday 2pm?" reduces friction.\n\nDo those three and your inspection-to-offer rate jumps.\n\n- Victor, RyderTech`
 		},
 		3: {
 			subject: 'Worth a 15-minute proptech call?',
-			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want a chatbot that qualifies and books inspections 24/7, the next step is a 15-minute call — I'll show you the Veripasshub integration for property.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll circle back.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want a chatbot that qualifies and books inspections 24/7, the next step is a 15-minute call - I'll show you the Veripasshub integration for property.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll circle back.\n\n- Victor, RyderTech`
 		}
 	},
 	cost_estimator: {
 		1: {
-			subject: 'Your Website Cost estimate — the 1-line version',
-			body: (name, toolUrl) => `Hi ${name},\n\nThanks for using the Website Cost Estimator. The headline: your vision has a realistic price tag — and the scope-to-budget fit is the #1 predictor of project success.\n\nHere's your branded estimate you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 scope decisions that save the most budget.\n\n— Victor, RyderTech`
+			subject: 'Your Website Cost estimate - the 1-line version',
+			body: (name, toolUrl) => `Hi ${name},\n\nThanks for using the Website Cost Estimator. The headline: your vision has a realistic price tag - and the scope-to-budget fit is the #1 predictor of project success.\n\nHere's your branded estimate you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 scope decisions that save the most budget.\n\n- Victor, RyderTech`
 		},
 		2: {
 			subject: '3 scope decisions that save the most budget',
-			body: (name, toolUrl) => `Hi ${name},\n\nThe three choices that keep a Nigerian web project on budget:\n\n1. Phase 1 = core user journey only; everything else is Phase 2+.\n2. Use Supabase Auth + Storage + Realtime — kills 3 vendor contracts.\n3. Design system first (Tailwind + shadcn) — no custom CSS debt.\n\nThose three decisions typically save 30-40% vs a "build everything" quote.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nThe three choices that keep a Nigerian web project on budget:\n\n1. Phase 1 = core user journey only; everything else is Phase 2+.\n2. Use Supabase Auth + Storage + Realtime - kills 3 vendor contracts.\n3. Design system first (Tailwind + shadcn) - no custom CSS debt.\n\nThose three decisions typically save 30-40% vs a "build everything" quote.\n\n- Victor, RyderTech`
 		},
 		3: {
 			subject: 'Worth a 15-minute scoping call?',
-			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want a phased build plan with fixed milestones, the next step is a 15-minute scoping call — I'll break your estimate into phases with dates and deliverables.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want a phased build plan with fixed milestones, the next step is a 15-minute scoping call - I'll break your estimate into phases with dates and deliverables.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll check back next quarter.\n\n- Victor, RyderTech`
 		}
 	},
 	agent_templates: {
 		1: {
-			subject: 'Your Agent Template library access — the 1-line version',
-			body: (name, toolUrl) => `Hi ${name},\n\nThanks for browsing the Agent Template Library. The headline: pre-built n8n workflows for WhatsApp orders, inventory sync, M-Pesa reconciliation, and Paystack automation — ready to deploy.\n\nHere's your branded access you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 templates with the fastest ROI.\n\n— Victor, RyderTech`
+			subject: 'Your Agent Template library access - the 1-line version',
+			body: (name, toolUrl) => `Hi ${name},\n\nThanks for browsing the Agent Template Library. The headline: pre-built n8n workflows for WhatsApp orders, inventory sync, M-Pesa reconciliation, and Paystack automation - ready to deploy.\n\nHere's your branded access you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 templates with the fastest ROI.\n\n- Victor, RyderTech`
 		},
 		2: {
 			subject: '3 templates with the fastest ROI',
-			body: (name, toolUrl) => `Hi ${name},\n\nThe three n8n templates that pay for themselves in week one:\n\n1. WhatsApp → Order → Supabase — customer messages, agent creates order, confirms stock.\n2. Paystack Webhook → Invoice PDF → Email → Slack — zero manual reconciliation.\n3. Inventory Threshold → Supplier PO → WhatsApp — auto-reorder before stockout.\n\nImport, connect credentials, activate. That's it.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nThe three n8n templates that pay for themselves in week one:\n\n1. WhatsApp → Order → Supabase - customer messages, agent creates order, confirms stock.\n2. Paystack Webhook → Invoice PDF → Email → Slack - zero manual reconciliation.\n3. Inventory Threshold → Supplier PO → WhatsApp - auto-reorder before stockout.\n\nImport, connect credentials, activate. That's it.\n\n- Victor, RyderTech`
 		},
 		3: {
 			subject: 'Worth a 15-minute n8n build call?',
-			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want custom workflows beyond the templates, the next step is a 15-minute call — I'll map your processes to n8n and quote the build.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll circle back.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If you want custom workflows beyond the templates, the next step is a 15-minute call - I'll map your processes to n8n and quote the build.\n\nBook it: https://www.rydertech.ng/contact\n\nIf now's not the time, reply "later" and I'll circle back.\n\n- Victor, RyderTech`
 		}
 	},
 	automation_readiness: {
 		1: {
-			subject: 'Your Automation Readiness blueprint — the 1-line version',
-			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the Automation Readiness Diagnostic. The headline: you now have a prioritized roadmap of exactly which workflows to automate first, with Nigerian build costs and payback periods.\n\nHere's your full blueprint you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 automation patterns that recover the most staff time for firms your size.\n\n— Victor, RyderTech`
+			subject: 'Your Automation Readiness blueprint - the 1-line version',
+			body: (name, toolUrl) => `Hi ${name},\n\nThanks for running the Automation Readiness Diagnostic. The headline: you now have a prioritized roadmap of exactly which workflows to automate first, with Nigerian build costs and payback periods.\n\nHere's your full blueprint you can keep/share: https://www.rydertech.ng${toolUrl}\n\nIn two days I'll send the 3 automation patterns that recover the most staff time for firms your size.\n\n- Victor, RyderTech`
 		},
 		2: {
 			subject: '3 automation patterns that recover the most staff time',
-			body: (name, toolUrl) => `Hi ${name},\n\nThe three automations with the fastest payback for Nigerian SMBs:\n\n1. Invoicing & billing — webhook → PDF → auto-send. Kills monthly reconciliation.\n2. Client onboarding — self-serve forms → database → welcome sequence. No copy-paste.\n3. Reporting — scheduled job aggregates data → emails digest. Zero manual pulls.\n\nIf any of those are still human-powered in your shop, that's exactly what we'd automate first.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nThe three automations with the fastest payback for Nigerian SMBs:\n\n1. Invoicing & billing - webhook → PDF → auto-send. Kills monthly reconciliation.\n2. Client onboarding - self-serve forms → database → welcome sequence. No copy-paste.\n3. Reporting - scheduled job aggregates data → emails digest. Zero manual pulls.\n\nIf any of those are still human-powered in your shop, that's exactly what we'd automate first.\n\n- Victor, RyderTech`
 		},
 		3: {
 			subject: 'Worth a 15-minute scoping call?',
-			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If the roadmap made you wince, the next step is a 15-minute scoping call — I'll show you what automating your top task actually looks like and what it costs.\n\nGrab a slot: https://www.rydertech.ng/contact\n\nIf the timing's off, just reply "later" and I'll check back next quarter.\n\n— Victor, RyderTech`
+			body: (name, toolUrl) => `Hi ${name},\n\nI'll stop here. If the roadmap made you wince, the next step is a 15-minute scoping call - I'll show you what automating your top task actually looks like and what it costs.\n\nGrab a slot: https://www.rydertech.ng/contact\n\nIf the timing's off, just reply "later" and I'll check back next quarter.\n\n- Victor, RyderTech`
 		}
 	}
 };
@@ -592,7 +592,7 @@ export class InternalNurtureAutomation {
 // ---- Database Schema (run in Supabase SQL Editor) ----
 
 export const NURTURE_STATE_SCHEMA = `
--- Nurture State Table — tracks inbound lead nurture sequence progress
+-- Nurture State Table - tracks inbound lead nurture sequence progress
 -- Run in Supabase SQL Editor
 
 create table if not exists public.nurture_state (

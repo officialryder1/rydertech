@@ -126,28 +126,28 @@ export function computeGpt6Readiness(input: Gpt6Input): Gpt6Result {
       ? 'Ready in 3-6 months'
       : level === 'emerging'
       ? 'Ready in 6-12 months'
-      : '12+ months — start with AI literacy training';
+      : '12+ months - start with AI literacy training';
 
   // Risks
   const risks: string[] = [];
   if (input.dataReadiness === 'none' || input.dataReadiness === 'some') {
-    risks.push('Data access — GPT-6 needs clean, connected data to act reliably');
+    risks.push('Data access - GPT-6 needs clean, connected data to act reliably');
   }
   if (input.technicalMaturity <= 2) {
-    risks.push('Technical debt — legacy systems can bottleneck agent workflows');
+    risks.push('Technical debt - legacy systems can bottleneck agent workflows');
   }
   if (input.currentAiUsage === 'none') {
-    risks.push('AI naivety — team may over-trust outputs without proper eval');
+    risks.push('AI naivety - team may over-trust outputs without proper eval');
   }
   if (input.aiBudgetUsd < 5000) {
-    risks.push('Underfunded — GPT-6 API costs can spike with autonomous agents');
+    risks.push('Underfunded - GPT-6 API costs can spike with autonomous agents');
   }
-  if (risks.length === 0) risks.push('No major blockers identified — move fast but instrument everything');
+  if (risks.length === 0) risks.push('No major blockers identified - move fast but instrument everything');
 
   // Next steps
   const nextSteps: string[] = [];
   if (input.dataReadiness !== 'ml-ready') {
-    nextSteps.push('Audit data access — inventory APIs, databases, and documents GPT-6 agents will need');
+    nextSteps.push('Audit data access - inventory APIs, databases, and documents GPT-6 agents will need');
   }
   if (input.currentAiUsage === 'none') {
     nextSteps.push('Start with ChatGPT Business for your team to learn the tools before going autonomous');
@@ -159,23 +159,23 @@ export function computeGpt6Readiness(input: Gpt6Input): Gpt6Result {
     nextSteps.push('Build a small agent prototype: 1 workflow, 1 week, measurable outcome');
   }
   if (input.aiBudgetUsd >= 20000) {
-    nextSteps.push('Allocate budget for an AI agent pilot — scope, build, measure in 2-week sprints');
+    nextSteps.push('Allocate budget for an AI agent pilot - scope, build, measure in 2-week sprints');
   }
   if (nextSteps.length === 0) {
-    nextSteps.push("You're well-positioned — start with a bounded agent workflow in your highest-impact area");
+    nextSteps.push("You're well-positioned - start with a bounded agent workflow in your highest-impact area");
   }
 
   // Service recommendation based on readiness + work type
   let recommendedService: string;
   let recommendedServiceLink: string;
   if (level === 'ready-to-scale' || level === 'prepared') {
-    recommendedService = 'AI Agent Automation — autonomous workflows for your team';
+    recommendedService = 'AI Agent Automation - autonomous workflows for your team';
     recommendedServiceLink = '/services/ai';
   } else if (level === 'emerging') {
-    recommendedService = 'AI Strategy & Readiness Audit — get your data and team GPT-6 ready';
+    recommendedService = 'AI Strategy & Readiness Audit - get your data and team GPT-6 ready';
     recommendedServiceLink = '/services/ai';
   } else {
-    recommendedService = 'AI Training Workshop — bring your team up to speed on generative AI';
+    recommendedService = 'AI Training Workshop - bring your team up to speed on generative AI';
     recommendedServiceLink = '/services/ai';
   }
 

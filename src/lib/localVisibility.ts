@@ -2,9 +2,9 @@
  * Local Visibility Engine
  * Turns a business's local-presence inputs into a 0-100 "findability" score,
  * an estimate of how many local customers search but can't find them, and the
- * revenue that leak represents — then maps the gaps to a RyderTech fix plan.
+ * revenue that leak represents - then maps the gaps to a RyderTech fix plan.
  *
- * Pure functions — no DOM, no network. Reuses opsDrain's formatMoney for output.
+ * Pure functions - no DOM, no network. Reuses opsDrain's formatMoney for output.
  * All "search volume" numbers are transparent ESTIMATES (clearly labelled) so the
  * tool works with zero external APIs (no Places API key, no cost).
  */
@@ -12,11 +12,11 @@
 export type Currency = 'NGN' | 'USD';
 
 export interface EngineInput {
-	/** business / brand name — for personalised report + share link */
+	/** business / brand name - for personalised report + share link */
 	businessName: string;
 	/** coarse category used for the local-search-volume estimate */
 	category: string;
-	/** city — drives the local-search-volume multiplier */
+	/** city - drives the local-search-volume multiplier */
 	city: string;
 	/** owns a working website */
 	haveWebsite: boolean;
@@ -56,7 +56,7 @@ export interface EngineResult {
 	estMonthlySearches: number;
 	/** estimated local customers searching but unable to find you each month */
 	estMissed: number;
-	/** estMissed × avgCustomerValue — annualised revenue left on the table */
+	/** estMissed × avgCustomerValue - annualised revenue left on the table */
 	revenueAtRisk: number;
 	/** ranked gaps holding the score down */
 	gaps: Gap[];
@@ -135,7 +135,7 @@ function scoreLocalVisibility(input: EngineInput): number {
 	if (!input.socialOnly) s += 8; // owns a real digital asset, not just social handles
 	if (input.haveWebsite && input.gbpVerified) s += 7; // consistent NAP across web + maps
 
-	// Paid buffer (max 10) — fills the gap but at a recurring cost
+	// Paid buffer (max 10) - fills the gap but at a recurring cost
 	if (input.runPaidAds) s += 10;
 
 	return s;
@@ -147,7 +147,7 @@ function buildGaps(input: EngineInput): Gap[] {
 	if (!input.haveWebsite) {
 		gaps.push({
 			factor: 'No website',
-			impact: '~46% of all Google searches have local intent — most never reach you.',
+			impact: '~46% of all Google searches have local intent - most never reach you.',
 			severity: 'critical'
 		});
 	} else if (!input.websiteResponsive) {
@@ -161,7 +161,7 @@ function buildGaps(input: EngineInput): Gap[] {
 	if (!input.haveGoogleBusinessProfile) {
 		gaps.push({
 			factor: 'No Google Business Profile',
-			impact: 'You are absent from Google Maps and the local 3-pack — invisible for "near me".',
+			impact: 'You are absent from Google Maps and the local 3-pack - invisible for "near me".',
 			severity: 'critical'
 		});
 	} else if (!input.gbpVerified) {
@@ -190,7 +190,7 @@ function buildGaps(input: EngineInput): Gap[] {
 	if (input.socialOnly && !input.haveWebsite) {
 		gaps.push({
 			factor: 'Social-only presence',
-			impact: 'Instagram/Facebook followers are rented audiences — you own no searchable asset.',
+			impact: 'Instagram/Facebook followers are rented audiences - you own no searchable asset.',
 			severity: 'high'
 		});
 	}
@@ -206,7 +206,7 @@ function buildVerdict(f: Findability, input: EngineInput): string {
 		case 'hard-to-find':
 			return `${name} shows up only some of the time. You win the searches you should, but bleed the rest to better-optimised rivals.`;
 		case 'findable':
-			return `${name} is reasonably findable — but the top of the local results is still up for grabs.`;
+			return `${name} is reasonably findable - but the top of the local results is still up for grabs.`;
 		case 'dominant':
 			return `${name} owns its local search presence. Keep the reviews and citations flowing to stay there.`;
 	}
@@ -215,10 +215,10 @@ function buildVerdict(f: Findability, input: EngineInput): string {
 function buildEnhancements(): string[] {
 	return [
 		'Claim & verify a Google Business Profile with accurate name, address, phone, hours, and categories.',
-		'Launch a fast, mobile-first website — most local searches happen on phones, and Google ranks for it.',
-		'Build a reviews engine — automated follow-ups to push past 20+ genuine five-star reviews.',
-		'Lay a local SEO foundation — location pages, LocalBusiness schema, and consistent citations.',
-		'Own your audience — convert social followers into website subscribers and email you control.'
+		'Launch a fast, mobile-first website - most local searches happen on phones, and Google ranks for it.',
+		'Build a reviews engine - automated follow-ups to push past 20+ genuine five-star reviews.',
+		'Lay a local SEO foundation - location pages, LocalBusiness schema, and consistent citations.',
+		'Own your audience - convert social followers into website subscribers and email you control.'
 	];
 }
 

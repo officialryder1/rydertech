@@ -62,7 +62,7 @@ CRITICAL INSTRUCTIONS:
 3. Always include a strong hook in the first line.
 4. Follow character limits strictly.
 5. Include relevant hashtags where appropriate.
-6. Never fabricate facts — only rephrase what's in the source content.
+6. Never fabricate facts - only rephrase what's in the source content.
 7. If the source content is too short or doesn't provide enough material for a platform, generate just one post saying "Content too brief for [platform] repurposing" and provide a generic hook.
 
 RESPONSE FORMAT:

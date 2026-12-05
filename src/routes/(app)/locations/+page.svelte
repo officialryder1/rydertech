@@ -2,7 +2,7 @@
   import Seo from '$lib/components/seo/Seo.svelte';
   import Breadcrumbs from '$lib/components/seo/Breadcrumbs.svelte';
 
-  const title = 'Locations — RyderTech Labs';
+  const title = 'Locations - RyderTech Labs';
   const description = 'Find RyderTech web & AI software services across Nigerian cities: Abuja, Lagos, Port Harcourt and more.';
   const canonical = 'https://www.rydertech.ng/locations';
   const keywords = 'locations, Abuja, Lagos, Port Harcourt, web design Nigeria, AI software Nigeria';

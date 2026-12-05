@@ -1,6 +1,6 @@
 ---
 title: "Why AI Agents Are Finally Useful for African Small Businesses"
-description: "Agentic automation is moving from experiments to production. For African SMEs juggling WhatsApp, M-Pesa, and Excel, the payoff is real — if you start with the right workflows."
+description: "Agentic automation is moving from experiments to production. For African SMEs juggling WhatsApp, M-Pesa, and Excel, the payoff is real - if you start with the right workflows."
 date: 2026-09-28
 author: "RyderTech"
 slug: "ai-agents-african-small-businesses-2026"

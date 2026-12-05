@@ -1,7 +1,7 @@
 /**
  * AI Search Readiness (AEO) Engine
  * Scores how likely a business is to be CITED by answer engines (Google AI
- * Overviews, ChatGPT, Gemini, Siri) rather than buried. Pure functions — no
+ * Overviews, ChatGPT, Gemini, Siri) rather than buried. Pure functions - no
  * DOM, no network, no external APIs. Reuses opsDrain's formatMoney for output.
  *
  * AEO = Answer Engine Optimization. The unit of win is being quoted as the
@@ -29,7 +29,7 @@ export interface EngineInput {
 	contentFresh: boolean;
 	/** local entity signal (LocalBusiness schema / consistent citations) */
 	hasLocalSignal: boolean;
-	/** approximate monthly organic visitors — proxy for answer-surface scale */
+	/** approximate monthly organic visitors - proxy for answer-surface scale */
 	monthlyVisitors: number;
 	/** average value of one referred customer, in the chosen currency */
 	avgCustomerValue: number;
@@ -92,7 +92,7 @@ function buildGaps(input: EngineInput): Gap[] {
 	if (!input.haveWebsite) {
 		gaps.push({
 			factor: 'No crawlable website',
-			impact: 'Answer engines have nothing to read — you cannot be cited without a source.',
+			impact: 'Answer engines have nothing to read - you cannot be cited without a source.',
 			severity: 'critical'
 		});
 	}
@@ -152,11 +152,11 @@ function buildGaps(input: EngineInput): Gap[] {
 function buildVerdict(r: AiReadiness): string {
 	switch (r) {
 		case 'invisible':
-			return 'You are effectively invisible to answer engines. When customers ask AI for a business like yours, a competitor gets named — not you.';
+			return 'You are effectively invisible to answer engines. When customers ask AI for a business like yours, a competitor gets named - not you.';
 		case 'partial':
 			return 'You show up sometimes, but you are not structured to be the cited answer. Most AI queries about your space name someone else.';
 		case 'ready':
-			return 'You are reasonably AI-readable — but the top-of-answer spot is still up for grabs. A few fixes lock it in.';
+			return 'You are reasonably AI-readable - but the top-of-answer spot is still up for grabs. A few fixes lock it in.';
 		case 'dominant':
 			return 'Answer engines can read, cite, and trust you. You are the source AI names. Keep the schema and authority flowing.';
 	}
@@ -164,11 +164,11 @@ function buildVerdict(r: AiReadiness): string {
 
 function buildEnhancements(): string[] {
 	return [
-		'Deploy structured data — FAQPage, LocalBusiness, and Article JSON-LD so LLMs parse meaning, not guess.',
-		'Build direct-answer content — Q&A pages mapped to the exact queries your customers ask AI.',
-		'Lock your entity — a clear About/author definition and consistent NAP across the web.',
-		'Earn authority citations — press, partnerships, and listings LLMs already trust.',
-		'Keep content fresh — a maintenance cadence so answer engines treat you as current.'
+		'Deploy structured data - FAQPage, LocalBusiness, and Article JSON-LD so LLMs parse meaning, not guess.',
+		'Build direct-answer content - Q&A pages mapped to the exact queries your customers ask AI.',
+		'Lock your entity - a clear About/author definition and consistent NAP across the web.',
+		'Earn authority citations - press, partnerships, and listings LLMs already trust.',
+		'Keep content fresh - a maintenance cadence so answer engines treat you as current.'
 	];
 }
 

@@ -2,7 +2,7 @@
   import Seo from '$lib/components/seo/Seo.svelte';
   import Breadcrumbs from '$lib/components/seo/Breadcrumbs.svelte';
 
-  const title = 'Lagos Web Design — RyderTech Labs';
+  const title = 'Lagos Web Design - RyderTech Labs';
   const description = 'Professional web design and AI software in Lagos: responsive websites, e-commerce, SEO, and AI assistants for businesses in Lagos.';
   const canonical = 'https://www.rydertech.ng/locations/lagos-web-design';
   const keywords = 'Lagos web design, Lagos website design, web design Lagos, Nigeria web design';
@@ -79,15 +79,15 @@
 
     <aside class="rounded-lg border p-5 bg-white/50">
       <h3 class="font-semibold">Local to Lagos?</h3>
-      <p class="text-sm text-muted-foreground mt-2">We work with Lagos brands of all sizes — we understand local market behaviour and fast mobile networks.</p>
+      <p class="text-sm text-muted-foreground mt-2">We work with Lagos brands of all sizes - we understand local market behaviour and fast mobile networks.</p>
       <dl class="mt-4 space-y-2 text-sm">
         <div>
           <dt class="font-medium">Typical project</dt>
-          <dd>Small business site: ₦250,000 — ₦500,000+</dd>
+          <dd>Small business site: ₦250,000 - ₦500,000+</dd>
         </div>
         <div>
           <dt class="font-medium">E-commerce</dt>
-          <dd>From ₦500,000 — ₦1,800,000+</dd>
+          <dd>From ₦500,000 - ₦1,800,000+</dd>
         </div>
       </dl>
       <a href="/contact" class="mt-4 inline-block text-sm font-medium text-primary">Contact us →</a>
@@ -166,7 +166,7 @@
         </svg>
       </button>
       {#if faq2}
-        <p class="mt-2 text-muted-foreground">Yes — we integrate local payment gateways and international processors depending on your needs.</p>
+        <p class="mt-2 text-muted-foreground">Yes - we integrate local payment gateways and international processors depending on your needs.</p>
       {/if}
     </div>
   </section>

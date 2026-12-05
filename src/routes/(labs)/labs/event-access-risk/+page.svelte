@@ -140,7 +140,7 @@
 		}
 		isSubmitting = true;
 		try {
-			// Always unlock — a delivery failure must never block the prospect.
+			// Always unlock - a delivery failure must never block the prospect.
 			unlocked = true;
 			try {
 				localStorage.setItem('rydertech_event_risk_email', email);
@@ -203,9 +203,9 @@
 
 <SEOMeta
 	data={{
-		title: 'Event Access Risk Scanner — Gate Bottleneck & Gatecrash Exposure | RyderTech',
+		title: 'Event Access Risk Scanner - Gate Bottleneck & Gatecrash Exposure | RyderTech',
 		description:
-			'Calculate how long your event gate will back up, how many guests slip in free, and what it costs. Free diagnostic from the Veripasshub team — no signup to scan.',
+			'Calculate how long your event gate will back up, how many guests slip in free, and what it costs. Free diagnostic from the Veripasshub team - no signup to scan.',
 		canonical: 'https://www.rydertech.ng/labs/event-access-risk'
 	}}
 />
@@ -227,7 +227,7 @@
 			</h1>
 			<p class="mt-4 text-lg text-muted-foreground">
 				Most event teams never calculate it. Enter your real numbers and see how long your gate
-				backs up, how many guests slip in free, and what it costs you — then watch a live
+				backs up, how many guests slip in free, and what it costs you - then watch a live
 				Veripasshub invite QR in action.
 			</p>
 		</header>
@@ -328,7 +328,7 @@
 							See the Veripasshub fix, live
 						</CardTitle>
 						<CardDescription>
-							This is exactly how a Veripasshub invite scans — signed, single-use, sub-second at the gate.
+							This is exactly how a Veripasshub invite scans - signed, single-use, sub-second at the gate.
 						</CardDescription>
 					</CardHeader>
 					<CardContent class="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
@@ -344,7 +344,7 @@
 								{qrGenerating ? 'Generating…' : 'Generate a sample invite QR'}
 							</Button>
 							<p class="text-xs text-muted-foreground">
-								Point your phone camera at it — it decodes a signed invite payload. No app, no list-scanning.
+								Point your phone camera at it - it decodes a signed invite payload. No app, no list-scanning.
 							</p>
 						</div>
 					</CardContent>
@@ -364,7 +364,7 @@
 						</p>
 						<p class="text-sm text-muted-foreground">
 							Under QR verification this drops to <span class="font-medium text-primary">{result.gateTimeMinQr} min</span>
-							— {result.gateTimeSavedMin} min saved.
+							- {result.gateTimeSavedMin} min saved.
 						</p>
 					</CardHeader>
 					<CardContent>
@@ -416,7 +416,7 @@
 						{#if !unlocked}
 							<h3 class="text-lg font-semibold">Get the Veripasshub upgrade plan</h3>
 							<p class="mt-1.5 text-sm text-muted-foreground">
-								We'll send the scoped fix for your exact risk profile — the QR system, the gate
+								We'll send the scoped fix for your exact risk profile - the QR system, the gate
 								dashboard, and what each phase costs.
 							</p>
 							<form onsubmit={handleSubmit} class="mt-4 space-y-3">

@@ -27,7 +27,7 @@ export const POST: import('./$types').RequestHandler = async ({ request }) => {
 			reference,
 			callback_url: callbackUrl,
 			metadata: { product: CLAUSESCAN_PRODUCT, email },
-			label: 'RyderTech — ClauseScan Full Report'
+			label: 'RyderTech - ClauseScan Full Report'
 		})
 	});
 

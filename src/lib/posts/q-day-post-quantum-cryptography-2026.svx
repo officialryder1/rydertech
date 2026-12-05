@@ -1,12 +1,12 @@
 ---
 title: "Q-Day Is Coming: Why Post-Quantum Cryptography and Quantum-Ready Infrastructure Define 2026"
-description: "Quantum computers are accelerating toward cryptographic relevance. US executive orders, NIST standards, and the 'harvest-now/decrypt-later' threat make 2026 the year every business must go quantum-safe — or risk catastrophic exposure."
+description: "Quantum computers are accelerating toward cryptographic relevance. US executive orders, NIST standards, and the 'harvest-now/decrypt-later' threat make 2026 the year every business must go quantum-safe - or risk catastrophic exposure."
 date: 2026-09-22
 author: "Victor Kenneth"
 slug: "q-day-post-quantum-cryptography-2026"
 category: "Cybersecurity"
 readTime: "10 min read"
-excerpt: "Quantum computers are accelerating toward cryptographic relevance. US executive orders, NIST standards, and the 'harvest-now/decrypt-later' threat make 2026 the year every business must go quantum-safe — or risk catastrophic exposure."
+excerpt: "Quantum computers are accelerating toward cryptographic relevance. US executive orders, NIST standards, and the 'harvest-now/decrypt-later' threat make 2026 the year every business must go quantum-safe - or risk catastrophic exposure."
 tags: ["quantum-computing", "post-quantum-cryptography", "cybersecurity", "q-day", "2026-tech-trends"]
 image: "https://v3b.fal.media/files/b/0aab7267/yUSqVsRk7UEkUcNelv7Cp_RBLaCryy.png"
 labs_tool: "website-rater"

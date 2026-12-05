@@ -12,7 +12,7 @@
   const tools: Record<string, ToolInfo> = {
     'cost-estimator': {
       name: 'Website Cost Estimator',
-      description: 'Get a tailored cost range for your web project in minutes — no signup required.',
+      description: 'Get a tailored cost range for your web project in minutes - no signup required.',
       color: 'from-emerald-500/20 to-teal-500/20',
       icon: '💰',
     },
@@ -24,7 +24,7 @@
     },
     'website-rater': {
       name: 'AI Website Copy Analyzer',
-      description: 'Paste your homepage URL and get AI-powered feedback on clarity, conversion, and SEO — in seconds.',
+      description: 'Paste your homepage URL and get AI-powered feedback on clarity, conversion, and SEO - in seconds.',
       color: 'from-violet-500/20 to-purple-500/20',
       icon: '🤖',
     },
@@ -54,7 +54,7 @@
     },
     'headline-studio': {
       name: 'Headline Studio',
-      description: 'Generate 10 click-worthy headlines using proven formulas — for ads, emails, blog posts, and social.',
+      description: 'Generate 10 click-worthy headlines using proven formulas - for ads, emails, blog posts, and social.',
       color: 'from-pink-500/20 to-rose-500/20',
       icon: '📢',
     },

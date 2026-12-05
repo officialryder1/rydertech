@@ -89,7 +89,7 @@ export const load: PageServerLoad = async ({ locals }) => {
     admin.from('contact_submissions').select('*').order('submitted_at', { ascending: false }),
     admin.from('newsletter_subscriptions').select('*').order('subscribed_at', { ascending: false }),
     admin.from('profiles').select('*').order('created_at', { ascending: false }),
-    // Card 1: FindingsNg segment — lead_tags @> ARRAY['findingsng']
+    // Card 1: FindingsNg segment - lead_tags @> ARRAY['findingsng']
     admin.from('newsletter_subscriptions')
       .select('*')
       .contains('lead_tags', ['findingsng'])

@@ -1,7 +1,7 @@
 /**
  * RevLeak Engine
  * Converts site-speed metrics + traffic + order value into estimated monthly/annual
- * revenue lost to a slow site. Pure functions — no DOM, no network.
+ * revenue lost to a slow site. Pure functions - no DOM, no network.
  * Loss model: conversion decay as load time climbs past the 2s "good" threshold.
  */
 
@@ -82,14 +82,14 @@ export function computeRevLeak(input: EngineInput): EngineResult {
 				? 'High drag. A slow site is costing you real revenue every single month.'
 				: severity === 'moderate'
 					? 'Moderate leak. Speed is shaving orders off your best traffic.'
-					: 'Minor today — but every second you add later compounds the loss.';
+					: 'Minor today - but every second you add later compounds the loss.';
 
 	const enhancements = [
-		'Full Core Web Vitals audit — LCP, INP, and CLS measured on real devices, not lab averages.',
-		'Asset pipeline rebuild — image compression, modern formats (WebP/AVIF), and code-splitting to cut load time.',
-		'Edge delivery — CDN + caching so first paint lands in under 1s for visitors everywhere.',
-		'Render-path fix — eliminate render-blocking JS/CSS and defer third-party scripts dragging the gate.',
-		'Conversion recovery sprint — re-test after the fix and quantify the recovered revenue.'
+		'Full Core Web Vitals audit - LCP, INP, and CLS measured on real devices, not lab averages.',
+		'Asset pipeline rebuild - image compression, modern formats (WebP/AVIF), and code-splitting to cut load time.',
+		'Edge delivery - CDN + caching so first paint lands in under 1s for visitors everywhere.',
+		'Render-path fix - eliminate render-blocking JS/CSS and defer third-party scripts dragging the gate.',
+		'Conversion recovery sprint - re-test after the fix and quantify the recovered revenue.'
 	];
 
 	return {

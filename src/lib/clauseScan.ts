@@ -1,7 +1,7 @@
 /**
  * ClauseScan Engine
  * Risk aggregation + formatting for the AI contract reviewer lead magnet.
- * Pure functions — no DOM, no network. Unit-tested via scripts/clausescan-engine-test.ts.
+ * Pure functions - no DOM, no network. Unit-tested via scripts/clausescan-engine-test.ts.
  *
  * The Gemini layer (gemini-clausescan.ts) returns per-clause severity; this engine
  * turns that into a single 1-100 risk score, a severity band, and a shareable payload.
@@ -58,7 +58,7 @@ const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.l
 /**
  * Aggregate per-clause severities into a single 1-100 risk score.
  * Averages per-clause points, then escalates for concentration of bad clauses
- * (criticals are rare and expensive — they should push the score hard).
+ * (criticals are rare and expensive - they should push the score hard).
  */
 export function aggregateRisk(findings: { severity: Severity }[]): { riskScore: number; severity: Severity } {
 	if (!findings.length) return { riskScore: 1, severity: 'low' };
@@ -129,13 +129,13 @@ export function defaultNextSteps(severity: Severity): string[] {
 	return steps;
 }
 
-/** Plain-language headline depending on band — mirrors opsDrain severityCopy intent. */
+/** Plain-language headline depending on band - mirrors opsDrain severityCopy intent. */
 export function severityCopy(severity: Severity): string {
 	switch (severity) {
 		case 'critical':
 			return 'Critical exposure. One or more clauses could cost you significantly or strip your rights.';
 		case 'high':
-			return 'High risk. Several clauses lean heavily against you — renegotiate before signing.';
+			return 'High risk. Several clauses lean heavily against you - renegotiate before signing.';
 		case 'moderate':
 			return 'Moderate risk. Some one-sided terms worth pushing back on.';
 		default:

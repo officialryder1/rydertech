@@ -1,5 +1,5 @@
 /**
- * AI Headline Studio — Browser-safe types, constants, and scoring engine.
+ * AI Headline Studio - Browser-safe types, constants, and scoring engine.
  * No server-only imports. Safe to import from SvelteKit client components.
  * The actual Gemini API call lives in headlineStudio.server.ts (server-only).
  */
@@ -37,14 +37,14 @@ export interface HeadlineResult {
 }
 
 export const STYLE_DESCRIPTIONS: Record<HeadlineStyle, string> = {
-	curiosity: 'Creates intrigue without giving everything away — makes the reader NEED to know more.',
+	curiosity: 'Creates intrigue without giving everything away - makes the reader NEED to know more.',
 	'how-to': 'Promise a practical skill or outcome the reader will gain.',
 	question: 'A direct question that targets a pain point the reader feels personally.',
 	listicle: 'Numbers + promise of concise, scannable value.',
-	breaking: 'Urgency + news — feels timely and must-be-read-now.',
+	breaking: 'Urgency + news - feels timely and must-be-read-now.',
 	command: 'Direct, imperative tone that tells the reader what to do.',
 	'problem-agitate': 'Identifies a frustration, amplifies the pain, then hints at relief.',
-	'benefit-driven': 'Focuses purely on what the reader gains — transformation-focused.',
+	'benefit-driven': 'Focuses purely on what the reader gains - transformation-focused.',
 	'social-proof': 'Leverages authority, crowds, or popularity to build trust.',
 	'fear-scarcity': 'Triggers loss aversion or exclusivity pressure to act now.'
 };
@@ -69,7 +69,7 @@ export function scoreHeadline(text: string): number {
 	const lower = text.toLowerCase();
 	let score = 0;
 
-	// Length bonus — 30-60 chars is the sweet spot
+	// Length bonus - 30-60 chars is the sweet spot
 	const len = text.length;
 	if (len >= 30 && len <= 60) score += 25;
 	else if (len > 60 && len <= 70) score += 15;
@@ -96,7 +96,7 @@ export function scoreHeadline(text: string): number {
 	if (/\b(now|today|2025|2026|urgent|last chance|deadline)\b/.test(lower)) score += 5;
 
 	// Colon or separator (proven headline pattern: "Number/Title: Subtitle")
-	if (/[:—-]/.test(text)) score += 3;
+	if (/[:-—]/.test(text)) score += 3;
 
 	return Math.max(0, Math.min(100, score));
 }

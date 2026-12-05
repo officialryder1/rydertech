@@ -160,13 +160,13 @@
 </script>
 
 <svelte:head>
-  <title>GPT-6 Readiness Checker — Is Your Business Ready for AI Agents? | RyderTech Labs</title>
+  <title>GPT-6 Readiness Checker - Is Your Business Ready for AI Agents? | RyderTech Labs</title>
   <meta name="description" content="GPT-6 Astra can operate your computer, write production code, and run QA checks autonomously. Score your business's readiness for GPT-6 AI agents in 60 seconds. Free audit." />
   <link rel="canonical" href="https://www.rydertech.ng/labs/gpt-6-checker" />
 </svelte:head>
 
 <SEOMeta data={{
-  title: 'GPT-6 Readiness Checker — Is Your Business Ready for AI Agents? | RyderTech Labs',
+  title: 'GPT-6 Readiness Checker - Is Your Business Ready for AI Agents? | RyderTech Labs',
   description: 'GPT-6 Astra can operate your computer, write production code, and run QA checks autonomously. Score your business readiness for GPT-6 AI agents in 60 seconds. Free audit.',
   canonical: 'https://www.rydertech.ng/labs/gpt-6-checker',
   image: 'https://www.rydertech.ng/og-image.jpg'
@@ -189,7 +189,7 @@
       </h1>
       <p class="mt-4 text-lg text-muted-foreground">
         GPT-6 Astra can operate computers, write production code, and run QA checks without human intervention.
-        Score your readiness in 60 seconds — no signup required.
+        Score your readiness in 60 seconds - no signup required.
       </p>
     </header>
 
@@ -249,7 +249,7 @@
                 bind:value={currentAiUsage}
                 class="w-full rounded-xl border border-border px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
               >
-                <option value="none">None — we haven't adopted AI</option>
+                <option value="none">None - we haven't adopted AI</option>
                 <option value="chatgpt">ChatGPT / Copilot for some tasks</option>
                 <option value="api">We use AI APIs in products</option>
                 <option value="enterprise">Enterprise AI platform in place</option>

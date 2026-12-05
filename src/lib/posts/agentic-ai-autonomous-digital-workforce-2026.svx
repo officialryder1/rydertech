@@ -1,12 +1,12 @@
 ---
 title: "Agentic AI Has Left the Chat: The Rise of the Autonomous Digital Workforce in 2026"
-description: "AI agents are moving from conversation into real-world execution — across software, commerce, and physical operations. Here's why 2026 is the year autonomy becomes operational infrastructure, and how to govern it."
+description: "AI agents are moving from conversation into real-world execution - across software, commerce, and physical operations. Here's why 2026 is the year autonomy becomes operational infrastructure, and how to govern it."
 date: 2026-09-22
 author: "Victor Kenneth"
 slug: "agentic-ai-autonomous-digital-workforce-2026"
 category: "Artificial Intelligence"
 readTime: "8 min read"
-excerpt: "AI agents are moving from conversation into real-world execution — across software, commerce, and physical operations. Here's why 2026 is the year autonomy becomes operational infrastructure, and how to govern it."
+excerpt: "AI agents are moving from conversation into real-world execution - across software, commerce, and physical operations. Here's why 2026 is the year autonomy becomes operational infrastructure, and how to govern it."
 tags: ["ai-agents", "agentic-ai", "autonomous-systems", "governance", "2026-tech-trends"]
 image: "https://v3b.fal.media/files/b/0aab7267/aL8FAuNHXn-eU7E6DlIyr_Ycm7butI.png"
 labs_tool: "website-rater"

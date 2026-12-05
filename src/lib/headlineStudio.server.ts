@@ -1,5 +1,5 @@
 /**
- * AI Headline Studio — Server-only Gemini API integration.
+ * AI Headline Studio - Server-only Gemini API integration.
  * This file MUST NOT be imported from client-side code.
  * It imports $env/static/private which is server-only.
  *
@@ -19,7 +19,7 @@ function buildSystemPrompt(): string {
 
 CRITICAL INSTRUCTIONS:
 1. Generate headlines using ONLY the requested copywriting styles.
-2. Each headline must be short, punchy, and scannable — under 70 characters when possible.
+2. Each headline must be short, punchy, and scannable - under 70 characters when possible.
 3. Inject power words: new, proven, secret, ultimate, free, fast, easy, best, ultimate, instant.
 4. Match the tone to the industry provided.
 5. Include curiosity, urgency, or a clear benefit in every headline.
@@ -38,7 +38,7 @@ RESPONSE FORMAT (ONLY JSON, no markdown, no code fences):
 
 function buildUserPrompt(config: HeadlineConfig): string {
 	const { topic, industry, styles, count } = config;
-	const styleList = styles.map((s) => `${STYLE_LABELS[s]} — ${STYLE_DESCRIPTIONS[s]}`).join('\n');
+	const styleList = styles.map((s) => `${STYLE_LABELS[s]} - ${STYLE_DESCRIPTIONS[s]}`).join('\n');
 	return `Topic: ${topic}
 Industry/Niche: ${industry || 'general business'}
 Number of headlines to generate: ${count}

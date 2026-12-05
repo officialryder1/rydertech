@@ -6,7 +6,7 @@
   export let title: string = '';
   export let url: string = '';
 
-  // Reactive + always fresh — fixes the client-side-nav stale-URL bug
+  // Reactive + always fresh - fixes the client-side-nav stale-URL bug
   // (the old version captured window.location.href once at module load).
   let currentUrl: string = url || '';
 
@@ -43,7 +43,7 @@
         await navigator.share({ title, url: currentUrl });
         return;
       } catch (e) {
-        // User cancelled / unsupported — fall back to clipboard
+        // User cancelled / unsupported - fall back to clipboard
       }
     }
     copyToClipboard();

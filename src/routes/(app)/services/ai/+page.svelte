@@ -12,7 +12,7 @@
     {
       icon: MessageCircle,
       title: 'LLM Chatbots & Agents',
-      description: 'Conversational assistants and autonomous agents for support, bookings, and tasks — grounded in your business data, on WhatsApp or web.'
+      description: 'Conversational assistants and autonomous agents for support, bookings, and tasks - grounded in your business data, on WhatsApp or web.'
     },
     {
       icon: Zap,
@@ -22,7 +22,7 @@
     {
       icon: Sparkles,
       title: 'Computer Vision',
-      description: 'Image and video AI for detection, recognition, and inspection — from retail analytics to quality control.'
+      description: 'Image and video AI for detection, recognition, and inspection - from retail analytics to quality control.'
     },
     {
       icon: Database,
@@ -32,16 +32,16 @@
     {
       icon: Code,
       title: 'Custom AI Software',
-      description: 'End-to-end AI solutions tailored to your operations — from prototype to production with ongoing monitoring.'
+      description: 'End-to-end AI solutions tailored to your operations - from prototype to production with ongoing monitoring.'
     }
   ];
 
   const useCases = [
-    { title: 'AI Customer Support', text: 'WhatsApp & web chatbots that answer FAQs, take orders, and book appointments 24/7 — in English and Pidgin.' },
+    { title: 'AI Customer Support', text: 'WhatsApp & web chatbots that answer FAQs, take orders, and book appointments 24/7 - in English and Pidgin.' },
     { title: 'Document Intelligence', text: 'Auto-extract and classify invoices, forms, and contracts. Cut manual data entry by up to 80%.' },
     { title: 'Demand Forecasting', text: 'ML models that predict sales and stock needs so you stop over- or under-ordering.' },
     { title: 'Smart Recommendations', text: 'Personalized product and content suggestions that lift conversion on your store or app.' },
-    { title: 'Visual Inspection', text: 'Computer vision that spots defects and counts inventory from camera feeds — no manual checks.' },
+    { title: 'Visual Inspection', text: 'Computer vision that spots defects and counts inventory from camera feeds - no manual checks.' },
     { title: 'Process Automation', text: 'Autonomous agents that move data between your tools and run repetitive workflows end-to-end.' }
   ];
 
@@ -50,7 +50,7 @@
 </script>
 
 <svelte:head>
-  <title>AI & ML Services | RyderTech — Intelligent Software for Nigerian Businesses</title>
+  <title>AI & ML Services | RyderTech - Intelligent Software for Nigerian Businesses</title>
   <link rel="canonical" href="https://www.rydertech.ng/services/ai" />
   <meta name="description" content="RyderTech builds AI & ML solutions: LLM chatbots, computer vision, ML automation, and AI-ready apps for businesses in Lagos, Abuja, Port Harcourt, and worldwide. Book an AI consult." />
   <meta name="keywords" content="AI development Nigeria, machine learning Nigeria, LLM chatbot, computer vision, AI automation, AI app development Lagos, RAG agent, MLOps Nigeria" />
@@ -90,7 +90,7 @@
           Practical <span class="text-cyan-400">AI & ML</span> for Your Business
         </h1>
         <p class="text-xl text-white/70 max-w-3xl mx-auto mb-8">
-          We engineer AI systems that ship real value — from LLM chatbots and computer vision to ML automation — alongside the web and mobile platforms that put them to work. Serving clients across Lagos, Abuja, Port Harcourt, and worldwide.
+          We engineer AI systems that ship real value - from LLM chatbots and computer vision to ML automation - alongside the web and mobile platforms that put them to work. Serving clients across Lagos, Abuja, Port Harcourt, and worldwide.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <a href="/contact" class="px-8 py-4 bg-cyan-500 text-slate-900 font-bold rounded-xl hover:bg-cyan-400 transition-colors">
@@ -178,7 +178,7 @@
         Ready to Put AI to Work?
       </h2>
       <p class="text-xl text-gray-600 mb-8">
-        Tell us your workflow — we'll show you the fastest AI win for your business.
+        Tell us your workflow - we'll show you the fastest AI win for your business.
       </p>
       <a href="/contact" class="inline-block px-8 py-4 bg-linear-to-r from-cyan-600 to-blue-700 text-white font-bold rounded-xl hover:shadow-xl transition-all">
         Start Your AI Project

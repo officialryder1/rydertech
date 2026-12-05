@@ -67,7 +67,7 @@
               Liked this article? Try the <span class="text-primary">{t.name}</span>
             </p>
             <p class="text-xs text-muted-foreground">
-              {t.desc} — free, instant, no signup.
+              {t.desc} - free, instant, no signup.
             </p>
           </div>
         </div>
@@ -106,7 +106,7 @@
               Want more tools like this?
             </p>
             <p class="text-xs text-muted-foreground">
-              Browse all 14 free AI-powered labs tools — no signup required.
+              Browse all 14 free AI-powered labs tools - no signup required.
             </p>
           </div>
         </div>

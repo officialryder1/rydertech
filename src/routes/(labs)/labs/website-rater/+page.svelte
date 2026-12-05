@@ -79,7 +79,7 @@
 		seo: { href: '/services/web-design-in-nigeria', label: 'SEO-ready builds' }
 	};
 
-	// Two lowest-scoring categories — the visitor's pain, stated back at them.
+	// Two lowest-scoring categories - the visitor's pain, stated back at them.
 	const weakestAreas = $derived(
 		review && review.categories
 			? Object.entries(review.categories as Record<string, { score: number }>)
@@ -176,7 +176,7 @@
 		}
 		isSubmitting = true;
 		try {
-			// Always unlock — delivery failure must never block the prospect.
+			// Always unlock - delivery failure must never block the prospect.
 			unlocked = true;
 			try {
 				localStorage.setItem('rydertech_website_rater_email', email);
@@ -542,7 +542,7 @@
 											{/if}
 										</h3>
 										<p class="text-white/90 text-sm md:text-base mb-5 max-w-2xl">
-											These are exactly the areas a targeted rebuild fixes first. RyderTech designs and builds fast, SEO-ready websites for Nigerian businesses — we'll scope the fixes for {reviewedUrl} in one call.
+											These are exactly the areas a targeted rebuild fixes first. RyderTech designs and builds fast, SEO-ready websites for Nigerian businesses - we'll scope the fixes for {reviewedUrl} in one call.
 										</p>
 
 										<div class="text-center pt-4 space-y-4">

@@ -16,7 +16,7 @@
   <meta name="description" content={course.description} />
   <meta name="keywords" content={`${course.title}, ${course.category}, AI course Nigeria, learn ${course.category}, RyderTech course`} />
   <link rel="canonical" href={canonical} />
-  <meta property="og:title" content={`${course.title} — RyderTech`} />
+  <meta property="og:title" content={`${course.title} - RyderTech`} />
   <meta property="og:description" content={course.outcome} />
   <meta property="og:url" content={canonical} />
   <meta property="og:type" content="website" />

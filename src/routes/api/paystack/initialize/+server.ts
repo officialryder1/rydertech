@@ -30,7 +30,7 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
       reference,
       callback_url: callbackUrl,
       metadata: { course_slug: course.slug, email },
-      label: `RyderTech — ${course.title}`
+      label: `RyderTech - ${course.title}`
     })
   });
 

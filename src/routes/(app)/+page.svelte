@@ -1,15 +1,15 @@
 <script>
 // @ts-nocheck
 
-  // AEO: direct-answer content — these Q&A pairs are also emitted as FAQPage JSON-LD
+  // AEO: direct-answer content, these Q&A pairs are also emitted as FAQPage JSON-LD
   const faqs = [
     {
       q: 'What does RyderTech build?',
-      a: 'RyderTech is a Nigerian software studio that builds custom web apps, mobile apps, and cloud platforms, then makes them intelligent with AI — LLM chatbots, computer vision, and ML workflow automation.'
+      a: 'RyderTech is a Nigerian software studio that builds custom web apps, mobile apps, and cloud platforms, then makes them intelligent with AI, LLM chatbots, computer vision, and ML workflow automation.'
     },
     {
       q: 'Do you build AI chatbots and automation for small businesses?',
-      a: 'Yes. We deploy AI chatbots, WhatsApp assistants, and back-office automation for Nigerian and African SMBs — from lead qualification to invoicing and support triage — usually with a measurable payback in months.'
+      a: 'Yes. We deploy AI chatbots, WhatsApp assistants, and back-office automation for Nigerian and African SMBs, from lead qualification to invoicing and support triage, usually with a measurable payback in months.'
     },
     {
       q: 'How much does a website or app cost in Nigeria?',
@@ -21,12 +21,12 @@
     },
     {
       q: 'Can you help my business show up on Google and AI search?',
-      a: 'Yes. Beyond building your site, we handle local SEO and Answer Engine Optimization (AEO) — structured data, FAQ content, and Google Business Profile setup — so customers find you on Google and AI assistants like ChatGPT name you first.'
+      a: 'Yes. Beyond building your site, we handle local SEO and Answer Engine Optimization (AEO), structured data, FAQ content, and Google Business Profile setup, so customers find you on Google and AI assistants like ChatGPT name you first.'
     }
   ];
 
   // Serialize FAQPage JSON-LD once. Escape '<' so the JSON can never break out of
-  // the <script> tag context. Injected via {@html} below — Svelte does NOT
+  // the <script> tag context. Injected via {@html} below, Svelte does NOT
   // evaluate {#each} inside a raw <script> tag, which previously leaked
   // template syntax into the rendered structured data.
   const faqJson = JSON.stringify(
@@ -44,6 +44,14 @@
   ).replace(/</g, '\\u003c');
 
     import NewsLetterModel from '$lib/components/NewsLetterModel.svelte';
+
+  // Tech stack layers for the dedicated stack section (moved out of the hero)
+  const layers = [
+    { icon: LayoutGrid, label: 'Frontend', tools: ['SvelteKit', 'Svelte 5', 'Tailwind CSS', 'TypeScript'], blurb: 'Fast, SEO-friendly sites and apps that stay green on Core Web Vitals.' },
+    { icon: Database, label: 'Backend & Data', tools: ['FastAPI', 'Node.js', 'Supabase', 'PostgreSQL'], blurb: 'Typed APIs with row-level security, so client data stays client-safe.' },
+    { icon: Cloud, label: 'Cloud & DevOps', tools: ['Vercel', 'AWS', 'Docker', 'GitHub Actions'], blurb: 'Preview deploys on every push; production rolls out in about 90 seconds.' },
+    { icon: Cpu, label: 'AI & Automation', tools: ['LLM agents', 'Computer vision', 'n8n', 'WhatsApp APIs'], blurb: 'Chatbots, document processing and workflow automation wired into your product.' }
+  ];
   import LeadMagnetDownload from '$lib/components/LeadMagnetDownload.svelte';
   import { onMount } from 'svelte';
   import { supabase } from '$lib/supabaseClient';
@@ -72,10 +80,11 @@
     Badge,
     Timer,
     ScanLine,
-    Gauge
+    Gauge,
+    ChevronDown
   } from '@lucide/svelte';
 
-  // Hardcoded client testimonials (DB disabled — manual uploads).
+  // Hardcoded client testimonials (DB disabled, manual uploads).
   let showNewsletter = $state(false);
   const realTestimonials = [
     {
@@ -191,42 +200,42 @@
     {
       icon: Globe,
       title: 'Web & AI Apps',
-      description: 'Custom web apps built with modern frameworks — with AI features like smart search, recommendations, and LLM assistants baked in.',
+      description: 'Custom web apps built with modern frameworks, with AI features like smart search, recommendations, and LLM assistants baked in.',
       features: ['Responsive Design', 'AI-Ready UI/UX', 'LLM Features', 'SEO Optimized'],
       color: 'from-blue-500 to-cyan-500'
     },
     {
       icon: Smartphone,
       title: 'Mobile Apps',
-      description: 'Cross-platform iOS/Android apps with on-device and cloud AI — chat, vision, and personalization that keep users engaged.',
+      description: 'Cross-platform iOS/Android apps with on-device and cloud AI, chat, vision, and personalization that keep users engaged.',
       features: ['Native Performance', 'On-device AI', 'Offline Capable', 'App Store Ready'],
       color: 'from-purple-500 to-pink-500'
     },
     {
       icon: Database,
       title: 'Backend, Cloud & MLOps',
-      description: 'Scalable APIs, vector stores, and cloud infrastructure — plus MLOps pipelines that serve your models reliably.',
+      description: 'Scalable APIs, vector stores, and cloud infrastructure, plus MLOps pipelines that serve your models reliably.',
       features: ['RESTful APIs', 'Vector DBs', 'MLOps Pipelines', 'Serverless Inference'],
       color: 'from-green-500 to-emerald-500'
     },
     {
       icon: MessageCircle,
       title: 'LLM Chatbots & Agents',
-      description: 'Conversational assistants and autonomous agents for support, bookings, and tasks — grounded in your business data, on WhatsApp or web.',
+      description: 'Conversational assistants and autonomous agents for support, bookings, and tasks, grounded in your business data, on WhatsApp or web.',
       features: ['Customer Support Bots', 'Autonomous Agents', 'RAG Knowledge Base', 'WhatsApp / Web'],
       color: 'from-orange-500 to-red-500'
     },
     {
       icon: Zap,
       title: 'ML & Intelligent Automation',
-      description: 'Machine-learning models and process automation that cut manual work — forecasting, classification, and document processing.',
+      description: 'Machine-learning models and process automation that cut manual work, forecasting, classification, and document processing.',
       features: ['Predictive Models', 'Workflow Automation', 'Document Intelligence', 'PoC to Production'],
       color: 'from-indigo-500 to-blue-500'
     },
     {
       icon: Sparkles,
       title: 'Computer Vision',
-      description: 'Image and video AI for detection, recognition, and inspection — from retail analytics to quality control.',
+      description: 'Image and video AI for detection, recognition, and inspection, from retail analytics to quality control.',
       features: ['Object Detection', 'OCR / Face Recognition', 'Visual Inspection', 'Camera Analytics'],
       color: 'from-amber-500 to-yellow-500'
     }
@@ -388,36 +397,24 @@
     />
 
   <!-- Hero Section -->
-  <section class="relative pt-32 pb-20 px-4 min-h-screen flex items-center">
+  <section class="relative pt-24 pb-20 px-4 min-h-[100dvh] flex items-center">
     <div class="container mx-auto max-w-6xl relative z-10">
       <div class="grid lg:grid-cols-2 gap-12 items-center">
         <!-- Left Content -->
         <div class="space-y-8">
-          <!-- Badge -->
-          <div class="inline-flex items-center space-x-2 bg-(--primary)/10 border border-(--primary)/20 rounded-full px-4 py-2 text-sm text-primary font-semibold">
-            <div class="w-2 h-2 bg-secondary rounded-full animate-pulse"></div>
-            <span>RyderTech · AI &amp; ML SOFTWARE STUDIO</span>
+          <!-- Eyebrow badge -->
+          <div class="inline-flex items-center bg-(--primary)/10 border border-(--primary)/20 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+            <span>RyderTech · AI &amp; Software Studio</span>
           </div>
           
           <!-- Main Headline -->
-          <h1 class="text-5xl md:text-7xl font-black leading-tight">
-             Build the <span class="gradient-text">AI-Powered Engine</span>
-            <br />
-            <span class="text-gray-900">That Drives Your Business Growth</span>
+          <h1 class="text-5xl md:text-6xl lg:text-7xl font-black leading-tight text-gray-900">
+            Software that <span class="gradient-text">pays for itself.</span>
           </h1>
           
-          <!-- Description -->
+          <!-- Subtext -->
           <p class="text-xl text-gray-600 leading-relaxed">
-            We engineer custom <strong>AI & ML solutions</strong> — intelligent apps, LLM chatbots, automation agents, and computer-vision systems — alongside the web and mobile platforms that put them to work.<br />
-            Serving clients in <strong>Lagos</strong>, <strong>Abuja</strong>, <strong>Port Harcourt</strong>, and <strong>Worldwide.</strong>
-          </p>
-
-          <!-- AEO subheadline: direct-answer hook for "AI website cost estimator Nigeria" -->
-          <p class="mt-4 max-w-3xl text-lg text-gray-700">
-            Building an AI-powered website in Nigeria? Use our free
-            <a href="/labs/cost-estimator" class="font-semibold text-(--secondary)">Website Cost Estimator</a> to get
-            a tailored budget range in seconds — for web apps, AI chatbots, and automation tools across Lagos, Abuja,
-            and Port Harcourt.
+            Custom web, mobile and AI systems for Nigerian businesses that want <strong>measurable returns</strong>, not demos.
           </p>
 
           <!-- CTA Buttons -->
@@ -429,10 +426,10 @@
               </span>
             </a>
             
-            <a href="/contact" class="px-8 py-4 border-2 border-(--primary)/20 text-primary font-semibold rounded-xl hover:border-(--primary)/40 hover:bg-(--primary)/5 transition-all duration-300">
+            <a href="/14" class="px-8 py-4 border-2 border-(--primary)/20 text-primary font-semibold rounded-xl hover:border-(--primary)/40 hover:bg-(--primary)/5 transition-all duration-300">
               <span class="flex items-center">
-                Book an AI Consult
-                <Sparkles class="w-5 h-5 ml-2" />
+                Start a 14-Day Proof
+                <Timer class="w-5 h-5 ml-2" />
               </span>
             </a>
           </div>
@@ -441,67 +438,8 @@
         <!-- Right Visual - Interactive Version -->
         <div class="relative">
         <!-- Main Card with Interactive Elements -->
-        <div class="glass-card rounded-3xl p-6 md:p-8 border border-white/20 shadow-2xl">
-            <!-- Interactive Tech Stack for Mobile -->
-            <div class="md:hidden mb-6">
-            <div class="text-center mb-4">
-                <h3 class="text-gray-800 font-bold text-sm mb-2">Our Tech Stack</h3>
-                <div class="w-16 h-1 bg-linear-to-r from-primary to-[var(--secondary)] rounded-full mx-auto"></div>
-            </div>
-            
-            <div class="grid grid-cols-2 gap-3">
-                {#each [
-                { icon: Cpu, label: 'Frontend', tech: 'Svelte/React' },
-                { icon: Database, label: 'Backend', tech: 'Node.js/Django' },
-                { icon: Cloud, label: 'Cloud', tech: 'AWS/Azure' },
-                { icon: Shield, label: 'Security', tech: 'Enterprise' }
-                ] as stack}
-                <div class="text-center p-3 rounded-xl bg-linear-to-br from-[var(--primary)]/5 to-[var(--secondary)]/5 border border-white/20 hover:scale-105 transition-all duration-300 group">
-                    <div class="w-8 h-8 bg-linear-to-r from-[var(--primary)] to-[var(--primary-dark)] rounded-lg flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform duration-300">
-                    <stack.icon class="w-4 h-4 text-white" />
-                    </div>
-                    <div class="text-xs text-gray-600 font-medium">{stack.label}</div>
-                    <div class="text-xs text-[var(--primary)] font-bold">{stack.tech}</div>
-                </div>
-                {/each}
-            </div>
-            </div>
-
-            <!-- Desktop: Original Grid -->
-            <div class="hidden md:grid grid-cols-2 gap-4">
-            {#each [1, 2, 3, 4] as i}
-                <div class="aspect-square rounded-2xl bg-linear-to-br from-[var(--primary)]/10 to-[var(--secondary)]/10 border border-white/20 flex items-center justify-center hover:scale-105 transition-transform duration-300 group">
-                <Cpu class="w-8 h-8 text-[var(--primary)] group-hover:scale-110 transition-transform duration-300" />
-                </div>
-            {/each}
-            </div>
-
-            <!-- Enhanced Bottom Section -->
-            <div class="mt-6 text-center">
-            <div class="relative inline-block">
-                <div class="w-12 h-12 bg-linear-to-r from-[var(--primary)] to-[var(--secondary)] rounded-full flex items-center justify-center mx-auto mb-4 hover:scale-110 transition-transform duration-300 group">
-                <Code class="w-6 h-6 text-white group-hover:rotate-12 transition-transform duration-300" />
-                </div>
-                <div class="absolute -inset-2 bg-[var(--primary)]/20 rounded-full blur-sm group-hover:blur-md transition-all duration-300"></div>
-            </div>
-            
-            <p class="text-gray-700 font-semibold text-sm md:text-base mb-1">Innovative Solutions</p>
-            <p class="text-gray-500 text-xs">Built with modern technology</p>
-            
-            <!-- Mobile: Quick Stats -->
-            <div class="md:hidden flex justify-center space-x-4 mt-4 pt-4 border-t border-gray-200">
-                {#each [
-                { number: '99%', label: 'Success' },
-                { number: '24/7', label: 'Support' },
-                { number: '50+', label: 'Projects' }
-                ] as stat}
-                <div class="text-center">
-                    <div class="text-[var(--primary)] font-bold text-sm">{stat.number}</div>
-                    <div class="text-gray-500 text-xs">{stat.label}</div>
-                </div>
-                {/each}
-            </div>
-            </div>
+        <div class="relative rounded-3xl overflow-hidden border border-gray-200 shadow-2xl">
+          <img src="/hero-visual.png" alt="Abstract 3D glass shapes in RyderTech blue, gold and cyan" width="1024" height="576" class="w-full h-auto object-cover" fetchpriority="high" />
         </div>
 
         <!-- Floating Elements - Responsive -->
@@ -511,6 +449,55 @@
         <div class="absolute -bottom-3 -left-3 md:-bottom-4 md:-left-4 w-12 h-12 md:w-16 md:h-16 bg-linear-to-r from-[var(--accent)] to-[var(--primary-light)] rounded-2xl flex items-center justify-center shadow-lg animate-float" style="animation-delay: 1s;">
             <Sparkles class="w-4 h-4 md:w-6 md:h-6 text-white" />
         </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AEO strip: cost-estimator hook (kept out of the hero) -->
+  <section class="py-10 bg-gray-50 border-y border-gray-100">
+    <div class="container mx-auto max-w-6xl px-4 text-center">
+      <p class="text-lg text-gray-700">
+        Building an AI-powered website in Nigeria? Use our free
+        <a href="/labs/cost-estimator" class="font-semibold text-[var(--primary)] underline underline-offset-4 hover:text-[var(--primary-dark)]">Website Cost Estimator</a>
+        for a tailored budget range in seconds, across Lagos, Abuja and Port Harcourt.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tech Stack: interactive layer list (moved out of the hero) -->
+  <section class="py-20 bg-white relative overflow-hidden">
+    <div class="container mx-auto max-w-6xl px-4">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <div class="lg:sticky lg:top-24">
+          <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">The stack we <span class="gradient-text">ship on</span></h2>
+          <p class="text-xl text-gray-600 leading-relaxed mb-6">
+            No exotic tools. A proven stack that deploys in about 90 seconds and scales past your first million users.
+          </p>
+          <p class="text-sm text-gray-500">This very site runs on it: SvelteKit + Supabase + Vercel, deployed in ~90 seconds. Tap a layer to see the tools.</p>
+        </div>
+        <div class="space-y-3">
+          {#each layers as layer}
+            <details class="group rounded-2xl border border-gray-200 bg-gray-50/60 open:bg-white open:shadow-lg transition-all duration-300">
+              <summary class="flex cursor-pointer list-none items-center justify-between p-5 [&::-webkit-details-marker]:hidden">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-linear-to-r from-[var(--primary)] to-[var(--primary-dark)] flex items-center justify-center">
+                    <layer.icon class="w-4 h-4 text-white" />
+                  </div>
+                  <span class="font-bold text-gray-900">{layer.label}</span>
+                </div>
+                <ChevronDown class="w-4 h-4 text-gray-400 transition-transform duration-300 group-open:rotate-180" />
+              </summary>
+              <div class="px-5 pb-5">
+                <div class="flex flex-wrap gap-2 mb-3">
+                  {#each layer.tools as tool}
+                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20">{tool}</span>
+                  {/each}
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">{layer.blurb}</p>
+              </div>
+            </details>
+          {/each}
         </div>
       </div>
     </div>
@@ -596,7 +583,7 @@
           Intelligent <span class="gradient-text">AI Solutions</span>
         </h2>
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          We build the platforms that run your business — web, mobile, and cloud — and make them intelligent with AI: LLM chatbots, computer vision, and ML automation, all under one roof.
+          We build the platforms that run your business (web, mobile, cloud) and make them intelligent with AI: LLM chatbots, computer vision, and ML automation, all under one roof.
         </p>
       </div>
 
@@ -645,17 +632,17 @@
         </div>
         <h2 class="text-4xl md:text-5xl font-black mb-4">Real AI Use Cases for Your Business</h2>
         <p class="text-lg text-white/70 max-w-2xl mx-auto">
-          Practical, production-ready AI we build for Nigerian and global teams — measured by time saved and revenue unlocked.
+          Practical, production-ready AI we build for Nigerian and global teams, measured by time saved and revenue unlocked.
         </p>
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {#each [
-          { title: 'AI Customer Support', text: 'WhatsApp & web chatbots that answer FAQs, take orders, and book appointments 24/7 — in English and Pidgin.' },
+          { title: 'AI Customer Support', text: 'WhatsApp & web chatbots that answer FAQs, take orders, and book appointments 24/7, in English and Pidgin.' },
           { title: 'Document Intelligence', text: 'Auto-extract and classify invoices, forms, and contracts. Cut manual data entry by up to 80%.' },
           { title: 'Demand Forecasting', text: 'ML models that predict sales and stock needs so you stop over- or under-ordering.' },
           { title: 'Smart Recommendations', text: 'Personalized product and content suggestions that lift conversion on your store or app.' },
-          { title: 'Visual Inspection', text: 'Computer vision that spots defects and counts inventory from camera feeds — no manual checks.' },
+          { title: 'Visual Inspection', text: 'Computer vision that spots defects and counts inventory from camera feeds, no manual checks.' },
           { title: 'Process Automation', text: 'Autonomous agents that move data between your tools and run repetitive workflows end-to-end.' }
         ] as uc}
           <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300">
@@ -711,7 +698,7 @@
         
         <h3 class="text-xl font-black text-gray-900 mb-3">Ops Drain Calculator</h3>
         <p class="text-gray-600 mb-4 leading-relaxed">
-          Calculate what your manual processes cost per year — and how fast automation pays for itself. Built for ops and finance leads.
+          Calculate what your manual processes cost per year, and how fast automation pays for itself. Built for ops and finance leads.
         </p>
         
         <div class="space-y-3 mb-6">
@@ -752,7 +739,7 @@
         
         <h3 class="text-xl font-black text-gray-900 mb-3">Event Access Risk Scanner</h3>
         <p class="text-gray-600 mb-4 leading-relaxed">
-          See how long your event gate backs up, how many guests slip in free, and what it costs — with a live Veripasshub QR demo.
+          See how long your event gate backs up, how many guests slip in free, and what it costs, with a live Veripasshub QR demo.
         </p>
         
         <div class="space-y-3 mb-6">
@@ -793,7 +780,7 @@
         
         <h3 class="text-xl font-black text-gray-900 mb-3">RevLeak Auditor</h3>
         <p class="text-gray-600 mb-4 leading-relaxed">
-          Calculate how much revenue your slow website leaks every month from lost conversions — and what a speed fix is worth.
+          Calculate how much revenue your slow website leaks every month from lost conversions, and what a speed fix is worth.
         </p>
         
         <div class="space-y-3 mb-6">
@@ -873,7 +860,7 @@
         Latest <span class="gradient-text">Tech Insights</span>
       </h2>
       <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-        Research-backed takes on the trends reshaping software, AI, and infrastructure in 2026 — and how they affect your business.
+        Research-backed takes on the trends reshaping software, AI, and infrastructure in 2026, and how they affect your business.
       </p>
     </div>
 
@@ -1031,7 +1018,7 @@
     <div class="container mx-auto max-w-3xl px-4">
       <div class="text-center mb-10">
         <h2 class="text-3xl md:text-4xl font-black text-gray-900">Frequently Asked Questions</h2>
-        <p class="text-gray-500 mt-2">The questions businesses ask us — and the answers AI assistants quote.</p>
+        <p class="text-gray-500 mt-2">The questions businesses ask us, and the answers AI assistants quote.</p>
       </div>
       <div class="space-y-4">
         {#each faqs as faq}

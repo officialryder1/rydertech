@@ -63,7 +63,7 @@
 
     <div class="grid md:grid-cols-2 gap-12 items-center">
       <div class="order-2 md:order-1 bg-primary/5 aspect-video rounded-xl flex items-center justify-center">
-         <span class="text-primary/60 italic">"RydeTech reduced our deployment time by 80%" — CTO of Finly</span>
+         <span class="text-primary/60 italic">"RydeTech reduced our deployment time by 80%" - CTO of Finly</span>
       </div>
       <div class="order-1 md:order-2">
         <h3 class="text-3xl font-bold mb-4">Tactical Engineering</h3>

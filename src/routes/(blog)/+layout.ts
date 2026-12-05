@@ -7,7 +7,7 @@ import { publishedOnly } from '$lib/postPublish';
  * Publish dates are gated at REQUEST time (see $lib/postPublish.ts) so the drip
  * publishes on schedule without a redeploy. Prerendering would bake the publish
  * set into static HTML at build time, and every drip date would then need a
- * rebuild — the opposite of what a drip is for.
+ * rebuild - the opposite of what a drip is for.
  */
 
 export async function load() {

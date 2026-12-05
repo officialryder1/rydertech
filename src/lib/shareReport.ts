@@ -1,5 +1,5 @@
 /**
- * shareReport.ts — uniform "shareable branded audit report" payload + encode/decode.
+ * shareReport.ts - uniform "shareable branded audit report" payload + encode/decode.
  *
  * Each lead-magnet tool builds a ReportPayload from its engine result, then we
  * base64url-encode it into a short URL (e.g. /labs/share?d=XXXX). The /labs/share
@@ -141,16 +141,16 @@ export function reportFromOpsDrain(r: OpsDrainResult, currency: 'NGN' | 'USD'): 
     heroTone: r.severity === 'critical' || r.severity === 'high' ? 'bad' : 'neutral',
     verdict:
       r.paybackMonths === null
-        ? 'Automation does not yet pay back at this saving rate — but the recovered time is real.'
+        ? 'Automation does not yet pay back at this saving rate - but the recovered time is real.'
         : `Automation pays for itself in ${r.paybackMonths} months at ${r.firstYearRoiPct}% first-year ROI.`,
     rows: [
       { label: 'Staff-days lost / year', value: `${Math.round(r.recoverableAnnualHours / 8).toLocaleString()} days`, tone: 'bad' },
       { label: 'Recoverable cost / year', value: money(r.recoverableAnnualCost), tone: 'good' },
       { label: 'Net annual saving', value: money(r.netAnnualSaving), tone: 'good' },
-      { label: 'Payback period', value: r.paybackMonths === null ? '—' : `${r.paybackMonths} mo`, tone: 'neutral' }
+      { label: 'Payback period', value: r.paybackMonths === null ? '-' : `${r.paybackMonths} mo`, tone: 'neutral' }
     ],
     recommendations: [
-      'Custom workflow automation — API-first backend replacing the manual handoffs.',
+      'Custom workflow automation - API-first backend replacing the manual handoffs.',
       'Central ops dashboard so the recovered time stays recovered.',
       'Phased build: highest-ROI task first, measured against this baseline.'
     ],
@@ -173,7 +173,7 @@ export function reportFromLocalVisibility(
     heroLabel: 'Local visibility score',
     heroValue: `${r.score}/100`,
     heroTone: r.score < 55 ? 'bad' : 'neutral',
-    verdict: r.verdict || `${businessName || 'Your business'} — see the gaps below.`,
+    verdict: r.verdict || `${businessName || 'Your business'} - see the gaps below.`,
     rows: [
       { label: 'Findability', value: findLabel, tone: r.score < 30 ? 'bad' : r.score < 55 ? 'bad' : 'neutral' },
       { label: 'Est. local searches / mo', value: r.estMonthlySearches.toLocaleString(), tone: 'neutral' },
@@ -229,7 +229,7 @@ export function reportFromClauseScan(r: SummaryResult): ReportPayload {
       { label: 'Clauses assessed', value: `${r.clauseCount}`, tone: 'neutral' },
       {
         label: 'Top risk',
-        value: worst ? `${worst.clause} (${severityLabel(worst.severity)})` : '—',
+        value: worst ? `${worst.clause} (${severityLabel(worst.severity)})` : '-',
         tone: worst && (worst.severity === 'critical' || worst.severity === 'high') ? 'bad' : 'neutral'
       },
       { label: 'What it means', value: worst ? worst.risk : 'Balanced contract', tone: heroTone === 'bad' ? 'bad' : 'good' }
@@ -237,7 +237,7 @@ export function reportFromClauseScan(r: SummaryResult): ReportPayload {
     recommendations: [
       'Full ClauseScan report flags every risk + gives you redline wording.',
       'Have a lawyer review the critical/high clauses before you sign.',
-      'Negotiate mutual liability & termination — not one-sided.',
+      'Negotiate mutual liability & termination - not one-sided.',
       'Book a scope call and RyderTech can automate your contract intake.'
     ],
     generatedAt: todayIso(),
@@ -248,13 +248,13 @@ export function reportFromClauseScan(r: SummaryResult): ReportPayload {
 function severityCopyLocal(s: SummaryResult['severity']): string {
   switch (s) {
     case 'critical':
-      return 'Critical exposure — some clauses could cost you dearly.';
+      return 'Critical exposure - some clauses could cost you dearly.';
     case 'high':
-      return 'High risk — renegotiate the flagged clauses before signing.';
+      return 'High risk - renegotiate the flagged clauses before signing.';
     case 'moderate':
-      return 'Moderate risk — a few one-sided terms worth pushing back on.';
+      return 'Moderate risk - a few one-sided terms worth pushing back on.';
     default:
-      return 'Low risk — mostly balanced, with minor items to note.';
+      return 'Low risk - mostly balanced, with minor items to note.';
   }
 }
 
@@ -291,7 +291,7 @@ export function reportFromGpt6(r: Gpt6Result, businessName: string): ReportPaylo
     heroLabel: 'Readiness score',
     heroValue: `${r.score}/100`,
     heroTone: r.score >= 70 ? 'good' : r.score >= 40 ? 'neutral' : 'bad',
-    verdict: `${levelEmoji} ${businessName || 'Your business'} — ${r.verdict}`,
+    verdict: `${levelEmoji} ${businessName || 'Your business'} - ${r.verdict}`,
     rows: [
       { label: 'Readiness level', value: r.levelLabel, tone: r.score >= 70 ? 'good' : r.score >= 40 ? 'neutral' : 'bad' },
       { label: 'Efficiency gain', value: r.efficiencyGain, tone: 'good' },
@@ -316,13 +316,13 @@ export function reportFromHeadlineStudio(r: HeadlineResult, topic: string): Repo
     heroValue: `${topScore}/100`,
     heroTone: topScore >= 70 ? 'good' : topScore >= 40 ? 'neutral' : 'bad',
     verdict: topScore >= 70
-      ? `Strong headlines — your topic "${topic}" is primed for clicks.`
-      : `Headline opportunity — tweak the formula and test variants.`,
+      ? `Strong headlines - your topic "${topic}" is primed for clicks.`
+      : `Headline opportunity - tweak the formula and test variants.`,
     rows: [
       { label: 'Total headlines generated', value: `${r.headlines.length}`, tone: 'neutral' },
       { label: 'Average score', value: `${Math.round(r.headlines.reduce((a, h) => a + h.clickbaitScore, 0) / r.headlines.length)}/100`, tone: 'neutral' },
-      { label: 'Best headline', value: r.topPicks[0]?.text.slice(0, 80) || '—', tone: 'good' },
-      { label: 'Top style', value: r.topPicks[0] ? STYLE_LABELS_SHORT[r.topPicks[0].style] : '—', tone: 'neutral' }
+      { label: 'Best headline', value: r.topPicks[0]?.text.slice(0, 80) || '-', tone: 'good' },
+      { label: 'Top style', value: r.topPicks[0] ? STYLE_LABELS_SHORT[r.topPicks[0].style] : '-', tone: 'neutral' }
     ],
     recommendations: [
       'Test your top 3 headlines A/B-style and measure CTR on each platform.',
@@ -421,7 +421,7 @@ export function reportFromAgenticCost(r: AgenticCostResult, currency: 'NGN' | 'U
 			{ label: 'Hours consumed / year', value: `${r.totalAnnualHours.toLocaleString()}h`, tone: 'bad' },
 			{ label: 'Recoverable by agents / yr', value: money(r.recoverableAnnualCost), tone: 'good' },
 			{ label: 'Net annual saving', value: money(r.netAnnualSaving), tone: r.netAnnualSaving > 0 ? 'good' : 'bad' },
-			{ label: 'Payback period', value: r.paybackMonths === null ? '—' : `${r.paybackMonths} mo`, tone: 'neutral' },
+			{ label: 'Payback period', value: r.paybackMonths === null ? '-' : `${r.paybackMonths} mo`, tone: 'neutral' },
 			{ label: 'Days freed / year', value: `${r.daysFreedPerYear}`, tone: 'good' }
 		],
 		recommendations: recommendAgenticStack(r.tasks).slice(0, 4),
@@ -479,7 +479,7 @@ export function reportFromWebsiteRater(r: ReviewResult, url: string): ReportPayl
 			score >= 8
 				? `Your site is performing well (${scoreLabel}). Keep iterating on the ${Object.entries(r.categories).reduce((best: [string, any], [k, c]) => (c.score < best[1].score ? [k, c] : best))[0]} and capitalize on ${r.strengths[0] || 'your strengths'}.`
 				: score >= 6
-				? `Your site is ${scoreLabel} — ${r.improvements[0] || 'there are actionable improvements to make'}.`
+				? `Your site is ${scoreLabel} - ${r.improvements[0] || 'there are actionable improvements to make'}.`
 				: `Your site has significant gaps (${scoreLabel}). The biggest win is ${r.improvements[0] || 'addressing the lowest-scoring areas'}.`,
 		rows,
 		recommendations: r.improvements.slice(0, 3),
@@ -506,19 +506,19 @@ export function reportFromWebsiteRater(r: ReviewResult, url: string): ReportPayl
 				heroTone: r.severity === 'critical' || r.severity === 'high' ? 'bad' : 'neutral',
 				verdict:
 					r.paybackMonths === null
-						? 'Automation does not yet pay back at this saving rate — but the recovered time is real.'
+						? 'Automation does not yet pay back at this saving rate - but the recovered time is real.'
 						: `Automation pays for itself in ${r.paybackMonths} months at ${r.firstYearRoiPct}% first-year ROI.`,
 				rows: [
 					{ label: 'Staff-days lost / year', value: `${Math.round(r.recoverableAnnualHours / 8).toLocaleString()} days`, tone: 'bad' },
 					{ label: 'Recoverable cost / year', value: money(r.recoverableAnnualCost), tone: 'good' },
 					{ label: 'Net annual saving', value: money(r.netAnnualSaving), tone: 'good' },
-					{ label: 'Payback period', value: r.paybackMonths === null ? '—' : `${r.paybackMonths} mo`, tone: 'neutral' },
+					{ label: 'Payback period', value: r.paybackMonths === null ? '-' : `${r.paybackMonths} mo`, tone: 'neutral' },
 					{ label: 'Lead score', value: `${leadScore.points}/100 (${leadScore.tier})`, tone: leadScore.tier === 'hot' ? 'good' : leadScore.tier === 'warm' ? 'neutral' : 'bad' },
-					{ label: 'Top priority task', value: topTasks[0]?.label || '—', tone: 'neutral' }
+					{ label: 'Top priority task', value: topTasks[0]?.label || '-', tone: 'neutral' }
 				],
 				recommendations: [
-					'Custom workflow automation — API-first backend replacing the manual handoffs identified.',
-					'Central ops dashboard so the recovered time stays recovered — visibility on every automated run.',
+					'Custom workflow automation - API-first backend replacing the manual handoffs identified.',
+					'Central ops dashboard so the recovered time stays recovered - visibility on every automated run.',
 					`Phased build: ${topTasks.map(t => t.label).join(' → ')}`,
 					'Book a scoping call and RyderTech can automate your highest-ROI workflows first.'
 				],
