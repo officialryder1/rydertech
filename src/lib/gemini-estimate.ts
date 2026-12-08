@@ -33,6 +33,8 @@ export interface BuildPlan {
 	risks: string[];
 	savings: string[];
 	aiOpportunities: string[];
+	rangeMinUSD: number;
+	rangeMaxUSD: number;
 }
 
 function extractJson(text: string): unknown {
@@ -41,9 +43,13 @@ function extractJson(text: string): unknown {
 	return JSON.parse(raw);
 }
 
-function sanitize(plan: Partial<BuildPlan>): BuildPlan {
+function sanitize(plan: Partial<BuildPlan>, fallback: { min: number; max: number }): BuildPlan {
 	const arr = (v: unknown) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
+	const rMin = Number.isFinite(plan.rangeMinUSD) ? Number(plan.rangeMinUSD) : fallback.min;
+	const rMax = Number.isFinite(plan.rangeMaxUSD) ? Number(plan.rangeMaxUSD) : fallback.max;
 	return {
+		rangeMinUSD: Math.max(100, Math.round(Math.min(rMin, rMax))),
+		rangeMaxUSD: Math.max(100, Math.round(Math.max(rMin, rMax))),
 		summary: typeof plan.summary === 'string' ? plan.summary : '',
 		lineItems: Array.isArray(plan.lineItems)
 			? plan.lineItems
@@ -84,11 +90,14 @@ Inputs:
 - Deterministic estimate range: $${input.rangeMinUSD} - $${input.rangeMaxUSD} USD (exchange rate 1 USD = N${input.exchangeRate} NGN)
 
 Rules:
-- All money in USD. The sum of lineItems must land inside the given range (within 15%).
+- All money in USD. The sum of lineItems must land inside YOUR rangeMinUSD-rangeMaxUSD (within 15%).
+- rangeMinUSD / rangeMaxUSD are YOUR OWN estimate for this project in USD. They may differ from the given deterministic range by up to 25% based on real Nigerian market rates and these answers. Always rangeMinUSD < rangeMaxUSD.
 - Nigerian market context: payments via Paystack/Flutterwave, WhatsApp Business for customer communication, Vercel/AWS hosting, basic SEO and analytics included, mobile-first responsive design.
 - Be specific to these answers, not generic. Short, plain-English strings. Use a hyphen, not an em dash, anywhere in the output.
 - Return ONLY valid JSON (no markdown fences) in exactly this shape:
 {
+  "rangeMinUSD": number,
+  "rangeMaxUSD": number,
   "summary": "2-3 sentences: what they are getting and why the cost range is what it is",
   "lineItems": [ { "item": "short name", "detail": "one sentence", "costUSD": number } ],
   "timelineWeeks": { "min": number, "max": number },
@@ -101,5 +110,5 @@ lineItems: 4-7 entries. priorities/risks/savings/aiOpportunities: 2-4 entries ea
 
 	const result = await model.generateContent(prompt);
 	const text = result.response.text();
-	return sanitize(extractJson(text) as Partial<BuildPlan>);
+	return sanitize(extractJson(text) as Partial<BuildPlan>, { min: input.rangeMinUSD, max: input.rangeMaxUSD });
 }

@@ -38,7 +38,7 @@
   // Results
   let showResults = false;
   let costRangeUSD = { min: 0, max: 0 };
-  let costBreakdown: { category: string; impact: 'low' | 'medium' | 'high'; description: string }[] = [];
+  let costBreakdown: { category: string; impact: 'low' | 'medium' | 'high'; description: string; costUSD?: number }[] = [];
   let timelineEstimate = '';
   
   // Lead capture
@@ -55,10 +55,17 @@
     risks: string[];
     savings: string[];
     aiOpportunities: string[];
+    rangeMinUSD: number;
+    rangeMaxUSD: number;
   }
   let aiPlan: AiPlan | null = null;
   let aiLoading = false;
   let aiError = '';
+  let aiEstimateApplied = false;
+  let ruleCostRangeUSD = { min: 0, max: 0 };
+  let ruleBreakdown: { category: string; impact: 'low' | 'medium' | 'high'; description: string; costUSD?: number }[] = [];
+  let ruleTimeline = '';
+  let budgetNote = '';
 
   // Question options with NGN equivalents in descriptions
   const projectOptions = [
@@ -271,82 +278,96 @@
     aiPlan = null;
     aiLoading = false;
     aiError = '';
+    aiEstimateApplied = false;
+    ruleCostRangeUSD = { min: 0, max: 0 };
+    ruleBreakdown = [];
+    ruleTimeline = '';
+    budgetNote = '';
   }
 
   // Estimation logic
   function calculateEstimate() {
-    let baseCost = 0;
-    
-    // Base cost by project type
     const selectedProject = projectOptions.find(p => p.id === projectType);
-    baseCost = selectedProject?.baseUSD || 3000;
-    
-    // Adjust for pages
-    switch (pageCount) {
-      case '4-7': baseCost *= 1.3; break;
-      case '8-15': baseCost *= 1.7; break;
-      case 'not-sure': baseCost *= 1.2; break;
-    }
-    
-    // Adjust for features
+    const baseUSD = selectedProject?.baseUSD || 3000;
+
+    // Feature and integration costs scale with project complexity instead of flat adds
+    const complexity =
+      projectType === 'web-app' ? 1.5 :
+      projectType === 'ecommerce' ? 1.3 :
+      projectType === 'business-website' ? 1.0 : 0.7;
+
+    // Pages: base price covers up to 3 pages/screens; extras priced per page by project type
+    const extraPages: Record<string, number> = { '1-3': 0, '4-7': 4, '8-15': 10, 'not-sure': 5 };
+    const perPageUSD =
+      projectType === 'landing-page' ? 60 :
+      projectType === 'web-app' ? 220 :
+      projectType === 'ecommerce' ? 160 : 120;
+    const extraPageCount = extraPages[pageCount ?? 'not-sure'] ?? 5;
+    const pagesCost = Math.round(extraPageCount * perPageUSD * complexity);
+
+    // Features, each scaled by complexity
+    let featuresCost = 0;
+    const featureLines: { category: string; impact: 'low' | 'medium' | 'high'; description: string; costUSD: number }[] = [];
     features.forEach(featureId => {
-      const feature = featureOptions.find(f => f.id === featureId);
-      if (feature) baseCost += feature.costUSD;
+      const f = featureOptions.find(o => o.id === featureId);
+      if (!f) return;
+      const c = Math.round(f.costUSD * complexity);
+      featuresCost += c;
+      featureLines.push({ category: f.label, impact: 'medium', description: 'Advanced feature, priced for this project type', costUSD: c });
     });
-    
-    // Adjust for designs
-    if (hasDesigns === 'no') baseCost += 1500;
-    else if (hasDesigns === 'partial') baseCost += 750;
-    
-    // Calculate range (±30%)
-    costRangeUSD = {
-      min: Math.round(baseCost * 0.7),
-      max: Math.round(baseCost * 1.3)
-    };
-    
-    // Generate breakdown
+
+    // Design cost proportional to build scope (not a flat fee)
+    const scope = baseUSD + pagesCost;
+    const designCost =
+      hasDesigns === 'no' ? Math.round(scope * 0.25) :
+      hasDesigns === 'partial' ? Math.round(scope * 0.12) : 0;
+
+    // Timeline: ASAP rush +20%, flexible -5% discount
+    const preTimeline = scope + featuresCost + designCost;
+    const timelineAdjust =
+      timeline === 'asap' ? Math.round(preTimeline * 0.2) :
+      timeline === 'flexible' ? -Math.round(scope * 0.05) : 0;
+
+    const subtotal = preTimeline + timelineAdjust;
+
+    // Range: +/-20% (tighter than the old +/-30%), rounded to a clean $50
+    const round50 = (n: number) => Math.max(50, Math.round(n / 50) * 50);
+    costRangeUSD = { min: round50(subtotal * 0.8), max: round50(subtotal * 1.2) };
+
+    // Transparent breakdown with real amounts per line
     costBreakdown = [
-      {
-        category: 'Design',
-        impact: hasDesigns === 'no' ? 'high' : (hasDesigns === 'partial' ? 'medium' : 'low'),
-        description: hasDesigns === 'no' 
-          ? 'Complete design from scratch' 
-          : hasDesigns === 'partial'
-          ? 'Partially designed, needs completion'
-          : 'Designs provided, saving time'
-      },
-      {
-        category: 'Development',
-        impact: features.length > 2 ? 'high' : (features.length > 0 ? 'medium' : 'low'),
-        description: features.length > 0 
-          ? `${features.length} advanced feature${features.length > 1 ? 's' : ''} selected` 
-          : 'Standard development'
-      },
-      {
-        category: 'Complexity',
-        impact: projectType === 'web-app' || projectType === 'ecommerce' ? 'high' : 'medium',
-        description: projectType === 'web-app' 
-          ? 'Interactive application' 
-          : projectType === 'ecommerce'
-          ? 'E-commerce functionality'
-          : 'Standard website'
-      }
+      { category: 'Base build', impact: 'high', description: `${selectedProject?.label ?? 'Project'} foundation (up to 3 pages/screens)`, costUSD: baseUSD },
+      ...(pagesCost > 0 ? [{ category: 'Extra pages / screens', impact: pagesCost > 1000 ? 'high' as const : 'medium' as const, description: `${extraPageCount} additional page${extraPageCount > 1 ? 's' : ''}/screen${extraPageCount > 1 ? 's' : ''} at $${perPageUSD} each`, costUSD: pagesCost }] : []),
+      ...featureLines,
+      { category: 'Design', impact: hasDesigns === 'no' ? 'high' as const : hasDesigns === 'partial' ? 'medium' as const : 'low' as const, description: hasDesigns === 'no' ? 'Complete design from scratch (25% of build scope)' : hasDesigns === 'partial' ? 'Finish existing designs (12% of build scope)' : 'Designs provided, no design cost', costUSD: designCost },
+      ...(timelineAdjust !== 0 ? [{ category: timeline === 'asap' ? 'Rush fee' : 'Flexible-timeline discount', impact: timeline === 'asap' ? 'high' as const : 'low' as const, description: timeline === 'asap' ? '+20% for expedited delivery' : '-5% for flexible scheduling', costUSD: timelineAdjust }] : [])
     ];
-    
-    // Timeline estimate
+
+    // Budget hint when their band sits below the estimate
+    const budgetMax: Record<string, number> = { 'under-500': 500, '500-1500': 1500, '1500-7000': 7000, '7000-plus': Infinity };
+    const bMax = budget ? budgetMax[budget] : undefined;
+    budgetNote = (bMax !== undefined && bMax !== Infinity && bMax < costRangeUSD.min)
+      ? `Your budget range tops out at $${bMax.toLocaleString()}, which is below this estimate. Trimming pages or features can bring the cost down - or tell us your target budget and we will scope to it.`
+      : '';
+
+    // Timeline in weeks derived from scope
+    const baseWeeks: Record<string, [number, number]> = { 'landing-page': [2, 3], 'business-website': [4, 6], 'ecommerce': [8, 12], 'web-app': [10, 16] };
+    let [wMin, wMax] = baseWeeks[projectType ?? 'business-website'] ?? [4, 6];
+    wMin += Math.round(extraPageCount * 0.5);
+    wMax += Math.ceil(extraPageCount * 0.75) + features.length;
     if (timeline === 'asap') {
-      timelineEstimate = '6-8 weeks (expedited)';
-    } else if (projectType === 'landing-page') {
-      timelineEstimate = '3-4 weeks';
-    } else if (projectType === 'web-app' || projectType === 'ecommerce') {
-      timelineEstimate = '10-16 weeks';
+      wMin = Math.max(2, Math.round(wMin * 0.75));
+      wMax = Math.max(3, Math.round(wMax * 0.75));
+      timelineEstimate = `${wMin}-${wMax} weeks (expedited)`;
     } else {
-      timelineEstimate = '6-10 weeks';
+      timelineEstimate = `${wMin}-${wMax} weeks`;
     }
-    
+
     showResults = true;
     currentStep = totalSteps;
     try { localStorage.setItem('rydertech_lead_captured', '1'); } catch {}
+    // Rule-based range shows instantly; Gemini then re-prices it (auto)
+    setTimeout(() => { if (!aiPlan && !aiLoading && !aiError) generateAiPlan(); }, 500);
   }
 
   async function generateAiPlan() {
@@ -373,13 +394,38 @@
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || 'Request failed');
-      aiPlan = data.plan as AiPlan;
-      track('cost_estimator_ai_plan', { project: projectType ?? 'unknown', items: aiPlan?.lineItems?.length ?? 0 });
+      const plan = data.plan as AiPlan;
+      aiPlan = plan;
+      // Gemini's own numbers become the displayed estimate (rule-based values are kept for revert)
+      if (!aiEstimateApplied) {
+        ruleCostRangeUSD = { ...costRangeUSD };
+        ruleBreakdown = costBreakdown;
+        ruleTimeline = timelineEstimate;
+      }
+      costRangeUSD = { min: plan.rangeMinUSD, max: plan.rangeMaxUSD };
+      if (plan.lineItems.length) {
+        costBreakdown = plan.lineItems.map(l => ({
+          category: l.item,
+          impact: 'medium' as const,
+          description: l.detail,
+          costUSD: Number(l.costUSD) || 0
+        }));
+      }
+      timelineEstimate = `${plan.timelineWeeks.min}-${plan.timelineWeeks.max} weeks (AI-adjusted)`;
+      aiEstimateApplied = true;
+      track('cost_estimator_ai_plan', { project: projectType ?? 'unknown', items: plan.lineItems.length, range: plan.rangeMaxUSD });
     } catch (e) {
       aiError = e instanceof Error ? e.message : 'Could not generate the AI plan right now.';
     } finally {
       aiLoading = false;
     }
+  }
+
+  function revertToRuleEstimate() {
+    costRangeUSD = { ...ruleCostRangeUSD };
+    costBreakdown = ruleBreakdown;
+    timelineEstimate = ruleTimeline;
+    aiEstimateApplied = false;
   }
 
   async function submitEmail() {
@@ -425,10 +471,10 @@
 
 
 
-<div class="min-h-screen bg-gradient-to-b from-background via-background/95 to-[var(--secondary)]/5 py-8" transition:fade>
-  <div class="container mx-auto px-4 max-w-4xl">
+<div class="min-h-screen bg-gradient-to-b from-background via-background/95 to-[var(--secondary)]/5 py-4 sm:py-8" transition:fade>
+  <div class="container mx-auto px-3 sm:px-4 max-w-4xl">
     <!-- Header -->
-    <div class="mb-8 md:mb-12">
+    <div class="mb-6 md:mb-12">
       <a href="/labs" class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
         <ArrowLeft class="w-4 h-4" />
         Back to RyderTech Labs
@@ -436,16 +482,16 @@
       
       <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
         <div class="flex-1">
-          <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-2 flex items-center gap-3">
-            <Calculator class="w-8 h-8 text-primary" />
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-2 flex flex-wrap items-center gap-2 sm:gap-3">
+            <Calculator class="w-6 h-6 sm:w-8 sm:h-8 text-primary flex-shrink-0" />
             Website Cost Estimator
           </h1>
-          <p class="text-muted-foreground text-lg">
+          <p class="text-muted-foreground text-base sm:text-lg">
             Get a rough estimate of what it would cost to build your website based on your idea.
           </p>
         </div>
         
-        <div class="flex items-center gap-4">
+        <div class="flex flex-wrap items-center gap-3">
           <Badge variant="outline" class="gap-1 ">
             <Sparkles class="w-3 h-3" />
             Free Tool
@@ -479,7 +525,7 @@
     </div>
 
     <!-- Currency Info Banner -->
-    <Card class="mb-6 border-primary/20 bg-primary/5">
+    <Card class="mb-4 sm:mb-6 border-primary/20 bg-primary/5">
       <CardContent class="p-4">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div class="flex items-center gap-3">
@@ -509,13 +555,13 @@
     </Card>
 
     <!-- Main Content -->
-    <div class="grid lg:grid-cols-3 gap-8">
+    <div class="grid lg:grid-cols-3 gap-6 lg:gap-8">
       <!-- Progress & Steps -->
       <div class="lg:col-span-2 space-y-8">
         {#if !showResults}
           <!-- Progress Bar -->
           <Card class="border-muted/50">
-            <CardContent class="pt-6">
+            <CardContent class="pt-4 sm:pt-6">
               <div class="space-y-4">
                 <div class="flex justify-between text-sm text-muted-foreground">
                   <span>Step {currentStep} of {totalSteps}</span>
@@ -528,14 +574,14 @@
 
           <!-- Step Content -->
           <Card class="border-muted/50 min-h-[400px]">
-            <CardContent class="p-6 md:p-8">
+            <CardContent class="p-4 sm:p-6 md:p-8">
               {#key currentStep}
                 <div transition:fade|local>
                   <!-- Step 1: Project Type -->
                   {#if currentStep === 1}
                     <div class="space-y-6">
                       <div>
-                        <h2 class="text-2xl font-semibold mb-2">What do you want to build?</h2>
+                        <h2 class="text-xl sm:text-2xl font-semibold mb-2">What do you want to build?</h2>
                         <p class="text-muted-foreground">Select the type of project that matches your needs.</p>
                       </div>
                       
@@ -543,7 +589,7 @@
                         {#each projectOptions as option}
                           <Button
                             variant={projectType === option.id ? 'default' : 'outline'}
-                            class="h-auto py-6 px-4 flex flex-col items-start justify-start text-left hover:border-primary/50 transition-all group"
+                            class="h-auto py-4 sm:py-6 px-4 flex flex-col items-start justify-start text-left hover:border-primary/50 transition-all group"
                             onclick={() => selectProjectType(option.id as ProjectType)}
                           >
                             <div class="flex items-start w-full mb-2">
@@ -566,7 +612,7 @@
                   {:else if currentStep === 2}
                     <div class="space-y-6">
                       <div>
-                        <h2 class="text-2xl font-semibold mb-2">How many pages or screens?</h2>
+                        <h2 class="text-xl sm:text-2xl font-semibold mb-2">How many pages or screens?</h2>
                         <p class="text-muted-foreground">This helps us understand the scope of your project.</p>
                       </div>
                       
@@ -574,7 +620,7 @@
                         {#each pageOptions as option}
                           <Button
                             variant={pageCount === option.id ? 'default' : 'outline'}
-                            class="h-auto py-6 px-4 justify-start text-left hover:border-primary/50"
+                            class="h-auto py-4 sm:py-6 px-4 justify-start text-left hover:border-primary/50"
                             onclick={() => selectPageCount(option.id as PageCount)}
                           >
                             <div class="flex items-center w-full">
@@ -593,7 +639,7 @@
                   {:else if currentStep === 3}
                     <div class="space-y-6">
                       <div>
-                        <h2 class="text-2xl font-semibold mb-2">Do you need any advanced features?</h2>
+                        <h2 class="text-xl sm:text-2xl font-semibold mb-2">Do you need any advanced features?</h2>
                         <p class="text-muted-foreground">Select all that apply (optional).</p>
                       </div>
                       
@@ -601,7 +647,7 @@
                         {#each featureOptions as option}
                           <Button
                             variant={features.includes(option.id) ? 'default' : 'outline'}
-                            class="h-auto py-6 px-4 flex flex-col items-start justify-start text-left hover:border-primary/50"
+                            class="h-auto py-4 sm:py-6 px-4 flex flex-col items-start justify-start text-left hover:border-primary/50"
                             onclick={() => toggleFeature(option.id)}
                           >
                             <div class="flex items-start w-full mb-2">
@@ -638,7 +684,7 @@
                   {:else if currentStep === 4}
                     <div class="space-y-6">
                       <div>
-                        <h2 class="text-2xl font-semibold mb-2">Do you already have designs?</h2>
+                        <h2 class="text-xl sm:text-2xl font-semibold mb-2">Do you already have designs?</h2>
                         <p class="text-muted-foreground">Existing designs can reduce the overall cost.</p>
                       </div>
                       
@@ -646,7 +692,7 @@
                         {#each designOptions as option}
                           <Button
                             variant={hasDesigns === option.id ? 'default' : 'outline'}
-                            class="h-auto py-6 px-4 justify-start text-left hover:border-primary/50"
+                            class="h-auto py-4 sm:py-6 px-4 justify-start text-left hover:border-primary/50"
                             onclick={() => selectDesigns(option.id as any)}
                           >
                             <div class="flex items-center w-full">
@@ -665,7 +711,7 @@
                   {:else if currentStep === 5}
                     <div class="space-y-6">
                       <div>
-                        <h2 class="text-2xl font-semibold mb-2">What's your timeline?</h2>
+                        <h2 class="text-xl sm:text-2xl font-semibold mb-2">What's your timeline?</h2>
                         <p class="text-muted-foreground">Understanding urgency helps with planning.</p>
                       </div>
                       
@@ -673,7 +719,7 @@
                         {#each timelineOptions as option}
                           <Button
                             variant={timeline === option.id ? 'default' : 'outline'}
-                            class="h-auto py-6 px-4 justify-start text-left hover:border-primary/50"
+                            class="h-auto py-4 sm:py-6 px-4 justify-start text-left hover:border-primary/50"
                             onclick={() => selectTimeline(option.id as Timeline)}
                           >
                             <div class="flex items-center w-full">
@@ -693,7 +739,7 @@
                   {:else if currentStep === 6}
                     <div class="space-y-6">
                       <div>
-                        <h2 class="text-2xl font-semibold mb-2">What's your budget comfort range?</h2>
+                        <h2 class="text-xl sm:text-2xl font-semibold mb-2">What's your budget comfort range?</h2>
                         <p class="text-muted-foreground">This helps us match your expectations (optional, but helpful).</p>
                       </div>
                       
@@ -701,7 +747,7 @@
                         {#each budgetOptions as option}
                           <Button
                             variant={budget === option.id ? 'default' : 'outline'}
-                            class="h-auto py-6 px-4 justify-start text-left hover:border-primary/50"
+                            class="h-auto py-4 sm:py-6 px-4 justify-start text-left hover:border-primary/50"
                             onclick={() => selectBudget(option.id as Budget)}
                           >
                             <div class="flex items-center w-full">
@@ -720,18 +766,18 @@
               {/key}
 
               <!-- Navigation Buttons -->
-              <div class="flex justify-between pt-8 border-t border-muted/30 mt-8">
+              <div class="flex gap-3 justify-between pt-6 sm:pt-8 border-t border-muted/30 mt-6 sm:mt-8">
                 {#if currentStep > 1}
-                  <Button variant="ghost" onclick={prevStep} class="gap-2">
+                  <Button variant="ghost" onclick={prevStep} class="gap-2 flex-1 sm:flex-none justify-center">
                     <ArrowLeft class="w-4 h-4" />
                     Back
                   </Button>
                 {:else}
-                  <div></div>
+                  <div class="hidden sm:block"></div>
                 {/if}
                 
                 {#if currentStep === 3 || currentStep === 6}
-                  <Button onclick={nextStep} class="gap-2 ml-auto">
+                  <Button onclick={nextStep} class="gap-2 ml-auto flex-1 sm:flex-none justify-center">
                     {currentStep === 6 ? 'See Estimate' : 'Continue'}
                     <ArrowRight class="w-4 h-4" />
                   </Button>
@@ -742,7 +788,7 @@
         {:else}
           <!-- Results Screen -->
           <Card class="border-muted/50">
-            <CardContent class="p-6 md:p-8">
+            <CardContent class="p-4 sm:p-6 md:p-8">
               <div class="space-y-8">
                 <!-- Success Header -->
                 <div class="text-center space-y-4">
@@ -778,12 +824,12 @@
 
                 <!-- Cost Range Display -->
                 <div class="text-center space-y-4">
-                  <div class="inline-flex items-baseline justify-center gap-2">
-                    <span class="text-5xl md:text-6xl font-bold bg-linear-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+                  <div class="flex flex-col sm:inline-flex sm:flex-row sm:items-baseline items-center justify-center gap-0 sm:gap-2">
+                    <span class="text-3xl sm:text-5xl md:text-6xl font-bold bg-linear-to-r from-primary to-primary/60 bg-clip-text text-transparent">
                       {formatCurrency(currentCostRange.min, selectedCurrency)}
                     </span>
-                    <span class="text-2xl text-muted-foreground">–</span>
-                    <span class="text-5xl md:text-6xl font-bold bg-linear-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+                    <span class="text-base sm:text-2xl text-muted-foreground hidden sm:inline">–</span>
+                    <span class="text-3xl sm:text-5xl md:text-6xl font-bold bg-linear-to-r from-primary to-primary/60 bg-clip-text text-transparent">
                       {formatCurrency(currentCostRange.max, selectedCurrency)}
                     </span>
                   </div>
@@ -804,6 +850,18 @@
                   <p class="text-muted-foreground text-sm">
                     This is a rough estimate, not a final quote. Actual costs may vary based on specific requirements.
                   </p>
+                  {#if aiEstimateApplied}
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                      <Badge variant="outline" class="gap-1 border-primary/40 text-primary">
+                        <Bot class="w-3 h-3" />
+                        Gemini AI estimate
+                      </Badge>
+                      <button type="button" class="text-xs text-muted-foreground underline hover:text-foreground" onclick={revertToRuleEstimate}>use rule-based estimate</button>
+                    </div>
+                  {/if}
+                  {#if budgetNote}
+                    <p class="text-xs text-amber-700 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2 text-left">{budgetNote}</p>
+                  {/if}
                 </div>
 
                 <!-- Cost Breakdown -->
@@ -811,8 +869,8 @@
                   <h3 class="text-xl font-semibold">Cost Breakdown</h3>
                   <div class="grid gap-4">
                     {#each costBreakdown as item}
-                      <div class="flex items-center justify-between p-4 rounded-lg border border-muted/50 bg-card/50">
-                        <div class="flex items-center gap-4">
+                      <div class="flex flex-wrap items-center justify-between gap-2 p-3 sm:p-4 rounded-lg border border-muted/50 bg-card/50">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
                           {#if item.category === 'Design'}
                             <Palette class="w-5 h-5 text-blue-500" />
                           {:else if item.category === 'Development'}
@@ -825,9 +883,14 @@
                             <div class="text-sm text-muted-foreground">{item.description}</div>
                           </div>
                         </div>
-                        <Badge variant={item.impact === 'high' ? 'default' : item.impact === 'medium' ? 'outline' : 'secondary'}>
-                          {item.impact === 'high' ? 'High Impact' : item.impact === 'medium' ? 'Medium Impact' : 'Low Impact'}
-                        </Badge>
+                        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                          {#if item.costUSD != null}
+                            <span class="text-sm font-semibold whitespace-nowrap text-primary">{formatCurrency(selectedCurrency === 'NGN' ? convertToNGN(item.costUSD) : item.costUSD, selectedCurrency)}</span>
+                          {/if}
+                          <Badge variant={item.impact === 'high' ? 'default' : item.impact === 'medium' ? 'outline' : 'secondary'}>
+                            {item.impact === 'high' ? 'High Impact' : item.impact === 'medium' ? 'Medium Impact' : 'Low Impact'}
+                          </Badge>
+                        </div>
                       </div>
                     {/each}
                   </div>
@@ -835,8 +898,8 @@
 
                 <!-- Timeline Estimate -->
                 <div class="p-4 rounded-lg bg-primary/5 border border-primary/10">
-                  <div class="flex items-center gap-3">
-                    <Clock class="w-5 h-5 text-primary" />
+                  <div class="flex items-start sm:items-center gap-3">
+                    <Clock class="w-5 h-5 text-primary flex-shrink-0 mt-0.5 sm:mt-0" />
                     <div>
                       <div class="font-medium">Estimated Timeline</div>
                       <div class="text-muted-foreground">Projects like this typically take {timelineEstimate} to complete</div>
@@ -847,7 +910,7 @@
                 <!-- Educational Insight -->
                 <div class="space-y-4">
                   <h3 class="text-xl font-semibold">Why This Cost?</h3>
-                  <div class="p-4 rounded-lg bg-card border border-muted/50">
+                  <div class="p-3 sm:p-4 rounded-lg bg-card border border-muted/50">
                     <p class="text-muted-foreground mb-3">
                       Based on your selections, this estimate includes professional design (if needed), 
                       responsive development, and {features.length > 0 ? 'advanced features like ' + features.map(f => 
@@ -870,17 +933,17 @@
                       AI Build Plan
                     </h3>
                     {#if !aiPlan && !aiLoading}
-                      <Button size="sm" onclick={generateAiPlan} class="gap-2">
+                      <Button size="sm" onclick={generateAiPlan} class="gap-2 w-full sm:w-auto">
                         <Sparkles class="w-4 h-4" />
-                        Generate with Gemini AI
+                        Get AI Estimate + Build Plan
                       </Button>
                     {/if}
                   </div>
-                  <div class="p-4 rounded-lg bg-card border border-muted/50">
+                  <div class="p-3 sm:p-4 rounded-lg bg-card border border-muted/50">
                     {#if aiLoading}
                       <div class="flex items-center gap-3 text-muted-foreground">
                         <RefreshCw class="w-5 h-5 animate-spin text-primary" />
-                        <span class="text-sm">Gemini is drafting your build plan (about 5-10 seconds)...</span>
+                        <span class="text-sm">Gemini is re-pricing your estimate and drafting the build plan (about 5-10 seconds)...</span>
                       </div>
                     {:else if aiError}
                       <p class="text-sm text-destructive">{aiError} You can still use the range above and talk to us for a fixed quote.</p>
@@ -891,7 +954,7 @@
                           <div class="font-medium mb-2 text-sm">Line items (USD)</div>
                           <div class="divide-y divide-muted/40 rounded-lg border border-muted/50">
                             {#each aiPlan.lineItems as li}
-                              <div class="flex items-start justify-between gap-4 p-3">
+                              <div class="flex items-start justify-between gap-2 sm:gap-4 p-3">
                                 <div>
                                   <div class="font-medium text-sm">{li.item}</div>
                                   <div class="text-xs text-muted-foreground">{li.detail}</div>
@@ -929,7 +992,7 @@
                         <p class="text-xs text-muted-foreground">AI-generated and illustrative only. We confirm every line in a fixed quote after a free scoping call.</p>
                       </div>
                     {:else}
-                      <p class="text-sm text-muted-foreground">Get a line-item build plan, timeline, risks and savings tips drafted by Gemini from your answers above. Free, no email required.</p>
+                      <p class="text-sm text-muted-foreground">Gemini re-prices your estimate from your answers, then drafts a line-item plan, timeline, risks and savings. It runs automatically on the results screen; this button re-runs it. Free, no email required.</p>
                     {/if}
                   </div>
                 </div>
@@ -973,7 +1036,7 @@
                       </div>
 
                       <div id="email-section" class="pt-4">
-                        <div class="flex gap-2">
+                        <div class="flex flex-col sm:flex-row gap-2">
                           <input
                             id="email-input"
                             type="email"
@@ -981,7 +1044,7 @@
                             bind:value={userEmail}
                             class="flex-1 px-4 py-2 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                           />
-                          <Button onclick={submitEmail} disabled={!userEmail.includes('@')}>
+                          <Button onclick={submitEmail} disabled={!userEmail.includes('@')} class="w-full sm:w-auto">
                             Send Estimate
                           </Button>
                         </div>
