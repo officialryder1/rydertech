@@ -1,7 +1,7 @@
 <script>
     import FindsNg from '$lib/assets/findsng.png';
     import KingCourt from '$lib/assets/king-court.png';
-    import { ExternalLink, ArrowRight, Sparkles, Quote, Globe, Building2, Check, Bot } from '@lucide/svelte';
+    import { ExternalLink, ArrowRight, Sparkles, Quote, Globe, Building2, Check, Bot, QrCode, MessageSquare, Zap, FileText, Copy, Dumbbell } from '@lucide/svelte';
     import { Button } from '$lib/components/ui/button';
     import { Card, CardContent } from '$lib/components/ui/card';
     import { Badge } from '$lib/components/ui/badge';
@@ -167,13 +167,102 @@
                                     tech: ['Vite', 'Three.js', 'Vanilla JS', 'Tailwind CSS'],
                                     liveUrl: 'https://meridian-partners-one.vercel.app/',
                                     gumroadUrl: 'https://rydertech.gumroad.com/l/keystone-asset-template'
-                                            }
+                                            },
+        {
+            slug: 'veripasshub',
+            title: 'VeripassHub',
+            filter: 'Automation',
+            category: 'Automation & AI',
+            tagline: 'QR event access control',
+            summary: 'Automated gate check-in with unique QR tickets, 0.4-second scan validation and a real-time attendance dashboard - replacing manual gate lists at sold-out events.',
+            image: '/work-veripass.png',
+            metrics: [
+                { value: '50,000+', label: 'Verified scans' },
+                { value: '0.4s', label: 'Scan validation' },
+                { value: '-70%', label: 'Gate staffing cost' }
+            ],
+            results: ['12 gate agents per venue replaced with zero', 'Duplicate-ticket fraud caught in real time', 'Paid for itself inside one quarter'],
+            tech: ['SvelteKit', 'Supabase', 'QR scanning', 'Vercel'],
+            liveUrl: 'https://www.rydertech.ng/blog/veripasshub-event-gate-costs-case-study',
+            linkLabel: 'Read case study'
+        },
+        {
+            slug: 'whatsapp-automation',
+            title: 'WhatsApp Order Automation',
+            filter: 'Automation',
+            category: 'Automation & AI',
+            tagline: 'n8n AI agent for WhatsApp orders',
+            summary: 'A free n8n template that reads WhatsApp order messages, checks inventory, generates Paystack invoice links and logs every order - replacing 16 hours a month of manual admin.',
+            image: '/work-whatsapp.png',
+            metrics: [
+                { value: '16 hrs', label: 'Saved monthly' },
+                { value: 'N1.04M', label: 'Admin cost yearly' },
+                { value: '5', label: 'Steps automated' }
+            ],
+            results: ['AI reads and replies to order messages', 'Paystack invoice links generated automatically', 'Every order logged without a spreadsheet'],
+            tech: ['n8n', 'WhatsApp API', 'Gemini AI', 'Paystack'],
+            liveUrl: 'https://www.rydertech.ng/blog/whatsapp-order-automation-n8n-template-2026',
+            linkLabel: 'Get the template'
+        },
+        {
+            slug: 'gymhouse',
+            title: 'Gym House',
+            filter: 'Web Apps',
+            category: 'Custom Software',
+            tagline: 'Gym management platform',
+            summary: 'A role-based gym operations platform with offline-capable QR member check-in, automated billing cycles and a full attendance audit trail.',
+            image: '/work-gymhouse.png',
+            metrics: [
+                { value: '3', label: 'Roles (RBAC)' },
+                { value: 'PWA', label: 'Offline check-in' },
+                { value: '15/15', label: 'Checks passed' }
+            ],
+            results: ['Offline QR check-in with audit trail', 'Automated billing and retention signals', 'Verified end-to-end before any client demo'],
+            tech: ['SvelteKit 3', 'Tailwind 4', 'PWA', 'Vercel'],
+            liveUrl: 'https://gym-house-gules.vercel.app/'
+        },
+        {
+            slug: 'courses',
+            title: 'Courses Platform',
+            filter: 'Web Apps',
+            category: 'Web & E-Commerce',
+            tagline: 'Sell courses with Paystack',
+            summary: 'A course platform where creators publish lessons and get paid in NGN through Paystack - auth, progress tracking and payouts handled in one place.',
+            image: '/work-courses.png',
+            metrics: [
+                { value: 'Paystack', label: 'NGN payments' },
+                { value: 'Supabase', label: 'Auth & data' },
+                { value: 'Live', label: 'On rydertech.ng' }
+            ],
+            results: ['Paystack checkout in naira', 'Student progress tracking', 'Creator dashboard and payouts'],
+            tech: ['SvelteKit', 'Supabase', 'Paystack'],
+            liveUrl: 'https://www.rydertech.ng/courses',
+            linkLabel: 'View platform'
+        },
+        {
+            slug: 'labs',
+            title: 'RyderTech Labs',
+            filter: 'AI',
+            category: 'Web & AI',
+            tagline: '18 free AI tools in production',
+            summary: 'Our own acquisition lab: 18 live AI tools (cost estimator, website rater, clause scanner, ops-drain calculator) powered by Gemini, running on the same stack we sell to clients.',
+            image: '/work-labs.png',
+            metrics: [
+                { value: '18', label: 'Live tools' },
+                { value: 'Gemini', label: 'AI engine' },
+                { value: 'Free', label: 'To use' }
+            ],
+            results: ['Real Gemini-powered analysis, not demos', 'Built as our own lead funnel', 'Same stack we ship for clients'],
+            tech: ['SvelteKit', 'Gemini AI', 'FastAPI', 'Vercel'],
+            liveUrl: 'https://www.rydertech.ng/labs',
+            linkLabel: 'Try the tools'
+        }
                         ];
 
     const featured = caseStudies.find((p) => p.featured);
     const rest = caseStudies.filter((p) => !p.featured);
 
-    const filters = ['All', 'Web Apps', 'Mobile Apps', 'Custom Software', 'AI'];
+    const filters = ['All', 'Web Apps', 'Mobile Apps', 'Custom Software', 'Automation', 'AI'];
     let activeFilter = $state('All');
     let visible = $state(rest);
 
@@ -190,10 +279,21 @@
 
     // Credibility band
     const stats = [
-        { value: '50+', label: 'Happy clients' },
         { value: '100+', label: 'Projects shipped' },
+        { value: '50+', label: 'Happy clients' },
+        { value: '18', label: 'Live AI tools' },
         { value: '99%', label: 'Client satisfaction' },
-        { value: '5★', label: 'Average rating' }
+        { value: '3', label: 'Ventures incubated' }
+    ];
+
+    // Automation practice: what we automate for clients (real, shipped work)
+    const automations = [
+        { icon: MessageSquare, title: 'WhatsApp order flows', desc: 'AI agent reads orders, checks inventory, sends Paystack invoice links and logs every order.' },
+        { icon: Zap, title: 'Lead nurture & follow-ups', desc: 'Sequenced email and WhatsApp touches on autopilot, throttled to protect sender reputation.' },
+        { icon: FileText, title: 'Contract & document scanning', desc: 'Clause-level risk scan with plain-English reports before anything gets signed.' },
+        { icon: Copy, title: 'Content repurposing', desc: 'One blog post becomes posts, threads and a newsletter without starting from zero.' },
+        { icon: QrCode, title: 'Event access & QR gates', desc: 'VeripassHub scan validation in 0.4s with a live attendance dashboard and fraud catch.' },
+        { icon: Dumbbell, title: 'Gym & membership ops', desc: 'Offline QR check-in, billing cycles and attendance audit trail for gyms.' }
     ];
 
     // Category icon for placeholder (NDA) cards
@@ -237,9 +337,9 @@
 </script>
 
 <svelte:head>
-    <title>Our Work - RyderTech Case Studies | Web, Mobile & AI Builds</title>
+    <title>Our Work - RyderTech Case Studies | Web, Mobile, AI & Automation Builds</title>
     <link rel="canonical" href="https://www.rydertech.ng/work" />
-    <meta name="description" content="Real RyderTech case studies: marketplaces, fintech apps, booking systems, and AI platforms we've shipped for clients across Nigeria and beyond. See the results - then build yours." />
+    <meta name="description" content="Real RyderTech case studies: marketplaces, fintech apps, booking systems, AI platforms and automation systems (VeripassHub QR gates, WhatsApp order automation, Gym House) with real metrics." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Our Work - RyderTech Case Studies" />
     <meta property="og:description" content="Marketplaces, fintech apps, booking systems, and AI platforms we've shipped. See what we built - and what it did for our clients." />
@@ -273,7 +373,7 @@
             </h1>
 
             <p class="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mt-6 leading-relaxed">
-                See what we've built for founders and enterprises - and exactly what it did for their business.
+                See what we've built for founders and enterprises across web, mobile, AI and automation - and exactly what it did for their business.
                 <span class="text-gray-900 font-semibold">Then let's build yours.</span>
             </p>
 
@@ -281,8 +381,8 @@
                 <Button href="/contact" size="lg" class="text-base creative-button">
                     <span class="flex items-center">Start your project <ArrowRight class="w-5 h-5 ml-2" /></span>
                 </Button>
-                <Button href="/services/ai" variant="outline" size="lg" class="text-base border-[var(--primary)]/30 text-[var(--primary)] hover:bg-[var(--primary)]/5">
-                    <span class="flex items-center"><Sparkles class="w-5 h-5 mr-2" /> Explore AI builds</span>
+                <Button href="#automation" variant="outline" size="lg" class="text-base border-[var(--primary)]/30 text-[var(--primary)] hover:bg-[var(--primary)]/5">
+                    <span class="flex items-center"><Zap class="w-5 h-5 mr-2" /> See automation work</span>
                 </Button>
             </div>
         </div>
@@ -291,7 +391,7 @@
     <!-- Credibility band -->
     <section class="px-4 pb-8">
         <div class="container mx-auto max-w-6xl">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 text-center">
                 {#each stats as s}
                     <div class="glass-card rounded-2xl px-6 py-8 text-center border border-white/40">
                         <div class="text-3xl md:text-4xl font-black gradient-text">{s.value}</div>
@@ -352,7 +452,36 @@
         </section>
     {/if}
 
-    <!-- Filter pills -->
+    <!-- Automation Practice -->
+    <section id="automation" class="px-4 py-16 bg-gray-50 border-y border-gray-100">
+        <div class="container mx-auto max-w-6xl grid lg:grid-cols-[1fr_1.5fr] gap-10 items-start">
+            <div use:reveal>
+                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Automation practice</span>
+                <h2 class="text-3xl md:text-4xl font-black text-gray-900 mt-3 mb-4">We automate the work that eats your week.</h2>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    Orders, follow-ups, contracts, content, gates, check-ins. If it repeats daily, we put an agent on it - and we measure the hours and naira it returns.
+                </p>
+                <p class="text-sm text-muted-foreground">
+                    Built on n8n, the WhatsApp Business API and LLM agents, deployed on the same stack we sell to clients.
+                </p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+                {#each automations as a}
+                    <div use:reveal class="flex items-start gap-3 p-4 rounded-xl bg-white border border-gray-200 hover:border-primary/40 transition-colors">
+                        <div class="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                            <a.icon class="w-4 h-4 text-primary" />
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900 text-sm">{a.title}</div>
+                            <div class="text-sm text-muted-foreground mt-0.5">{a.desc}</div>
+                        </div>
+                    </div>
+                {/each}
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Pills -->
     <section class="px-4 py-6">
         <div class="container mx-auto max-w-6xl">
             <div class="flex flex-wrap justify-center gap-3">
@@ -436,8 +565,8 @@
                                                                 {/if}
                                                                 {#if project.liveUrl}
                                                                     <a href={project.liveUrl} target="_blank" rel="noopener" class="flex items-center gap-1 text-[var(--primary)] text-sm font-semibold hover:gap-2 transition-all">
-                                                                        <span class="hidden sm:inline">View Demo</span>
-                                                                        <span class="sm:hidden">Demo</span>
+                                                                        <span class="hidden sm:inline">{project.linkLabel ?? 'View Demo'}</span>
+                                                                        <span class="sm:hidden">{project.linkLabel ? project.linkLabel.split(' ')[0] : 'Demo'}</span>
                                                                         <ExternalLink class="w-3.5 h-3.5" />
                                                                     </a>
                                                                 {:else}
@@ -488,6 +617,9 @@
                     Try a free tool first
                 </Button>
             </div>
+            <p class="mt-8 text-sm text-white/70">
+                Investors and partners: email <a href="mailto:rydertech.ng@gmail.com" class="underline font-semibold text-white">rydertech.ng@gmail.com</a> for the deck, live metrics and data room.
+            </p>
         </div>
     </section>
     </div>
