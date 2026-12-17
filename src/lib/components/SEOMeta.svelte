@@ -10,6 +10,15 @@
 	
 	const meta = $derived(generateMetaTags(data));
 	const canonical = $derived(data.canonical || $page.url.href);
+
+	// The (app) layout also renders a <title> (the homepage one). During
+	// hydration Svelte can end up keeping the layout's title instead of this
+	// component's, which clobbered the tab title on /proof, /14, etc.
+	// Assigning document.title after mount makes the per-page title stick
+	// regardless of head reconciliation order.
+	$effect(() => {
+		document.title = meta.title;
+	});
 </script>
 
 <svelte:head>

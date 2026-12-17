@@ -589,7 +589,7 @@
                         {#each projectOptions as option}
                           <Button
                             variant={projectType === option.id ? 'default' : 'outline'}
-                            class="h-auto py-4 sm:py-6 px-4 flex flex-col items-start justify-start text-left hover:border-primary/50 transition-all group"
+                            class="h-auto py-4 sm:py-6 px-4 flex flex-col items-start justify-start text-left whitespace-normal hover:border-primary/50 transition-all group"
                             onclick={() => selectProjectType(option.id as ProjectType)}
                           >
                             <div class="flex items-start w-full mb-2">
@@ -620,7 +620,7 @@
                         {#each pageOptions as option}
                           <Button
                             variant={pageCount === option.id ? 'default' : 'outline'}
-                            class="h-auto py-4 sm:py-6 px-4 justify-start text-left hover:border-primary/50"
+                            class="h-auto py-4 sm:py-6 px-4 justify-start text-left whitespace-normal hover:border-primary/50"
                             onclick={() => selectPageCount(option.id as PageCount)}
                           >
                             <div class="flex items-center w-full">
@@ -692,7 +692,7 @@
                         {#each designOptions as option}
                           <Button
                             variant={hasDesigns === option.id ? 'default' : 'outline'}
-                            class="h-auto py-4 sm:py-6 px-4 justify-start text-left hover:border-primary/50"
+                            class="h-auto py-4 sm:py-6 px-4 justify-start text-left whitespace-normal hover:border-primary/50"
                             onclick={() => selectDesigns(option.id as any)}
                           >
                             <div class="flex items-center w-full">
@@ -719,7 +719,7 @@
                         {#each timelineOptions as option}
                           <Button
                             variant={timeline === option.id ? 'default' : 'outline'}
-                            class="h-auto py-4 sm:py-6 px-4 justify-start text-left hover:border-primary/50"
+                            class="h-auto py-4 sm:py-6 px-4 justify-start text-left whitespace-normal hover:border-primary/50"
                             onclick={() => selectTimeline(option.id as Timeline)}
                           >
                             <div class="flex items-center w-full">
@@ -747,7 +747,7 @@
                         {#each budgetOptions as option}
                           <Button
                             variant={budget === option.id ? 'default' : 'outline'}
-                            class="h-auto py-4 sm:py-6 px-4 justify-start text-left hover:border-primary/50"
+                            class="h-auto py-4 sm:py-6 px-4 justify-start text-left whitespace-normal hover:border-primary/50"
                             onclick={() => selectBudget(option.id as Budget)}
                           >
                             <div class="flex items-center w-full">
@@ -1009,7 +1009,7 @@
                       <div class="grid sm:grid-cols-2 gap-4">
                         <Button 
                           variant="outline" 
-                          class="h-auto py-4 flex flex-col gap-2"
+                          class="h-auto py-4 flex flex-col gap-2 whitespace-normal"
                           onclick={() => window.location.href = '/contact'}
                         >
                           <MessageSquare class="w-5 h-5" />
@@ -1021,7 +1021,7 @@
 
                         <Button 
                           variant="outline"
-                          class="h-auto py-4 flex flex-col gap-2"
+                          class="h-auto py-4 flex flex-col gap-2 whitespace-normal"
                           onclick={() => {
                             document.getElementById('email-section')?.scrollIntoView({ behavior: 'smooth' });
                             document.getElementById('email-input')?.focus();
