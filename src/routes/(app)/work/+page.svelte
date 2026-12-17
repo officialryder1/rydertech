@@ -1,6 +1,8 @@
 <script>
     import FindsNg from '$lib/assets/findsng.png';
     import KingCourt from '$lib/assets/king-court.png';
+    import EdgeTime from '$lib/assets/edgetime.png';
+    import GreyPhoenix from '$lib/assets/greyphoenix.png';
     import { ExternalLink, ArrowRight, Sparkles, Quote, Globe, Building2, Check, Bot, QrCode, MessageSquare, Zap, FileText, Copy, Dumbbell } from '@lucide/svelte';
     import { Button } from '$lib/components/ui/button';
     import { Card, CardContent } from '$lib/components/ui/card';
@@ -11,6 +13,40 @@
 
     // --- Case-study data (real builds; NDA builds shown as private/client work) ---
     const caseStudies = [
+        {
+            slug: 'edgetime',
+            title: 'EdgeTime',
+            filter: 'Web Apps',
+            category: 'Sports Tech',
+            tagline: 'Track & field meet management',
+            summary: 'A full meet-management platform for athletics: online entries, seeded start lists, and live results from the finish line to the public board - with a two-official approval flow so nothing goes official by accident.',
+            image: EdgeTime,
+            metrics: [
+                { value: 'Live', label: 'Public results board' },
+                { value: '2-person', label: 'Approval flow' },
+                { value: 'NDPA', label: 'Minor-safe data' }
+            ],
+            results: ['Entries & start lists without paper', 'Provisional-to-official result workflow', 'Light on mobile networks at venues'],
+            tech: ['Next.js', 'Supabase', 'PostgreSQL', 'Vercel'],
+            liveUrl: 'https://edgetime.ng/'
+        },
+        {
+            slug: 'greyphoenix',
+            title: 'Grey Phoenix Energy',
+            filter: 'Web Apps',
+            category: 'Corporate Web',
+            tagline: 'Integrated energy company platform',
+            summary: 'A corporate presence for an integrated energy company operating upstream, midstream and downstream - leadership, partners, activities and a contact flow that converts global partnership inquiries.',
+            image: GreyPhoenix,
+            metrics: [
+                { value: '3', label: 'Value-chain segments' },
+                { value: 'Global', label: 'Market focus' },
+                { value: 'WhatsApp', label: 'Direct CTA' }
+            ],
+            results: ['Fast, professional corporate site', 'Clear activities & partnership story', 'Direct WhatsApp contact channel'],
+            tech: ['Responsive Web', 'SEO', 'Performance'],
+            liveUrl: 'https://www.greyphoenixenergy.com/'
+        },
         {
             slug: 'findsng',
             title: 'FindsNg',

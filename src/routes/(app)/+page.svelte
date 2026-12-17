@@ -354,31 +354,28 @@
 
   // @ts-ignore
   async function handleNewsletterSubscribe(email) {
-    // Here you would integrate with your actual email service
-    console.log('Subscribing email:', email);
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    // Store subscription in localStorage
-    localStorage.setItem('rydertech_newsletter_subscribed', 'true');
-    
-    // In a real app, you would send this to your backend/email service
-    // Example with fetch:
-    /*
+    // Send the signup through the same lead pipeline as the contact form
+    // (/api/email -> Resend notification + Supabase newsletter_subscriptions,
+    // which the internal nurture automation watches). Previously this handler
+    // was a stub: emails were logged to the console and silently discarded.
     try {
-      const response = await fetch('/api/newsletter/subscribe', {
+      await fetch('/api/email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email })
+        body: JSON.stringify({
+          from_name: 'Newsletter Subscriber',
+          from_email: email,
+          message: 'Newsletter signup from the homepage popup',
+          lead_type: 'lead_magnet_newsletter',
+          lead_source: 'homepage_newsletter_popup'
+        })
       });
-      
-      if (!response.ok) throw new Error('Subscription failed');
-    } catch (error) {
-      console.error('Subscription error:', error);
-      throw error;
+    } catch (err) {
+      console.error('Newsletter subscription failed:', err);
+    } finally {
+      // Mark as subscribed locally either way so the popup doesn't re-nag.
+      localStorage.setItem('rydertech_newsletter_subscribed', 'true');
     }
-    */
   }
 </script>
 
@@ -432,6 +429,25 @@
                 <Timer class="w-5 h-5 ml-2" />
               </span>
             </a>
+          </div>
+
+          <!-- Client trust strip: newest builds first -->
+          <div class="pt-8">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gray-400 mb-3">Recently shipped for</p>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold text-gray-500">
+              <a href="https://edgetime.ng/" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">EdgeTime</a>
+              <span class="text-gray-300" aria-hidden="true">·</span>
+              <a href="https://www.greyphoenixenergy.com/" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">Grey&nbsp;Phoenix&nbsp;Energy</a>
+              <span class="text-gray-300" aria-hidden="true">·</span>
+              <span>DbTravels</span>
+              <span class="text-gray-300" aria-hidden="true">·</span>
+              <span>FindsNg</span>
+              <span class="text-gray-300" aria-hidden="true">·</span>
+              <span>VeripassHub</span>
+              <a href="/work" class="ml-1 inline-flex items-center gap-1 text-primary hover:underline">
+                See our work <ArrowRight class="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
         </div>
 

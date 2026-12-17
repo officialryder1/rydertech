@@ -32,9 +32,25 @@
 	}
 
 	async function handleNewsletterSubscribe(email: string) {
-		console.log("Subscribing email:", email);
-		await new Promise((resolve) => setTimeout(resolve, 1000));
-		localStorage.setItem("rydertech_newsletter_subscribed", "true");
+		// Same lead pipeline as the contact form: Resend notification +
+		// Supabase newsletter_subscriptions row (nurture automation watches it).
+		try {
+			await fetch('/api/email', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					from_name: 'Newsletter Subscriber',
+					from_email: email,
+					message: 'Newsletter signup from the Labs popup',
+					lead_type: 'lead_magnet_newsletter',
+					lead_source: 'labs_newsletter_popup'
+				})
+			});
+		} catch (err) {
+			console.error('Newsletter subscription failed:', err);
+		} finally {
+			localStorage.setItem('rydertech_newsletter_subscribed', 'true');
+		}
 	}
 
 	type ToolCard = {
