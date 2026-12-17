@@ -419,9 +419,9 @@
 
           <!-- CTA Buttons -->
           <div class="flex flex-col sm:flex-row gap-4 pt-8">
-            <a href="/services/ai" class="creative-button px-8 py-4 text-white font-semibold text-lg rounded-xl">
+            <a href="/contact" class="creative-button px-8 py-4 text-white font-semibold text-lg rounded-xl">
               <span class="flex items-center">
-                Explore AI Services
+                Book a Free Scoping Call
                 <ArrowRight class="w-5 h-5 ml-2" />
               </span>
             </a>

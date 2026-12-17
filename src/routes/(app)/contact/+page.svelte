@@ -223,7 +223,7 @@
                         <CardHeader>
                             <CardTitle class="text-2xl">Or Send Project Details</CardTitle>
                             <CardDescription>
-                                Prefer email? Fill this out and we'll get back within 24 hours - or WhatsApp us for an instant reply.
+                                Prefer email? Fill this out and we'll get back within 24 hours - or WhatsApp us for a reply in under 2 hours.
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
