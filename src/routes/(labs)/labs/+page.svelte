@@ -240,6 +240,16 @@
 		name="description"
 		content="Free AI-powered tools by RyderTech to help founders plan, validate, and build better digital products. Cost estimators, analyzers, and calculators."
 	/>
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="RyderTech" />
+	<meta property="og:title" content="RyderTech Labs - Free AI Tools for Founders" />
+	<meta property="og:description" content="Free AI-powered tools by RyderTech: cost estimators, analyzers, and calculators to help founders plan, validate, and build better digital products." />
+	<meta property="og:image" content="https://www.rydertech.ng/og-image.jpg" />
+	<meta property="og:url" content="https://www.rydertech.ng/labs" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="RyderTech Labs - Free AI Tools for Founders" />
+	<meta name="twitter:description" content="Free AI-powered tools by RyderTech: cost estimators, analyzers, and calculators for founders." />
+	<meta name="twitter:image" content="https://www.rydertech.ng/og-image.jpg" />
 </svelte:head>
 
 <NewsLetterModel show={showNewsletter} onClose={handleNewsletterClose} onSubscribe={handleNewsletterSubscribe} />

@@ -1,4 +1,5 @@
 <script>
+  import SEOMeta from '$lib/components/SEOMeta.svelte';
   import { 
     Search, 
     Filter, 
@@ -256,6 +257,14 @@
     filterJobs();
   });
 </script>
+
+<SEOMeta
+  data={{
+    title: "Tech Jobs Board - RyderTech Careers & Open Roles",
+    description: "Browse open tech roles at RyderTech and partner companies across Nigeria: frontend, backend, mobile, design, DevOps and data positions.",
+    canonical: "https://www.rydertech.ng/job-board"
+  }}
+/>
 
 <div class="min-h-screen bg-gray-50" transition:fade>
   <!-- Hero Section -->

@@ -2,7 +2,7 @@
   import Seo from '$lib/components/seo/Seo.svelte';
   import Breadcrumbs from '$lib/components/seo/Breadcrumbs.svelte';
 
-  const title = 'Lagos Web Design - RyderTech Labs';
+  const title = 'Lagos Web Design & AI Software Services - RyderTech';
   const description = 'Professional web design and AI software in Lagos: responsive websites, e-commerce, SEO, and AI assistants for businesses in Lagos.';
   const canonical = 'https://www.rydertech.ng/locations/lagos-web-design';
   const keywords = 'Lagos web design, Lagos website design, web design Lagos, Nigeria web design';

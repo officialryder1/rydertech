@@ -2,7 +2,7 @@
   import Seo from '$lib/components/seo/Seo.svelte';
   import Breadcrumbs from '$lib/components/seo/Breadcrumbs.svelte';
 
-  const title = 'Port Harcourt Web Design - RyderTech Labs';
+  const title = 'Port Harcourt Web Design & AI Software Services - RyderTech';
   const description = 'Web design and AI software services for Port Harcourt businesses: responsive sites, local SEO, e-commerce, and automation solutions.';
   const canonical = 'https://www.rydertech.ng/locations/port-harcourt-web-design';
   const keywords = 'Port Harcourt web design, Port Harcourt website design, web design Port Harcourt';

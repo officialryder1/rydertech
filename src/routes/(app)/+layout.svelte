@@ -97,19 +97,23 @@ function applyUpdate() {
 	<title>RyderTech - Web, Mobile & AI Software Agency in Abuja, Nigeria</title>
 	<meta name="description" content="RyderTech is an Abuja-based web development & software agency building fast, AI-powered web, mobile, and cloud platforms, and making them intelligent with AI: LLM chatbots, computer vision, and ML automation. Need an AI website cost estimate in Nigeria? Use our free AI Website Cost Calculator for Lagos, Abuja & Port Harcourt businesses." />
 
-  <!-- Open Graph -->
+  <!-- Open Graph / Twitter Card: only on the homepage. Child pages set their own
+       per-page OG tags (via the Seo component or <svelte:head>); rendering these here
+       too produces duplicate conflicting og:* tags on every page, and WhatsApp/Facebook
+       then show the homepage card when any page is shared. -->
+  {#if $page.url.pathname === '/'}
    <meta property="og:type" content="website" />
    <meta property="og:url" content="https://www.rydertech.ng"/>
    <meta property="og:title" content="RyderTech - Web, Mobile & AI Software Agency in Abuja, Nigeria" />
    <meta property="og:description" content="RyderTech is an Abuja-based web development & software agency building fast, AI-powered web, mobile, and cloud platforms, and making them intelligent with AI: LLM chatbots, computer vision, and ML automation." />
     <meta property="og:image" content="https://www.rydertech.ng/og-image.jpg" />
 
-  <!-- Twitter Card -->
    <meta property="twitter:card" content="summary_large_image" />
    <meta property="twitter:url" content="https://www.rydertech.ng" />
    <meta property="twitter:title" content="RyderTech - Web, Mobile & AI Software Agency in Abuja, Nigeria" />
    <meta property="twitter:description" content="RyderTech is an Abuja-based web development & software agency building fast, AI-powered web, mobile, and cloud platforms, and making them intelligent with AI: LLM chatbots, computer vision, and ML automation." />
    <meta property="twitter:image" content="https://www.rydertech.ng/og-image.jpg" />
+  {/if}
 
    <!-- Additional SEO tags -->
     <meta name="keywords" content="web development agency Abuja, software agency Abuja, software development agency Abuja, Abuja web developers, web design Abuja, AI development Nigeria, mobile app development Nigeria, LLM chatbot Nigeria, computer vision Nigeria, ML automation, custom software Nigeria, digital agency Nigeria" />

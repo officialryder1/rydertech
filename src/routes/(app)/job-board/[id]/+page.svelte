@@ -1,5 +1,6 @@
 <!-- src/routes/job-board/[id]/+page.svelte -->
 <script>
+  import SEOMeta from '$lib/components/SEOMeta.svelte';
   import {
     ArrowLeft,
     MapPin,
@@ -141,6 +142,14 @@
     }
   }
 </script>
+
+<SEOMeta
+  data={{
+    title: `${job.title} at ${job.company} - RyderTech Jobs`,
+    description: `${job.title} role at ${job.company} in ${job.location}. ${job.type} position on the RyderTech job board.`,
+    canonical: `https://www.rydertech.ng/job-board/${job.id}`
+  }}
+/>
 
 <div class="min-h-screen bg-gray-50 py-30">
   <!-- Back Button -->

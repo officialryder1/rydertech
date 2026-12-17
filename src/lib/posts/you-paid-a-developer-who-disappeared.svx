@@ -125,7 +125,7 @@ The Nigerian tech services market doesn't have a capability gap. It has an <stro
 <div class="grid md:grid-cols-3 gap-6 mt-8">
 {#each pillars as pillar}
 <div class="bg-white/10 rounded-lg p-4 backdrop-blur-sm">
-<div class="text-3xl mb-2">{@render pillar.icon()}</div>
+<div class="text-3xl mb-2"><pillar.icon class="w-8 h-8 text-yellow-300" /></div>
 <h3 class="font-semibold text-lg mb-2">{pillar.title}</h3>
 <p class="text-primary-100 text-sm mb-4">{pillar.description}</p>
 <a href={pillar.link} class="inline-flex items-center gap-1 text-yellow-300 hover:underline text-sm font-medium">
