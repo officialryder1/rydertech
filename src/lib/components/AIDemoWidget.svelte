@@ -113,11 +113,14 @@
   });
 </script>
 
-<!-- Floating bubble -->
+<!-- Floating bubble. Hidden on mobile while the chat is open: it sits at
+     bottom-24 right-5, directly over the panel's input/send area (panel is
+     left-2 right-2 bottom-20 there) and made the send button unclickable.
+     The panel header has its own close button, so nothing is lost. -->
 <button
   aria-label="Open AI assistant"
   onclick={() => (open = !open)}
-  class="fixed bottom-24 right-5 z-[100] flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg transition hover:scale-105"
+  class="fixed bottom-24 right-5 z-[100] flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg transition hover:scale-105 {open ? 'max-sm:hidden' : ''}"
 >
   {#if open}
     <X class="h-6 w-6" />
