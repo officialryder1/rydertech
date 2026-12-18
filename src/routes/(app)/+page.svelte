@@ -144,12 +144,37 @@
     // 1. data loading
     // Testimonials are now hardcoded above (DB disabled). No fetch needed.
 
-    // 2. newsletter logic
+    // 2. newsletter logic — show only after real engagement, not a timer
+    // that interrupts the hero 3 seconds in (especially on mobile).
+    // Triggers, whichever comes first:
+    //   a) scrolled 50% of the page (works on touch, where there is no
+    //      exit-intent), or
+    //   b) exit intent on desktop (mouseleave toward the top, below).
+    // Suppression (subscribed / closed in the last 7 days) still applies.
     const hasSubscribed = localStorage.getItem('rydertech_newsletter_subscribed');
     const modalClosedRecently = localStorage.getItem('rydertech_newsletter_closed');
-    
+    let newsletterShown = false;
+
+    // @ts-ignore
+    const maybeShowNewsletter = () => {
+      if (newsletterShown) return;
+      if (localStorage.getItem('rydertech_newsletter_subscribed')) return;
+      if (localStorage.getItem('rydertech_newsletter_closed')) return;
+      newsletterShown = true;
+      showNewsletter = true;
+    };
+
+    // @ts-ignore
+    const handleNewsletterScroll = () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - doc.clientHeight;
+      if (scrollable > 0 && doc.scrollTop / scrollable >= 0.5) {
+        maybeShowNewsletter();
+      }
+    };
+
     if (!hasSubscribed && !modalClosedRecently) {
-      setTimeout(() => showNewsletter = true, 3000);
+      window.addEventListener('scroll', handleNewsletterScroll, { passive: true });
     }
 
     // 3. Optimized Event Listeners
@@ -166,8 +191,8 @@
 
     // @ts-ignore
     const handleMouseLeave = (e) => {
-      if (e.clientY < 0 && !hasSubscribed && !modalClosedRecently) {
-        showNewsletter = true;
+      if (e.clientY < 0) {
+        maybeShowNewsletter();
       }
     };
 
@@ -182,6 +207,7 @@
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scroll', handleNewsletterScroll);
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
       clearInterval(testimonialInterval);
