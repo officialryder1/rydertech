@@ -1,5 +1,6 @@
 <!-- +page.svelte -->
 <script lang="ts">
+	import { withAttribution } from '$lib/attribution';
 	import { Button } from "$lib/components/ui/button";
 	import NewsLetterModel from "$lib/components/NewsLetterModel.svelte";
 	import { fade } from "svelte/transition";
@@ -43,7 +44,7 @@
 					from_email: email,
 					message: 'Newsletter signup from the Labs popup',
 					lead_type: 'lead_magnet_newsletter',
-					lead_source: 'labs_newsletter_popup'
+					lead_source: withAttribution('labs_newsletter_popup')
 				})
 			});
 		} catch (err) {

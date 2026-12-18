@@ -44,6 +44,7 @@
   ).replace(/</g, '\\u003c');
 
     import NewsLetterModel from '$lib/components/NewsLetterModel.svelte';
+    import { withAttribution } from '$lib/attribution';
 
   // Tech stack layers for the dedicated stack section (moved out of the hero)
   const layers = [
@@ -380,22 +381,22 @@
 
   // @ts-ignore
   async function handleNewsletterSubscribe(email) {
-    // Send the signup through the same lead pipeline as the contact form
-    // (/api/email -> Resend notification + Supabase newsletter_subscriptions,
-    // which the internal nurture automation watches). Previously this handler
-    // was a stub: emails were logged to the console and silently discarded.
-    try {
-      await fetch('/api/email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          from_name: 'Newsletter Subscriber',
-          from_email: email,
-          message: 'Newsletter signup from the homepage popup',
-          lead_type: 'lead_magnet_newsletter',
-          lead_source: 'homepage_newsletter_popup'
-        })
-      });
+  // Send the signup through the same lead pipeline as the contact form
+  // (/api/email -> Resend notification + Supabase newsletter_subscriptions,
+  // which the internal nurture automation watches). Previously this handler
+  // was a stub: emails were logged to the console and silently discarded.
+  try {
+    await fetch('/api/email', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from_name: 'Newsletter Subscriber',
+        from_email: email,
+        message: 'Newsletter signup from the homepage popup',
+        lead_type: 'lead_magnet_newsletter',
+        lead_source: withAttribution('homepage_newsletter_popup')
+      })
+    });
     } catch (err) {
       console.error('Newsletter subscription failed:', err);
     } finally {

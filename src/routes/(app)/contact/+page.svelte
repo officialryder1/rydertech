@@ -14,6 +14,7 @@
     import { fade } from 'svelte/transition';
     import { env } from '$env/dynamic/public';
         import { sendLeadEmail } from '$lib/email';
+    import { withAttribution } from '$lib/attribution';
 
     // Which tool the lead came from (tools link with ?tool=ops-drain etc.)
     const toolLabels = {
@@ -23,15 +24,6 @@
     };
     const tool = $derived($page.url.searchParams.get('tool') ?? '');
     const toolLabel = $derived(Reflect.get(toolLabels, tool) ?? 'free tools');
-    const utmSource = $derived($page.url.searchParams.get('utm_source') ?? '');
-    const utmMedium = $derived($page.url.searchParams.get('utm_medium') ?? '');
-    const utmCampaign = $derived($page.url.searchParams.get('utm_campaign') ?? '');
-    const fullLeadSource = $derived([
-        tool ? `tool:${tool}` : '',
-        utmSource ? `utm:${utmSource}` : '',
-        utmMedium ? `medium:${utmMedium}` : '',
-        utmCampaign ? `campaign:${utmCampaign}` : ''
-    ].filter(Boolean).join('|') || (tool ? `contact?tool=${tool}` : 'contact'));
 
     // WhatsApp is the reliable instant channel (confirmed working).
     const waPhone = '2349033147769';
@@ -107,6 +99,16 @@
             error = null;
 
             try {
+                // Lead source = tool context (from URL) + campaign attribution.
+                // withAttribution() folds in utm/gclid/fbclid captured on
+                // landing (root layout) so the lead stays attributable even
+                // when the visitor navigated here from another page.
+                const leadSource = withAttribution(
+                    tool
+                        ? `tool:${tool}`
+                        : 'contact'
+                );
+
                 await sendLeadEmail({
                     from_name: formData.name,
                     from_email: formData.email,
@@ -114,7 +116,7 @@
                     budget: formData.budget,
                     timeline: formData.timeline,
                     message: formData.message,
-                    lead_source: fullLeadSource
+                    lead_source: leadSource
                 });
 
                 // Best-effort backup copy in Supabase (non-blocking).
@@ -128,7 +130,7 @@
                         budget: formData.budget,
                         timeline: formData.timeline,
                         message: formData.message,
-                        lead_source: fullLeadSource,
+                        lead_source: leadSource,
                         submitted_at: new Date().toISOString(),
                         status: 'new'
                     }
