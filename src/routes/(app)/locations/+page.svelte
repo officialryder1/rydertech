@@ -3,9 +3,9 @@
   import Breadcrumbs from '$lib/components/seo/Breadcrumbs.svelte';
 
   const title = 'Web Design & Software Services Across Nigeria | RyderTech';
-  const description = 'Find RyderTech web & AI software services across Nigerian cities: Abuja, Lagos, Port Harcourt and more.';
+  const description = 'Find RyderTech web & AI software services across Nigerian cities: Abuja, Lagos, Port Harcourt, Kano, Ibadan, Enugu, Kaduna, and Benin City.';
   const canonical = 'https://www.rydertech.ng/locations';
-  const keywords = 'locations, Abuja, Lagos, Port Harcourt, web design Nigeria, AI software Nigeria';
+  const keywords = 'locations, Abuja, Lagos, Port Harcourt, Kano, Ibadan, Enugu, Kaduna, Benin City, web design Nigeria, AI software Nigeria';
   const og = { title, description, type: 'website', url: canonical, image: 'https://www.rydertech.ng/icons/og-image.png' };
   const twitter = { card: 'summary_large_image', site: '@rydertech', title, description, image: og.image };
 
@@ -39,6 +39,31 @@
     <a href="/locations/port-harcourt-web-design" class="p-6 border rounded hover:shadow">
       <h3 class="font-semibold">Port Harcourt Web & AI Software</h3>
       <p class="text-sm text-muted-foreground mt-2">Reliable websites, local SEO and automation for Port Harcourt businesses.</p>
+    </a>
+
+    <a href="/locations/kano-web-design" class="p-6 border rounded hover:shadow">
+      <h3 class="font-semibold">Kano Web & AI Software</h3>
+      <p class="text-sm text-muted-foreground mt-2">E-commerce, bilingual sites and distribution software for Kano businesses.</p>
+    </a>
+
+    <a href="/locations/ibadan-web-design" class="p-6 border rounded hover:shadow">
+      <h3 class="font-semibold">Ibadan Web & AI Software</h3>
+      <p class="text-sm text-muted-foreground mt-2">Fast, mobile-first sites and booking platforms for Ibadan businesses.</p>
+    </a>
+
+    <a href="/locations/enugu-web-design" class="p-6 border rounded hover:shadow">
+      <h3 class="font-semibold">Enugu Web & AI Software</h3>
+      <p class="text-sm text-muted-foreground mt-2">Professional sites, booking systems and automation for Enugu businesses.</p>
+    </a>
+
+    <a href="/locations/kaduna-web-design" class="p-6 border rounded hover:shadow">
+      <h3 class="font-semibold">Kaduna Web & AI Software</h3>
+      <p class="text-sm text-muted-foreground mt-2">Websites, portals and data systems for Kaduna organisations.</p>
+    </a>
+
+    <a href="/locations/benin-city-web-design" class="p-6 border rounded hover:shadow">
+      <h3 class="font-semibold">Benin City Web & AI Software</h3>
+      <p class="text-sm text-muted-foreground mt-2">Reservations, e-commerce and operations software for Benin City businesses.</p>
     </a>
   </section>
 </div>

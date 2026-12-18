@@ -64,6 +64,11 @@ export const GET: RequestHandler = async () => {
     { path: '/locations/abuja-web-design', priority: '0.8', freq: 'monthly' },
     { path: '/locations/lagos-web-design', priority: '0.8', freq: 'monthly' },
     { path: '/locations/port-harcourt-web-design', priority: '0.8', freq: 'monthly' },
+    { path: '/locations/kano-web-design', priority: '0.8', freq: 'monthly' },
+    { path: '/locations/ibadan-web-design', priority: '0.8', freq: 'monthly' },
+    { path: '/locations/enugu-web-design', priority: '0.8', freq: 'monthly' },
+    { path: '/locations/kaduna-web-design', priority: '0.8', freq: 'monthly' },
+    { path: '/locations/benin-city-web-design', priority: '0.8', freq: 'monthly' },
     ...postPaths
   ];
 
