@@ -15,6 +15,11 @@
   // the real canonical origin + slug for <link canonical>, OG, and JSON-LD.
   const canonicalUrl = `https://www.rydertech.ng/blog/${slug}`;
 
+  // OG share card: posts with a custom image use it; everything else gets a
+  // dynamically rendered branded card (satori PNG served by /api/og).
+  const dynamicOgImage = `https://www.rydertech.ng/api/og?title=${encodeURIComponent(post.metadata.title)}&tag=${encodeURIComponent((post.metadata.category || 'Blog').toUpperCase())}`;
+  const ogImage = post.metadata.image || dynamicOgImage;
+
   // Format date once
   const formattedDate = new Date(post.metadata.date).toLocaleDateString('en-US', { 
     year: 'numeric', 
@@ -36,15 +41,11 @@
   <meta property="og:title" content={post.metadata.title} />
   <meta property="og:description" content={post.metadata.excerpt} />
   <meta property="og:url" content={canonicalUrl} />
-  {#if post.metadata.image}
-    <meta property="og:image" content={post.metadata.image} />
-  {/if}
+  <meta property="og:image" content={ogImage} />
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:title" content={post.metadata.title} />
   <meta property="twitter:description" content={post.metadata.excerpt} />
-  {#if post.metadata.image}
-    <meta property="twitter:image" content={post.metadata.image} />
-  {/if}
+  <meta property="twitter:image" content={ogImage} />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
   <!-- Article structured data: enables Google article rich results (headline, image, author, date) -->
@@ -64,9 +65,7 @@
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
     keywords: (post.metadata.tags || []).join(', '),
     articleSection: post.metadata.category,
-    ...(post.metadata.image
-      ? { image: [post.metadata.image, 'https://www.rydertech.ng/og-image.jpg'] }
-      : { image: 'https://www.rydertech.ng/og-image.jpg' })
+    image: [ogImage, 'https://www.rydertech.ng/og-image.jpg']
   })}</script>`}
 </svelte:head>
 
