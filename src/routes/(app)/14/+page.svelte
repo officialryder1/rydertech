@@ -76,9 +76,7 @@
 />
 
 <svelte:head>
-	<script type="application/ld+json">
-		{faqJson}
-	</script>
+	{@html `<script type="application/ld+json">${faqJson}</script>`}
 </svelte:head>
 
 <div class="min-h-screen bg-white">

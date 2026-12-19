@@ -160,6 +160,19 @@
 		if (hours > 0) return `${hours}h ago`;
 		return `${mins}m ago`;
 	}
+
+	// Structured data must be injected via {@html} - expressions inside a bare
+	// <script> tag in the template are NOT evaluated by Svelte (raw-text element),
+	// which served literal "{JSON.stringify(...)}" to crawlers and broke JSON-LD parsing.
+	const webpageJson = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'WebPage',
+		name: 'Proof - RyderTech',
+		description:
+			"Real-time proof that RyderTech runs its own business on the machines we sell you. Live nurture automation stats, 17 production Labs tools, deploy history, and the email pipeline that never sleeps.",
+		url: 'https://www.rydertech.ng/proof',
+		publisher: { '@type': 'Organization', name: 'RyderTech' }
+	}).replace(/</g, '\\u003c');
 </script>
 
 <SEOMeta
@@ -171,19 +184,7 @@
 />
 
 <svelte:head>
-	<script type="application/ld+json">
-		{JSON.stringify({
-			"@context": "https://schema.org",
-			"@type": "WebPage",
-			"name": "Proof - RyderTech",
-			"description": "Real-time proof that RyderTech runs its own business on the machines we sell you. Live nurture automation stats, 17 production Labs tools, deploy history, and the email pipeline that never sleeps.",
-			"url": "https://www.rydertech.ng/proof",
-			"publisher": {
-				"@type": "Organization",
-				"name": "RyderTech"
-			}
-		}).replace(/</g, '\\u003c')}
-	</script>
+	{@html `<script type="application/ld+json">${webpageJson}</script>`}
 </svelte:head>
 
 <div class="min-h-screen bg-white">
