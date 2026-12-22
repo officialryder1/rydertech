@@ -6,6 +6,43 @@ Allow: /
 Disallow: /dashboard/
 Disallow: /a/admin/
 
+# AI answer engines are explicitly welcome to crawl RyderTech
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# Site summary for AI assistants
+# https://www.rydertech.ng/llms.txt
+
 Sitemap: https://www.rydertech.ng/sitemap.xml
 
 # Nigerian search focus
