@@ -6,8 +6,8 @@
   let scrolled = $state(false);
   let mobileMenuOpen = $state(false);
   let isMobile = $state(false);
-  // The homepage, Work and Services pages open on a dark hero, so the bar is light-on-dark until you scroll.
-  let onDark = $derived(['/', '/work', '/services'].includes($page.url.pathname) && !scrolled);
+  // The homepage, Work, Services and Contact pages open on a dark hero, so the bar is light-on-dark until you scroll.
+  let onDark = $derived(['/', '/work', '/services', '/contact'].includes($page.url.pathname) && !scrolled);
 
   const navItems = [
         { name: 'Services', href: '/services' },
