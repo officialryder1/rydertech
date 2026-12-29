@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { Menu, X, ArrowRight, CircuitBoard } from '@lucide/svelte';
   import { page } from '$app/stores'
+  import '@fontsource/montserrat';
 
   let scrolled = $state(false);
   let mobileMenuOpen = $state(false);
@@ -170,6 +171,10 @@
 </nav>
 
 <style>
+  nav {
+    font-family: 'montserrat', system-ui, sans-serif;
+  }
+
   .creative-button {
     background: linear-gradient(135deg, 
       var(--primary) 0%, 
