@@ -8,7 +8,7 @@
 	const canonical = 'https://www.rydertech.ng/locations/benin-city-web-design';
 	const keywords = 'web design Benin City, web development Benin City, software company Benin City, Benin web designers, app development Edo State, SEO Benin City, software agency Benin City Nigeria';
 	const og = { title, description, type: 'website', url: canonical, image: 'https://www.rydertech.ng/icons/og-image.png' };
-	const twitter = { card: 'summary_large_image', site: '@rydertech', title, description, image: og.image };
+	const twitter = { card: 'summary_large_image', site: '@official_ryder0', title, description, image: og.image };
 
 	const breadcrumbs = [
 		{ name: 'Home', url: '/', current: false },
@@ -47,8 +47,8 @@
 				},
 				areaServed: 'Benin City, Nigeria',
 				sameAs: [
-					'https://twitter.com/official_ryder0',
-					'https://instagram.com/rydertech.ng'
+					'https://x.com/official_ryder0',
+					'https://www.instagram.com/rydertechafrica'
 				]
 			},
 			{

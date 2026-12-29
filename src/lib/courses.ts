@@ -191,7 +191,7 @@ export function coursesItemListJsonLd(): string {
         provider: {
           '@type': 'Organization',
           name: 'RyderTech',
-          sameAs: 'https://twitter.com/official_ryder0'
+          sameAs: 'https://x.com/official_ryder0'
         },
         offers: {
           '@type': 'Offer',
@@ -217,7 +217,7 @@ export function courseJsonLd(c: Course): string {
     provider: {
       '@type': 'Organization',
       name: 'RyderTech',
-      sameAs: 'https://twitter.com/official_ryder0'
+      sameAs: 'https://x.com/official_ryder0'
     },
     hasCourseInstance: {
       '@type': 'CourseInstance',

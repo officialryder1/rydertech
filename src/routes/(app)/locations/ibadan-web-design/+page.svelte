@@ -8,7 +8,7 @@
 	const canonical = 'https://www.rydertech.ng/locations/ibadan-web-design';
 	const keywords = 'web design Ibadan, web development Ibadan, software company Ibadan, Ibadan web designers, app development Ibadan, SEO Ibadan, software agency Ibadan Oyo State';
 	const og = { title, description, type: 'website', url: canonical, image: 'https://www.rydertech.ng/icons/og-image.png' };
-	const twitter = { card: 'summary_large_image', site: '@rydertech', title, description, image: og.image };
+	const twitter = { card: 'summary_large_image', site: '@official_ryder0', title, description, image: og.image };
 
 	const breadcrumbs = [
 		{ name: 'Home', url: '/', current: false },
@@ -47,8 +47,8 @@
 				},
 				areaServed: 'Ibadan, Nigeria',
 				sameAs: [
-					'https://twitter.com/official_ryder0',
-					'https://instagram.com/rydertech.ng'
+					'https://x.com/official_ryder0',
+					'https://www.instagram.com/rydertechafrica'
 				]
 			},
 			{
