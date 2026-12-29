@@ -14,8 +14,6 @@ comments: 0
 labs_tool: "ops-drain"
 ---
 
-# Property Managers: Automate the Rent Cycle (and Stop Chasing Payments)
-
 Property management is one of the most automatable businesses in Nigeria, and almost nobody has automated it.
 
 The reason is structural, and it's good news: **the work is a loop, and the loop repeats every month, forever.**

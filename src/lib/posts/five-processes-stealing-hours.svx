@@ -14,8 +14,6 @@ comments: 0
 labs_tool: "ops-drain"
 ---
 
-# 5 Processes Stealing 10+ Hours a Week From Your Team
-
 We've run enough audits to see the pattern. It's almost always the same five processes.
 
 Individually, none of them looks like a problem. Twenty minutes here, forty there. That's the whole reason they survive — no single one is ever embarrassing enough to force a decision.

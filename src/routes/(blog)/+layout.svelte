@@ -13,8 +13,8 @@
 
 <Navbar />
 
-<!-- The top space keeps the fixed menu off the first heading; the blog index has its own dark hero. -->
-<main class={$page.url.pathname === '/blog' ? '' : 'pt-20'}>
+<!-- The top space keeps the fixed menu off the first heading; blog pages have their own dark hero. -->
+<main class={$page.url.pathname.startsWith('/blog') ? '' : 'pt-20'}>
 {@render children()}
 </main>
 

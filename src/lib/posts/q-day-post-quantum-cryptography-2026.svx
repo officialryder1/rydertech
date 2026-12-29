@@ -12,8 +12,6 @@ image: "https://v3b.fal.media/files/b/0aab7267/yUSqVsRk7UEkUcNelv7Cp_RBLaCryy.pn
 labs_tool: "website-rater"
 ---
 
-# Q-Day Is Coming: Why Post-Quantum Cryptography and Quantum-Ready Infrastructure Define 2026
-
 On June 22, 2026, the White House signed two executive orders that should have sent a shiver down every CTO's spine:
 
 1. **"Ushering in the Next Frontier of Quantum Innovation"** — a whole-of-government push to deploy a scientifically useful quantum computer

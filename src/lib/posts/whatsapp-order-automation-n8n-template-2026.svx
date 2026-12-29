@@ -7,8 +7,6 @@ image: "https://v3b.fal.media/files/b/0aac4457/KOnKmcnDiug5rChEKTr_Q_Nql0FKlt.pn
 category: "Automation"
 ---
 
-# How to Automate WhatsApp Orders for a Nigerian Small Business
-
 ## The Problem
 
 You're a small restaurant, boutique, or service business in Lagos, Abuja, or Port Harcourt. Orders come in on WhatsApp. Every message:

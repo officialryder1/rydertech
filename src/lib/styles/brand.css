@@ -27,8 +27,9 @@
 .brand .pad {
 	padding-block: 96px;
 }
-.brand ul,
-.brand ol {
+/* Lists written inside an article keep their bullets. */
+.brand ul:where(:not(.article-body *)),
+.brand ol:where(:not(.article-body *)) {
 	list-style: none;
 	margin: 0;
 	padding: 0;
@@ -65,7 +66,7 @@
 	transform-origin: left;
 	animation: brand-rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--d) * 90ms) both;
 }
-.brand .lead {
+.brand .lead:where(:not(.article-body *)) {
 	max-width: 46ch;
 	font-size: 20px;
 	color: #d9def7;

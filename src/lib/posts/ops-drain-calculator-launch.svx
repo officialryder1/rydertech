@@ -14,8 +14,6 @@ comments: 0
 labs_tool: "ops-drain"
 ---
 
-# We Built a Calculator That Shows Exactly How Much Manual Work Costs You
-
 Most businesses don't have an AI problem. They have a math problem they've never actually done.
 
 We kept hearing the same thing in discovery calls: *"We know we should automate some of this, but we don't know where to start, and honestly we don't know if it's worth it."*
