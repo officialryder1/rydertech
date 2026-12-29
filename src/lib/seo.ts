@@ -14,7 +14,7 @@ export const defaultSEO: SEOData = {
 	title: 'RyderTech - AI and Software Development Studio',
 	description: 'RyderTech builds custom web, mobile and AI automation software. Free tools to diagnose your website, your build costs and your manual process drain.',
 	keywords: ['software development', 'AI automation', 'web development Nigeria', 'SvelteKit agency', 'workflow automation', 'custom software'],
-	ogImage: '/og-image.jpg',
+	ogImage: 'https://www.rydertech.ng/og-image.jpg',
 	type: 'website'
 };
 

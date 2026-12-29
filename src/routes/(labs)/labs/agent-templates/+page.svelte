@@ -3,6 +3,7 @@
   import { Badge } from '$lib/components/ui/badge';
   import { Download, ExternalLink } from '@lucide/svelte';
   import { Bot } from '@lucide/svelte';
+  import SEOMeta from '$lib/components/SEOMeta.svelte';
 
   const templates = [
     {
@@ -27,6 +28,14 @@
     Advanced: 'bg-red-500/20 text-red-400'
   };
 </script>
+
+<SEOMeta
+	data={{
+		title: 'Free AI Agent Templates for African Businesses',
+		description: 'Download free agentic workflow templates for n8n, with a setup guide and ROI estimate, built for Nigerian and African businesses.',
+		canonical: 'https://www.rydertech.ng/labs/agent-templates'
+	}}
+/>
 
 <main class="min-h-screen bg-slate-950 text-slate-100">
   <div class="container mx-auto px-4 py-12">

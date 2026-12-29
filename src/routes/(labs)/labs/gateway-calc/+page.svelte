@@ -2,6 +2,7 @@
 	import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '$lib/components/ui/card';
 	import { Calculator, CreditCard, ArrowLeft } from '@lucide/svelte';
 	import { calculateGateways, type GatewayInput } from '$lib/gatewayCalc';
+	import SEOMeta from '$lib/components/SEOMeta.svelte';
 
 	let monthlyVolume = $state(10_000_000);
 	let avgTicket = $state(25_000);
@@ -13,6 +14,14 @@
 	const result = $derived(calculateGateways(input));
 	const money = (n: number) => '₦ ' + Math.round(n).toLocaleString('en-US');
 </script>
+
+<SEOMeta
+	data={{
+		title: 'Nigerian Payment Gateway Fee Calculator',
+		description: 'Compare Paystack, Monnify, Flutterwave and Interswitch fees and settlement times for your monthly volume. Free calculator from RyderTech.',
+		canonical: 'https://www.rydertech.ng/labs/gateway-calc'
+	}}
+/>
 
 <div class="min-h-screen bg-slate-950 text-slate-100 py-12 px-4 sm:px-6 lg:px-8">
 	<div class="max-w-5xl mx-auto space-y-8">
