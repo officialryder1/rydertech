@@ -3,13 +3,10 @@
     import KingCourt from '$lib/assets/king-court.png';
     import EdgeTime from '$lib/assets/edgetime.png';
     import GreyPhoenix from '$lib/assets/greyphoenix.png';
-    import { ExternalLink, ArrowRight, Sparkles, Quote, Globe, Building2, Check, Bot, QrCode, MessageSquare, Zap, FileText, Copy, Dumbbell } from '@lucide/svelte';
-    import { Button } from '$lib/components/ui/button';
-    import { Card, CardContent } from '$lib/components/ui/card';
-    import { Badge } from '$lib/components/ui/badge';
-    import { fade, fly } from 'svelte/transition';
-    import { cubicOut } from 'svelte/easing';
-    import { browser } from '$app/environment';
+    import { tick } from 'svelte';
+    import { flip } from 'svelte/animate';
+    import { scale } from 'svelte/transition';
+    import { reveal, countUp, reducedMotion } from '$lib/home/motion';
 
     // --- Case-study data (real builds; NDA builds shown as private/client work) ---
     const caseStudies = [
@@ -66,19 +63,19 @@
         },
         {
             slug: 'ryderx',
-            title: 'RyderXchange',
-            filter: 'Mobile Apps',
-            category: 'Mobile & Fintech',
-            tagline: 'Secure banking & transactions app',
-            summary: 'A secure mobile banking experience with biometric auth and real-time transactions - built for trust and speed.',
+            title: 'RyderX',
+            filter: 'Web Apps',
+            category: 'Web & Fintech',
+            tagline: 'Crypto trading site',
+            summary: 'A crypto exchange website: coin price tables with 24-hour change, a BTC/USDT chart, and sections for markets, trading, derivatives and earn.',
             image: '/image/ryderx.png',
             metrics: [
-                { value: 'Biometric', label: 'Auth layer' },
-                { value: 'Real-time', label: 'Transactions' },
-                { value: 'iOS + Android', label: 'Cross-platform' }
+                { value: 'BTC/USDT', label: 'Price chart' },
+                { value: '24h', label: 'Price change' },
+                { value: '4', label: 'Trading sections' }
             ],
-            results: ['Biometric login & step-up auth', 'Live balance & transfer feeds', 'Offline-first resilience'],
-            tech: ['React Native', 'Supabase', 'Plaid API', 'AWS'],
+            results: ['Coin price table with 24-hour change', 'Price chart with 1H to 1Y ranges', 'Markets, Trade, Derivatives and Earn sections'],
+            tech: ['SvelteKit', 'Vercel'],
             liveUrl: 'https://ryderx.vercel.app/'
         },
         {
@@ -193,7 +190,7 @@
                                     category: 'Web & Real Estate',
                                     tagline: 'Institutional CRE landing with interactive 3D massing',
                                     summary: 'A premium commercial real estate investment landing page featuring a procedural WebGL massing study (22-floor tower) with floor-by-floor underwriting data, camera views, and investor access form. Built for sale as a white-label template.',
-                                    image: '/work-keystone.png',
+                                    image: '/work-keystone.svg',
                                     metrics: [
                                         { value: '22', label: 'Floors modelled' },
                                         { value: '4', label: 'Camera views' },
@@ -202,7 +199,7 @@
                                     results: ['Procedural 3D engine (no external models)', 'Lazy-loaded Three.js (470KB deferred)', 'GTM-ready analytics layer'],
                                     tech: ['Vite', 'Three.js', 'Vanilla JS', 'Tailwind CSS'],
                                     liveUrl: 'https://meridian-partners-one.vercel.app/',
-                                    gumroadUrl: 'https://rydertech.gumroad.com/l/keystone-asset-template'
+                                    buyName: 'Keystone Asset Management'
                                             },
         {
             slug: 'veripasshub',
@@ -292,370 +289,832 @@
             tech: ['SvelteKit', 'Gemini AI', 'FastAPI', 'Vercel'],
             liveUrl: 'https://www.rydertech.ng/labs',
             linkLabel: 'Try the tools'
+        },
+        {
+            slug: 'therealme',
+            title: 'THEREALME Global',
+            filter: 'Web Apps',
+            category: 'Web & Education',
+            tagline: 'Global education & training platform',
+            summary: 'Site for a professional development org training students and leaders across 4 continents - program catalogs, a 100+ institution network and consultation funnels.',
+            image: '/work-therealme.png',
+            metrics: [
+                { value: '2,000+', label: 'Professionals trained' },
+                { value: '100+', label: 'Institutions' },
+                { value: '4', label: 'Continents' },
+                { value: '94%', label: 'Satisfaction' }
+            ],
+            results: ['Program catalog with request-details funnels', 'Global institution network with legal disclaimers handled', 'Consultation and contact forms wired end to end'],
+            tech: ['SvelteKit', 'Tailwind CSS', 'Vercel'],
+            liveUrl: 'https://www.therealmeglobal.com/'
+        },
+        {
+            slug: 'swmf',
+            title: 'Sanctuary Wealth Foundation',
+            filter: 'Web Apps',
+            category: 'Web & Non-Profit',
+            tagline: 'NGO site with donation funnel',
+            summary: 'Foundation website for SWMF - mission and SDG pages, founder story, core pillars and a live donation page to mobilize community support.',
+            image: '/work-swmf.png',
+            metrics: [
+                { value: '5,000', label: 'Families empowered' },
+                { value: '12+', label: 'Communities' },
+                { value: '150', label: 'Workshops held' }
+            ],
+            results: ['Live /donate page to drive contributions', 'SDG-aligned content structure for credibility', 'Contact form with a 24-hour response promise'],
+            tech: ['SvelteKit', 'Tailwind CSS', 'Vercel'],
+            liveUrl: 'https://www.sanctuarywealthmf.com/'
         }
                         ];
 
-    const featured = caseStudies.find((p) => p.featured);
-    const rest = caseStudies.filter((p) => !p.featured);
+    const featured = caseStudies.find((p) => p.featured) ?? caseStudies[0];
+    // Value-ordered for investors: highest-impact builds first, NDA placeholders last
+    const priority = ['edgetime', 'greyphoenix', 'therealme', 'swmf', 'veripasshub', 'labs', 'whatsapp-automation', 'gymhouse', 'courses', 'findsng', 'ryderx', 'kingcourt', 'flowspense', 'maison', 'keystone-asset', 'realestate', 'supplychain'];
+    const rest = caseStudies
+        .filter((p) => !p.featured)
+        .sort((a, b) => (priority.indexOf(a.slug) ?? 99) - (priority.indexOf(b.slug) ?? 99));
 
-    const filters = ['All', 'Web Apps', 'Mobile Apps', 'Custom Software', 'Automation', 'AI'];
-    let activeFilter = $state('All');
-    let visible = $state(rest);
+	const filters = ['All', 'Web Apps', 'Mobile Apps', 'Custom Software', 'Automation', 'AI'];
+	let activeFilter = $state('All');
+	let visible = $derived(
+		activeFilter === 'All'
+			? rest
+			: rest.filter((p) => (activeFilter === 'AI' ? p.category.includes('AI') : p.filter === activeFilter))
+	);
+	// Builds with a public screen get a picture; private client work is listed as text.
+	let shown = $derived(visible.filter((p) => p.image));
+	let privateWork = $derived(visible.filter((p) => !p.image));
 
-    function applyFilter(f) {
-        activeFilter = f;
-        if (f === 'All') {
-            visible = rest;
-        } else if (f === 'AI') {
-            visible = rest.filter((p) => p.category?.includes('AI'));
-        } else {
-            visible = rest.filter((p) => p.filter === f);
-        }
-    }
+	// The moving screenshots in the hero: two lanes, each rendered twice so the loop has no seam.
+	const reel = [featured, ...rest.filter((p) => p.image)];
+	const lanes = [reel.filter((_, i) => i % 2 === 0), reel.filter((_, i) => i % 2 === 1)];
 
-    // Credibility band
-    const stats = [
-        { value: '100+', label: 'Projects shipped' },
-        { value: '50+', label: 'Happy clients' },
-        { value: '18', label: 'Live AI tools' },
-        { value: '99%', label: 'Client satisfaction' },
-        { value: '3', label: 'Ventures incubated' }
-    ];
+	/** @param {MouseEvent} event @param {string} slug */
+	async function jump(event, slug) {
+		event.preventDefault();
+		activeFilter = 'All';
+		await tick();
+		document
+			.getElementById(`p-${slug}`)
+			?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+	}
 
-    // Automation practice: what we automate for clients (real, shipped work)
-    const automations = [
-        { icon: MessageSquare, title: 'WhatsApp order flows', desc: 'AI agent reads orders, checks inventory, sends Paystack invoice links and logs every order.' },
-        { icon: Zap, title: 'Lead nurture & follow-ups', desc: 'Sequenced email and WhatsApp touches on autopilot, throttled to protect sender reputation.' },
-        { icon: FileText, title: 'Contract & document scanning', desc: 'Clause-level risk scan with plain-English reports before anything gets signed.' },
-        { icon: Copy, title: 'Content repurposing', desc: 'One blog post becomes posts, threads and a newsletter without starting from zero.' },
-        { icon: QrCode, title: 'Event access & QR gates', desc: 'VeripassHub scan validation in 0.4s with a live attendance dashboard and fraud catch.' },
-        { icon: Dumbbell, title: 'Gym & membership ops', desc: 'Offline QR check-in, billing cycles and attendance audit trail for gyms.' }
-    ];
+	/** @param {string} name */
+	const buyHref = (name) =>
+		`https://wa.me/2349033147769?text=${encodeURIComponent(`Hello RyderTech, I want to buy the ${name} template.`)}`;
 
-    // Category icon for placeholder (NDA) cards
-    const categoryIcon = {
-        'Web & AI': Globe,
-        'Enterprise Software': Building2
-    };
+	/** @param {number} n */
+	const ms = (n) => (reducedMotion() ? 0 : n);
 
-    // Scroll-reveal action - uses INLINE styles (not a CSS class) so the element
-    // can never get stuck hidden. Once revealed we set opacity:1 and never reset it;
-    // inline styles also beat any stylesheet rule, so there's no specificity race.
-    function reveal(node) {
-        if (!browser) return;
-        node.style.opacity = '0';
-        node.style.transform = 'translateY(28px)';
-        node.style.transition =
-            'opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1)';
-        let shown = false;
-        const show = () => {
-            if (shown) return;
-            shown = true;
-            node.style.opacity = '1';
-            node.style.transform = 'none';
-            io.disconnect();
-            clearTimeout(fb);
-        };
-        const io = new IntersectionObserver(
-            (entries) => entries.forEach((e) => { if (e.isIntersecting) show(); }),
-            { threshold: 0.12 }
-        );
-        io.observe(node);
-        // Fallback: reveal even if intersection never fires (above-the-fold, etc.)
-        const fb = setTimeout(show, 1200);
-        return {
-            destroy() {
-                io.disconnect();
-                clearTimeout(fb);
-            }
-        };
-    }
+	const stats = [
+		{ n: 100, suffix: '+', label: 'projects shipped' },
+		{ n: 50, suffix: '+', label: 'happy clients' },
+		{ n: 18, suffix: '', label: 'live AI tools' },
+		{ n: 99, suffix: '%', label: 'client satisfaction' },
+		{ n: 3, suffix: '', label: 'ventures incubated' }
+	];
+
+	// What we automate for clients (real, shipped work)
+	const automations = [
+		{ title: 'WhatsApp order flows', desc: 'An AI agent reads orders, checks inventory, sends Paystack invoice links and logs every order.' },
+		{ title: 'Lead nurture and follow-ups', desc: 'Email and WhatsApp messages sent on schedule, paced to protect your sender reputation.' },
+		{ title: 'Contract and document scanning', desc: 'A clause-by-clause risk scan with a plain-English report before anything gets signed.' },
+		{ title: 'Content repurposing', desc: 'One blog post becomes posts, threads and a newsletter.' },
+		{ title: 'Event access and QR gates', desc: 'VeripassHub checks a ticket in 0.4 seconds, shows attendance live and catches copies.' },
+		{ title: 'Gym and membership operations', desc: 'Offline QR check-in, billing cycles and an attendance record.' }
+	];
 </script>
 
 <svelte:head>
-    <title>Our Work - RyderTech Case Studies | Web, Mobile, AI & Automation Builds</title>
-    <link rel="canonical" href="https://www.rydertech.ng/work" />
-    <meta name="description" content="Real RyderTech case studies: marketplaces, fintech apps, booking systems, AI platforms and automation systems (VeripassHub QR gates, WhatsApp order automation, Gym House) with real metrics." />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Our Work - RyderTech Case Studies" />
-    <meta property="og:description" content="Marketplaces, fintech apps, booking systems, and AI platforms we've shipped. See what we built - and what it did for our clients." />
-    <meta property="og:url" content="https://www.rydertech.ng/work" />
-    <meta name="twitter:card" content="summary_large_image" />
-    {@html `<script type="application/ld+json">${JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "CollectionPage",
-        "name": "RyderTech Work & Case Studies",
-        "url": "https://www.rydertech.ng/work",
-        "isPartOf": { "@type": "WebSite", "name": "RyderTech", "url": "https://www.rydertech.ng" },
-        "about": { "@type": "ProfessionalService", "name": "RyderTech", "url": "https://www.rydertech.ng" }
-    })}</script>`}
+	<title>Our Work - RyderTech Case Studies | Web, Mobile, AI & Automation Builds</title>
+	<link rel="canonical" href="https://www.rydertech.ng/work" />
+	<meta
+		name="description"
+		content="Real RyderTech case studies: marketplaces, booking systems, AI platforms, client websites and automation systems (VeripassHub QR gates, WhatsApp order automation, Gym House)."
+	/>
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Our Work - RyderTech Case Studies" />
+	<meta property="og:description" content="Marketplaces, booking systems, client websites and AI platforms we've shipped. See what we built." />
+	<meta property="og:url" content="https://www.rydertech.ng/work" />
+	<meta property="og:image" content="https://www.rydertech.ng/og-image.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600;12..96,75..100,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+		rel="stylesheet"
+	/>
+	{@html `<script type="application/ld+json">${JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		name: 'RyderTech Work & Case Studies',
+		url: 'https://www.rydertech.ng/work',
+		isPartOf: { '@type': 'WebSite', name: 'RyderTech', url: 'https://www.rydertech.ng' },
+		about: { '@type': 'ProfessionalService', name: 'RyderTech', url: 'https://www.rydertech.ng' }
+	})}</script>`}
 </svelte:head>
 
-<div class="min-h-screen bg-white overflow-hidden">
-    <!-- Hero -->
-    <section class="relative pt-32 pb-20 px-4 overflow-hidden">
-        <!-- glow -->
-        <div class="absolute -top-32 -right-32 w-[28rem] h-[28rem] rounded-full bg-[var(--primary)]/20 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-32 -left-24 w-[24rem] h-[24rem] rounded-full bg-[var(--secondary)]/15 blur-3xl pointer-events-none"></div>
+<div class="showcase">
+	<div class="hero">
+		<section class="wrap">
+			<h1>
+				<span class="row"><span style="--d: 0">Proof,</span> <span style="--d: 1">not</span></span>
+				<span class="row"><span style="--d: 2">promises.</span></span>
+			</h1>
+			<div class="intro">
+				<p>What we have built for founders and businesses across web, mobile, AI and automation. Pick a screen to see the story.</p>
+				<p class="ctas">
+					<a class="pill solid" href="/contact">Start your project</a>
+					<a class="pill ghost" href="#automation">See automation work</a>
+				</p>
+			</div>
+		</section>
 
-        <div class="container mx-auto max-w-6xl relative z-10 text-center" in:fade={{ duration: 500 }}>
-            <div class="inline-flex items-center space-x-2 bg-[var(--primary)]/10 border border-[var(--primary)]/20 rounded-full px-4 py-2 text-sm text-[var(--primary)] font-semibold mb-6">
-                <div class="w-2 h-2 bg-[var(--secondary)] rounded-full animate-pulse"></div>
-                <span>PROVEN BUILDS · REAL OUTCOMES</span>
-            </div>
+		<div class="reel">
+			{#each lanes as lane, l (l)}
+				<div class="lane">
+					<div class="track" class:back={l === 1}>
+						{#each [0, 1] as copy (copy)}
+							{#each lane as p (p.slug)}
+								<a
+									href="#p-{p.slug}"
+									onclick={(e) => jump(e, p.slug)}
+									aria-hidden={copy === 1}
+									tabindex={copy === 1 ? -1 : 0}
+								>
+									<img src="/work-thumbs/{p.slug}.webp" alt="" width="600" height="375" />
+									<span>{p.title}</span>
+								</a>
+							{/each}
+						{/each}
+					</div>
+				</div>
+			{/each}
+		</div>
+	</div>
 
-            <h1 class="text-5xl md:text-7xl font-black leading-tight">
-                Proof, not <span class="gradient-text">promises.</span>
-            </h1>
+	<dl class="wrap stats">
+		{#each stats as s (s.label)}
+			<div>
+				<dt use:countUp={s.n}>{s.n}{s.suffix}</dt>
+				<dd>{s.label}</dd>
+			</div>
+		{/each}
+	</dl>
 
-            <p class="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mt-6 leading-relaxed">
-                See what we've built for founders and enterprises across web, mobile, AI and automation - and exactly what it did for their business.
-                <span class="text-gray-900 font-semibold">Then let's build yours.</span>
-            </p>
+	<section class="wrap" id="p-{featured.slug}">
+		<div class="featured">
+			<div>
+				<h2>{featured.title}</h2>
+				<p class="tag">{featured.tagline}</p>
+				<p>{featured.summary}</p>
+				<ul class="figures">
+					{#each featured.metrics as m (m.label)}
+						<li><strong>{m.value}</strong> <span>{m.label}</span></li>
+					{/each}
+				</ul>
+				<p class="tech">Built with {featured.tech.join(', ')}.</p>
+				<a class="pill solid" href={featured.liveUrl} target="_blank" rel="noopener">View it live</a>
+			</div>
+			<a class="pan" href={featured.liveUrl} target="_blank" rel="noopener" aria-label="Open {featured.title}">
+				<span class="frame" use:reveal><img src={featured.image} alt="{featured.title} homepage" loading="lazy" /></span>
+			</a>
+		</div>
+	</section>
 
-            <div class="flex flex-col sm:flex-row gap-4 justify-center mt-10">
-                <Button href="/contact" size="lg" class="text-base creative-button">
-                    <span class="flex items-center">Start your project <ArrowRight class="w-5 h-5 ml-2" /></span>
-                </Button>
-                <Button href="#automation" variant="outline" size="lg" class="text-base border-[var(--primary)]/30 text-[var(--primary)] hover:bg-[var(--primary)]/5">
-                    <span class="flex items-center"><Zap class="w-5 h-5 mr-2" /> See automation work</span>
-                </Button>
-            </div>
-        </div>
-    </section>
+	<section class="wrap pad" id="builds">
+		<h2 class="mega" use:reveal>Every build</h2>
+		<p class="sub">Client work and our own products, side by side.</p>
 
-    <!-- Credibility band -->
-    <section class="px-4 pb-8">
-        <div class="container mx-auto max-w-6xl">
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 text-center">
-                {#each stats as s}
-                    <div class="glass-card rounded-2xl px-6 py-8 text-center border border-white/40">
-                        <div class="text-3xl md:text-4xl font-black gradient-text">{s.value}</div>
-                        <div class="text-gray-500 text-sm mt-1 font-medium">{s.label}</div>
-                    </div>
-                {/each}
-            </div>
-        </div>
-    </section>
+		<div class="filters" role="group" aria-label="Filter projects">
+			{#each filters as f (f)}
+				<button type="button" aria-pressed={activeFilter === f} onclick={() => (activeFilter = f)}>{f}</button>
+			{/each}
+		</div>
 
-    <!-- Featured case study -->
-    {#if featured}
-        <section class="px-4 py-12">
-            <div class="container mx-auto max-w-6xl reveal-card" use:reveal>
-                <div class="flex items-center gap-3 mb-6">
-                    <Sparkles class="w-5 h-5 text-[var(--secondary)]" />
-                    <span class="text-sm font-bold tracking-widest text-[var(--primary)] uppercase">Featured Build</span>
-                </div>
+		<ul class="grid">
+			{#each shown as p (p.slug)}
+				<li id="p-{p.slug}" animate:flip={{ duration: ms(500) }} in:scale={{ start: 0.92, duration: ms(350) }}>
+					<a class="shot" href={p.liveUrl} target="_blank" rel="noopener" aria-label="Open {p.title}">
+						<span class="frame" use:reveal><img src={p.image} alt="{p.title}: {p.tagline}" loading="lazy" /></span>
+					</a>
+					<div class="about">
+						<h3>{p.title}</h3>
+						<p class="tag">{p.tagline}</p>
+						<p>{p.summary}</p>
+						<ul class="figures">
+							{#each p.metrics as m (m.label)}
+								<li><strong>{m.value}</strong> <span>{m.label}</span></li>
+							{/each}
+						</ul>
+						<details>
+							<summary>What we built</summary>
+							<ul class="points">
+								{#each p.results as r (r)}
+									<li>{r}</li>
+								{/each}
+							</ul>
+							<p class="tech">Built with {p.tech.join(', ')}.</p>
+						</details>
+						<p class="actions">
+							{#if p.buyName}
+								<a class="pill buy" href={buyHref(p.buyName)} target="_blank" rel="noopener">Buy template on WhatsApp</a>
+							{/if}
+							<a class="pill line" href={p.liveUrl} target="_blank" rel="noopener">{p.linkLabel ?? 'View demo'}</a>
+						</p>
+					</div>
+				</li>
+			{/each}
+		</ul>
 
-                <Card class="overflow-hidden border-0 shadow-2xl reveal-card">
-                    <div class="grid lg:grid-cols-2">
-                        <div class="relative min-h-[18rem] lg:min-h-full bg-gradient-to-br from-[#1E40AF] via-[#06B6D4] to-[#1E3A8A]">
-                            <img src={featured.image} alt={featured.title} class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-                            <Badge class="absolute top-4 left-4 bg-[var(--secondary)] text-black font-bold">Client favourite</Badge>
-                        </div>
+		{#if privateWork.length}
+			<h3 class="private-title">Private client work</h3>
+			<ul class="private">
+				{#each privateWork as p (p.slug)}
+					<li id="p-{p.slug}">
+						<strong>{p.title}</strong>
+						<span>{p.summary}</span>
+						<a href="/contact">Ask about it</a>
+					</li>
+				{/each}
+			</ul>
+		{/if}
 
-                        <CardContent class="p-8 md:p-10 flex flex-col justify-center">
-                            <div class="text-sm font-semibold text-[var(--primary)] mb-2">{featured.category}</div>
-                            <h2 class="text-3xl md:text-4xl font-black mb-1">{featured.title}</h2>
-                            <p class="text-lg text-[var(--secondary-dark)] font-semibold mb-4">{featured.tagline}</p>
-                            <p class="text-gray-600 leading-relaxed mb-6">{featured.summary}</p>
+		{#if visible.length === 0}
+			<p class="sub">No builds in this category yet. <a href="/contact">Tell us what you need.</a></p>
+		{/if}
+	</section>
 
-                            <div class="grid grid-cols-3 gap-3 mb-6">
-                                {#each featured.metrics as m}
-                                    <div class="rounded-xl bg-gray-50 border border-gray-100 p-3 text-center">
-                                        <div class="font-black text-[var(--primary)] text-sm md:text-base leading-tight">{m.value}</div>
-                                        <div class="text-[11px] text-gray-500 mt-1">{m.label}</div>
-                                    </div>
-                                {/each}
-                            </div>
+	<section class="auto" id="automation">
+		<div class="wrap pad">
+			<h2 class="mega" use:reveal>We automate the work that eats your week</h2>
+			<p class="sub">Built on n8n, the WhatsApp Business API and LLM agents. If it repeats daily, we can put an agent on it.</p>
+			<ul>
+				{#each automations as a (a.title)}
+					<li use:reveal>
+						<strong>{a.title}</strong>
+						<span>{a.desc}</span>
+					</li>
+				{/each}
+			</ul>
+		</div>
+	</section>
 
-                            <div class="flex flex-wrap gap-2 mb-6">
-                                {#each featured.tech as t}
-                                    <Badge variant="outline" class="text-xs">{t}</Badge>
-                                {/each}
-                            </div>
+	<figure class="wrap pad">
+		<blockquote use:reveal>
+			"The travel booking platform developed by RyderTech revolutionized our business. Our bookings have increased by 60% since launch."
+		</blockquote>
+		<figcaption><strong>Divine Favour</strong>, Founder and CEO, DbTravels</figcaption>
+	</figure>
 
-                            <div class="mt-auto">
-                                <Button href={featured.liveUrl} target="_blank" rel="noopener" class="creative-button">
-                                    <span class="flex items-center"><ExternalLink class="w-4 h-4 mr-2" /> View it live</span>
-                                </Button>
-                            </div>
-                        </CardContent>
-                    </div>
-                </Card>
-            </div>
-        </section>
-    {/if}
+	<section class="closer">
+		<div class="wrap">
+			<h2 use:reveal>Your project could be our next case study.</h2>
+			<p class="ctas">
+				<a class="pill solid" href="/contact">Get a free build plan</a>
+				<a class="pill ghost" href="/labs">Try a free tool first</a>
+			</p>
+			<p class="investors">
+				Investors and partners: email <a href="mailto:rydertech.ng@gmail.com">rydertech.ng@gmail.com</a> for the deck, live metrics and data room.
+			</p>
+		</div>
+	</section>
+</div>
 
-    <!-- Automation Practice -->
-    <section id="automation" class="px-4 py-16 bg-gray-50 border-y border-gray-100">
-        <div class="container mx-auto max-w-6xl grid lg:grid-cols-[1fr_1.5fr] gap-10 items-start">
-            <div use:reveal>
-                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Automation practice</span>
-                <h2 class="text-3xl md:text-4xl font-black text-gray-900 mt-3 mb-4">We automate the work that eats your week.</h2>
-                <p class="text-gray-600 leading-relaxed mb-4">
-                    Orders, follow-ups, contracts, content, gates, check-ins. If it repeats daily, we put an agent on it - and we measure the hours and naira it returns.
-                </p>
-                <p class="text-sm text-muted-foreground">
-                    Built on n8n, the WhatsApp Business API and LLM agents, deployed on the same stack we sell to clients.
-                </p>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-4">
-                {#each automations as a}
-                    <div use:reveal class="flex items-start gap-3 p-4 rounded-xl bg-white border border-gray-200 hover:border-primary/40 transition-colors">
-                        <div class="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                            <a.icon class="w-4 h-4 text-primary" />
-                        </div>
-                        <div>
-                            <div class="font-semibold text-gray-900 text-sm">{a.title}</div>
-                            <div class="text-sm text-muted-foreground mt-0.5">{a.desc}</div>
-                        </div>
-                    </div>
-                {/each}
-            </div>
-        </div>
-    </section>
+<style>
+	/* Positioned so it paints above the layout's fixed background shapes. */
+	.showcase {
+		position: relative;
+		font-family: 'Instrument Sans', system-ui, sans-serif;
+		color: #0e1533;
+		background: #f4f5fa;
+		line-height: 1.55;
+		overflow-x: clip;
+	}
+	.wrap {
+		max-width: 1200px;
+		margin-inline: auto;
+		padding-inline: 24px;
+	}
+	.pad {
+		padding-block: 96px;
+	}
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	button {
+		font: inherit;
+		cursor: pointer;
+	}
+	h1,
+	h2,
+	h3,
+	blockquote,
+	dt {
+		font-family: 'Bricolage Grotesque', 'Display Fallback', system-ui, sans-serif;
+	}
+	@font-face {
+		font-family: 'Display Fallback';
+		src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+		size-adjust: 80%;
+	}
+	.showcase :global(:focus-visible) {
+		outline: 3px solid #35c6e8;
+		outline-offset: 3px;
+	}
 
-    <!-- Filter Pills -->
-    <section class="px-4 py-6">
-        <div class="container mx-auto max-w-6xl">
-            <div class="flex flex-wrap justify-center gap-3">
-                {#each filters as f}
-                    <button
-                        onclick={() => applyFilter(f)}
-                        class={activeFilter === f
-                            ? 'px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 border bg-[var(--primary)] text-white border-[var(--primary)] shadow-md'
-                            : 'px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 border bg-white text-gray-600 border-gray-200 hover:border-[var(--primary)]/40 hover:text-[var(--primary)]'}
-                    >
-                        {f}
-                    </button>
-                {/each}
-            </div>
-        </div>
-    </section>
+	/* Hero */
+	.hero {
+		background: #12206b;
+		color: #fff;
+		padding-block: 128px 56px;
+	}
+	h1 {
+		margin: 0;
+		font-weight: 800;
+		font-stretch: 80%;
+		font-size: clamp(64px, 12vw, 172px);
+		line-height: 0.9;
+		letter-spacing: -0.02em;
+	}
+	.row {
+		display: block;
+		white-space: nowrap;
+	}
+	.row span {
+		display: inline-block;
+		transform-origin: left;
+		animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--d) * 90ms) both;
+	}
+	.intro {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 24px 48px;
+		margin-top: 32px;
+	}
+	.intro > p:first-child {
+		margin: 0;
+		max-width: 46ch;
+		font-size: 20px;
+		color: #d9def7;
+	}
+	.ctas {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin: 0;
+	}
+	.pill {
+		display: inline-block;
+		font-weight: 700;
+		padding: 12px 22px;
+		border-radius: 999px;
+		border: 2px solid #fff;
+		transition: transform 0.2s cubic-bezier(0.2, 1.8, 0.4, 1);
+	}
+	.pill:hover {
+		transform: translateY(-3px) scale(1.03);
+	}
+	.solid {
+		background: #fff;
+		color: #12206b;
+	}
+	.ghost {
+		border-color: #8c9be0;
+		color: #fff;
+	}
+	.line {
+		border-color: #12206b;
+		color: #12206b;
+	}
+	.buy {
+		border-color: #f2b92c;
+		background: #f2b92c;
+		color: #0e1533;
+	}
 
-    <!-- Case study grid -->
-    <section class="px-4 py-10">
-        <div class="container mx-auto max-w-6xl">
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {#each visible as project (project.slug)}
-                    <div use:reveal class="reveal-card flex flex-col h-full">
-                    <Card class="group overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col h-full">
-                        <div class="relative h-52 overflow-hidden bg-gradient-to-br from-[#1E40AF] via-[#06B6D4] to-[#1E3A8A]">
-                            {#if project.image}
-                                <img
-                                    src={project.image}
-                                    alt={project.title}
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                    loading="lazy"
-                                />
-                            {:else}
-                                {@const Icon = categoryIcon[project.category] ?? Building2}
-                                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1E40AF] to-[#1E3A8A]">
-                                    <Icon class="w-14 h-14 text-white/80" />
-                                </div>
-                            {/if}
-                            {#if project.nda}
-                                <Badge class="absolute top-3 left-3 bg-gray-900/80 text-white">Private / NDA client</Badge>
-                            {/if}
-                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300"></div>
-                        </div>
+	/* Moving screenshots */
+	.reel {
+		margin-top: 72px;
+		transform: rotate(-2deg) scale(1.03);
+	}
+	.lane {
+		overflow-x: auto;
+		scrollbar-width: none;
+		padding-block: 8px;
+	}
+	.track {
+		display: flex;
+		width: max-content;
+		animation: slide 70s linear infinite;
+	}
+	.track.back {
+		animation-direction: reverse;
+	}
+	.lane:hover .track {
+		animation-play-state: paused;
+	}
+	/* Keyboard users get a still lane, so the focused screen can be scrolled into view. */
+	.lane:has(:focus-visible) .track {
+		animation: none;
+	}
+	.track a {
+		position: relative;
+		flex: none;
+		width: clamp(200px, 26vw, 330px);
+		margin-right: 16px;
+		border-radius: 12px;
+		overflow: hidden;
+		background: #fff;
+		transition: transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1);
+	}
+	.track a:hover {
+		transform: translateY(-6px);
+	}
+	.track img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.track span {
+		position: absolute;
+		left: 8px;
+		bottom: 8px;
+		padding: 4px 12px;
+		border-radius: 999px;
+		background: #0e1533;
+		font-size: 13px;
+		font-weight: 700;
+	}
 
-                        <CardContent class="p-6 flex flex-col flex-1">
-                            <div class="text-xs font-bold tracking-wide text-[var(--primary)] uppercase mb-1">{project.category}</div>
-                            <h3 class="text-xl font-black mb-1">{project.title}</h3>
-                            <p class="text-sm text-[var(--secondary-dark)] font-semibold mb-3">{project.tagline}</p>
-                            <p class="text-gray-600 text-sm leading-relaxed mb-4">{project.summary}</p>
+	/* Numbers */
+	.stats {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		gap: 32px 16px;
+		margin-block: 0;
+		padding-block: 56px;
+	}
+	dt {
+		font-weight: 800;
+		font-size: 56px;
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+	}
+	dd {
+		margin: 4px 0 0;
+		color: #4a5275;
+	}
 
-                            <div class="grid grid-cols-3 gap-2 mb-4">
-                                {#each project.metrics as m}
-                                    <div class="rounded-lg bg-gray-50 border border-gray-100 p-2 text-center">
-                                        <div class="font-bold text-[var(--primary)] text-xs leading-tight">{m.value}</div>
-                                        <div class="text-[10px] text-gray-500 mt-0.5">{m.label}</div>
-                                    </div>
-                                {/each}
-                            </div>
+	/* Featured */
+	.featured {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 40px;
+		padding: clamp(24px, 4vw, 48px);
+		background: #12206b;
+		color: #fff;
+		border-radius: 24px;
+		scroll-margin-top: 100px;
+	}
+	.featured > div {
+		flex: 1 1 320px;
+		min-width: 0;
+	}
+	.featured h2 {
+		margin: 0;
+		font-weight: 800;
+		font-stretch: 80%;
+		font-size: clamp(56px, 7vw, 96px);
+		line-height: 0.95;
+	}
+	.featured p {
+		color: #d9def7;
+	}
+	.featured .tag {
+		margin: 8px 0 16px;
+		font-size: 20px;
+		font-weight: 700;
+		color: #f2b92c;
+	}
+	.pan {
+		flex: 1.3 1 340px;
+		min-width: 0;
+	}
+	.pan img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		object-position: top;
+		transition: object-position 7s linear;
+	}
+	.pan:hover img,
+	.pan:focus-visible img {
+		object-position: bottom;
+	}
 
-                            <ul class="space-y-1.5 mb-5">
-                                {#each project.results as r}
-                                    <li class="flex items-start gap-2 text-sm text-gray-700">
-                                        <Check class="w-4 h-4 text-[var(--secondary)] mt-0.5 shrink-0" />
-                                        <span>{r}</span>
-                                    </li>
-                                {/each}
-                            </ul>
+	/* Section headings stretch open as they arrive */
+	.mega {
+		transform-origin: left;
+		margin: 0;
+		max-width: 18ch;
+		font-weight: 800;
+		font-stretch: 80%;
+		font-size: clamp(48px, 7vw, 96px);
+		line-height: 0.98;
+	}
+	.mega:global(.pre) {
+		opacity: 0;
+		transform: translateY(40px) scaleX(1.12);
+	}
+	.mega:global(.pre.in) {
+		opacity: 1;
+		transform: none;
+		transition:
+			opacity 0.5s,
+			transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	.sub {
+		margin: 16px 0 40px;
+		max-width: 60ch;
+		font-size: 18px;
+		color: #4a5275;
+	}
 
-                            <div class="mt-auto pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
-                                                            <div class="flex flex-wrap gap-1.5">
-                                                                {#each project.tech.slice(0, 3) as t}
-                                                                    <Badge variant="outline" class="text-[10px]">{t}</Badge>
-                                                                {/each}
-                                                            </div>
-                                                            <div class="flex items-center gap-2">
-                                                                {#if project.gumroadUrl}
-                                                                    <a href={project.gumroadUrl} target="_blank" rel="noopener" class="flex items-center gap-1 text-sm font-semibold bg-[var(--primary)] text-white px-3 py-1.5 rounded-lg hover:bg-[var(--primary)]/90 transition-colors">
-                                                                        <span class="hidden sm:inline">Buy Template</span>
-                                                                        <span class="sm:hidden">Buy</span>
-                                                                    </a>
-                                                                {/if}
-                                                                {#if project.liveUrl}
-                                                                    <a href={project.liveUrl} target="_blank" rel="noopener" class="flex items-center gap-1 text-[var(--primary)] text-sm font-semibold hover:gap-2 transition-all">
-                                                                        <span class="hidden sm:inline">{project.linkLabel ?? 'View Demo'}</span>
-                                                                        <span class="sm:hidden">{project.linkLabel ? project.linkLabel.split(' ')[0] : 'Demo'}</span>
-                                                                        <ExternalLink class="w-3.5 h-3.5" />
-                                                                    </a>
-                                                                {:else}
-                                                                    <a href="/contact" class="flex items-center gap-1 text-[var(--primary)] text-sm font-semibold hover:gap-2 transition-all">
-                                                                        Ask <ArrowRight class="w-3.5 h-3.5" />
-                                                                    </a>
-                                                                {/if}
-                                                            </div>
-                                                        </div>
-                        </CardContent>
-                    </Card>
-                    </div>
-                {/each}
-            </div>
+	/* Filters */
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-bottom: 40px;
+	}
+	.filters button {
+		font-weight: 700;
+		border: 2px solid #12206b;
+		border-radius: 999px;
+		background: transparent;
+		color: #12206b;
+		padding: 10px 20px;
+		transition: 0.2s;
+	}
+	.filters button[aria-pressed='true'] {
+		background: #12206b;
+		color: #fff;
+	}
 
-            {#if visible.length === 0}
-                <p class="text-center text-gray-500 py-12">No builds in this category yet - but we're shipping daily. <a href="/contact" class="text-[var(--primary)] font-semibold">Tell us what you need.</a></p>
-            {/if}
-        </div>
-    </section>
+	/* Projects */
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr));
+		gap: 64px 32px;
+	}
+	.grid > li {
+		min-width: 0;
+		scroll-margin-top: 100px;
+	}
+	/* The first build in any filter gets the full width. */
+	@media (min-width: 1000px) {
+		.grid > li:first-child {
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: 1.5fr 1fr;
+			gap: 40px;
+			align-items: center;
+		}
+		.grid > li:first-child h3 {
+			margin-top: 0;
+			font-size: 56px;
+		}
+	}
+	.shot {
+		display: block;
+	}
+	.frame {
+		position: relative;
+		display: block;
+		overflow: hidden;
+		border-radius: 16px;
+		border: 1px solid #d5d9ea;
+	}
+	.shot img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		object-position: top;
+		transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	.shot:hover img {
+		transform: scale(1.05);
+	}
+	/* A cover slides off each screenshot. Clipping the image itself would hide it from the observer. */
+	.frame:global(.pre)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		background: #12206b;
+		transform-origin: right;
+	}
+	.featured .frame:global(.pre)::after {
+		background: #3142a0;
+	}
+	.frame:global(.pre.in)::after {
+		transform: scaleX(0);
+		transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1);
+	}
+	.about h3 {
+		margin: 20px 0 0;
+		font-weight: 800;
+		font-stretch: 85%;
+		font-size: 38px;
+		line-height: 1.05;
+	}
+	.about .tag {
+		margin: 4px 0 12px;
+		font-weight: 700;
+		color: #3142a0;
+	}
+	.about p {
+		max-width: 65ch;
+		color: #4a5275;
+	}
+	.figures {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px 32px;
+		margin: 20px 0;
+	}
+	.figures strong {
+		display: block;
+		font-family: 'Bricolage Grotesque', sans-serif;
+		font-size: 24px;
+		line-height: 1.1;
+	}
+	.figures span {
+		font-size: 13px;
+		opacity: 0.8;
+	}
+	details {
+		border-block: 1px solid #c3c9e4;
+	}
+	summary {
+		padding: 12px 0;
+		font-weight: 700;
+		cursor: pointer;
+	}
+	.points {
+		list-style: square;
+		padding-left: 20px;
+	}
+	.tech {
+		font-size: 14px;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-bottom: 0;
+	}
 
-    <!-- Testimonial spotlight -->
-    <section class="px-4 py-14 bg-gradient-to-br from-[#1E40AF] to-[#1E3A8A] text-white">
-        <div class="container mx-auto max-w-4xl text-center" in:fly={{ y: 24, duration: 500, easing: cubicOut }}>
-            <Quote class="w-10 h-10 mx-auto mb-6 text-[var(--secondary)]" />
-            <p class="text-2xl md:text-3xl font-semibold leading-snug">
-                "The travel booking platform developed by RyderTech revolutionized our business. Our bookings have <span class="text-[var(--secondary)] font-bold">increased by 60%</span> since launch."
-            </p>
-            <div class="mt-6 text-[var(--secondary)] font-bold">Divine Favour</div>
-            <div class="text-white/70 text-sm">Founder & CEO, DbTravels</div>
-        </div>
-    </section>
+	/* Private work */
+	.private-title {
+		margin: 72px 0 16px;
+		font-size: 32px;
+		font-weight: 800;
+	}
+	.private li {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 32px;
+		padding: 20px 0;
+		border-top: 1px solid #c3c9e4;
+		scroll-margin-top: 100px;
+	}
+	.private strong {
+		flex: 1 1 240px;
+		font-size: 22px;
+	}
+	.private span {
+		flex: 2 1 320px;
+		color: #4a5275;
+	}
+	.private a,
+	.sub a {
+		font-weight: 700;
+		text-decoration: underline;
+	}
 
-    <!-- Final CTA -->
-    <section class="relative px-4 py-24 overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-br from-[#1E40AF] via-[#06B6D4] to-[#1E3A8A] opacity-95"></div>
-        <div class="absolute -top-20 right-10 w-72 h-72 rounded-full bg-[var(--secondary)]/20 blur-3xl pointer-events-none"></div>
-        <div class="container mx-auto max-w-4xl text-center relative z-10 text-white" in:fade={{ duration: 500 }}>
-            <h2 class="text-3xl md:text-5xl font-black mb-5">Your project could be our next case study.</h2>
-            <p class="text-xl opacity-90 max-w-2xl mx-auto mb-10">
-                Tell us what you're building. We'll show you exactly how we'd ship it - with the same obsession for results our clients rave about.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button href="/contact" size="lg" variant="secondary" class="text-base font-bold">
-                    Get a free build plan <ArrowRight class="w-5 h-5 ml-2" />
-                </Button>
-                <Button href="/labs" size="lg" variant="outline" class="text-base border-white/40 text-white hover:bg-white/10">
-                    Try a free tool first
-                </Button>
-            </div>
-            <p class="mt-8 text-sm text-white/70">
-                Investors and partners: email <a href="mailto:rydertech.ng@gmail.com" class="underline font-semibold text-white">rydertech.ng@gmail.com</a> for the deck, live metrics and data room.
-            </p>
-        </div>
-    </section>
-    </div>
+	/* Automation */
+	.auto {
+		background: #fff;
+	}
+	.auto ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+		gap: 0 48px;
+	}
+	.auto li {
+		position: relative;
+		padding: 24px 0 28px;
+	}
+	.auto li::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		height: 4px;
+		background: #12206b;
+		transform-origin: left;
+	}
+	.auto li:global(.pre)::before {
+		transform: scaleX(0);
+	}
+	.auto li:global(.pre.in)::before {
+		transform: none;
+		transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1);
+	}
+	.auto strong {
+		display: block;
+		margin-bottom: 4px;
+		font-size: 22px;
+	}
+	.auto span {
+		color: #4a5275;
+	}
+
+	/* Review */
+	figure {
+		margin-block: 0;
+	}
+	blockquote {
+		margin: 0;
+		max-width: 28ch;
+		font-weight: 600;
+		font-size: clamp(30px, 4.4vw, 60px);
+		line-height: 1.12;
+	}
+	blockquote:global(.pre) {
+		opacity: 0;
+		transform: translateY(32px);
+	}
+	blockquote:global(.pre.in) {
+		opacity: 1;
+		transform: none;
+		transition: 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	figcaption {
+		margin-top: 24px;
+		color: #4a5275;
+	}
+
+	/* Closing */
+	.closer {
+		background: #12206b;
+		color: #fff;
+		padding-block: 96px;
+	}
+	.closer h2 {
+		margin: 0 0 36px;
+		max-width: 14ch;
+		font-weight: 800;
+		font-stretch: 80%;
+		font-size: clamp(52px, 8vw, 112px);
+		line-height: 0.95;
+	}
+	.investors {
+		margin: 40px 0 0;
+		color: #d9def7;
+	}
+	.investors a {
+		font-weight: 700;
+		text-decoration: underline;
+		overflow-wrap: anywhere;
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(0.7em) rotate(4deg) scaleX(1.12);
+		}
+	}
+	@keyframes slide {
+		to {
+			transform: translateX(-50%);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.row span,
+		.track {
+			animation: none;
+		}
+		.showcase * {
+			transition: none;
+		}
+	}
+</style>
