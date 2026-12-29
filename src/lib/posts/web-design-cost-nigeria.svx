@@ -246,11 +246,11 @@ Here's a transparent breakdown of what you can expect to pay for different types
       <h3 class="font-bold text-lg text-gray-900">Ideal For:</h3>
     </div>
     <ul class="space-y-2 text-gray-600">
-      <li>• Small Nigerian businesses</li>
-      <li>• Startup companies</li>
-      <li>• Professionals (Lawyers, Doctors)</li>
-      <li>• NGOs & Churches</li>
-      <li>• Restaurants & Retail shops</li>
+      <li>Small Nigerian businesses</li>
+      <li>Startup companies</li>
+      <li>Professionals (Lawyers, Doctors)</li>
+      <li>NGOs & Churches</li>
+      <li>Restaurants & Retail shops</li>
     </ul>
   </div>
 </div>

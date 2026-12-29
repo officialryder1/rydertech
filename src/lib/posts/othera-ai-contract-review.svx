@@ -236,6 +236,8 @@ labs_tool: "clausescan"
 <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
 {#if type.core}
 <FileText class="w-5 h-5 text-primary" />
+{:else if type.name === 'Business Plans'}
+<FileText class="w-5 h-5 text-primary" />
 {:else if type.name === 'Business Ideas'}
 <Star class="w-5 h-5 text-primary" />
 {:else if type.name === 'Partnerships & Deals'}
@@ -287,7 +289,7 @@ View the full sample report
 
 <p class="text-gray-600 mb-6">Prices in Nigerian Naira, billed monthly. Every plan accepts PDF and DOCX uploads, and paid plans return the full report. Tiers differ by volume and team size.</p>
 
-<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="grid sm:grid-cols-2 gap-6">
 {#each pricingTiers as tier}
 <div class="relative bg-white rounded-xl p-6 border {tier.highlighted ? 'border-primary/30 shadow-lg shadow-primary/5 ring-2 ring-primary/20' : 'border-gray-100'} flex flex-col">
 {#if tier.highlighted}

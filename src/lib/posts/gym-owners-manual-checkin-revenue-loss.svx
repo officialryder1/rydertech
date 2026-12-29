@@ -14,8 +14,6 @@ comments: 0
 labs_tool: "ops-drain"
 ---
 
-# Gym Owners: Stop Losing Revenue to Manual Check-In
-
 Most gym owners we talk to didn't get into this business to run a membership database.
 
 They got into it to train people. But somewhere between the third and the fiftieth member, the admin started eating the day — and it never gave the time back.

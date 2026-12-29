@@ -99,7 +99,7 @@ The Nigerian tech services market doesn't have a capability gap. It has an <stro
 <section class="bg-gray-50 rounded-xl p-6 md:p-8">
 <h2 class="text-2xl font-bold text-gray-900 mb-4">The evidence nobody talks about</h2>
 
-<div class="grid md:grid-cols-2 gap-4 mb-6">
+<div class="mb-6">
 <dl class="space-y-3">
 <dt class="font-semibold text-gray-900"><span class="text-primary">Businessday NG</span></dt>
 <dd class="text-gray-600">"The accountability gap is one of the defining problems of the Nigerian tech services market." Prescribed cure: milestone payments tied to demonstrable deliverables, code/credential ownership established before a line is written.</dd>

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { topicOf } from './topics.ts';
+import { related, topicOf } from './topics.ts';
 
 test('post categories land in the right reader topic', () => {
 	const cases: [string, string][] = [
@@ -18,4 +18,14 @@ test('post categories land in the right reader topic', () => {
 		['', 'biz']
 	];
 	for (const [category, topic] of cases) assert.equal(topicOf(category), topic, category);
+});
+
+test('related posts share tags or topic and never include the post itself', () => {
+	const posts = [
+		{ slug: 'a', category: 'Automation', tags: ['x'] },
+		{ slug: 'b', category: 'Strategy', tags: [] },
+		{ slug: 'c', category: 'AI & ML', tags: [] },
+		{ slug: 'd', category: 'Cloud', tags: ['x'] }
+	];
+	assert.deepEqual(related(posts, 'a', 2).map((p) => p.slug), ['d', 'c']);
 });
