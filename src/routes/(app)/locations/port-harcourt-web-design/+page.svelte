@@ -83,7 +83,7 @@
       <dl class="mt-4 space-y-2 text-sm">
         <div>
           <dt class="font-medium">Typical project</dt>
-          <dd>Small business site: ₦250,000 - ₦500,000+</dd>
+          <dd>Small business site: From ₦500,000</dd>
         </div>
         <div>
           <dt class="font-medium">E-commerce</dt>

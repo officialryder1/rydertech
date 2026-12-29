@@ -74,7 +74,7 @@
   const faqs = [
     {
       question: 'What does a web development agency in Abuja typically cost?',
-      answer: 'A small business website from an Abuja web development agency usually starts around ₦250,000–₦550,000. E-commerce and custom web apps range from ₦500,000 to ₦1,500,000+. Use our free Website Cost Estimator for a tailored range.'
+      answer: 'A small business website from an Abuja web development agency starts at ₦500,000. E-commerce and custom web apps range from ₦500,000 to ₦1,500,000+. Use our free Website Cost Estimator for a tailored range.'
     },
     {
       question: 'Do you build more than websites - can you build custom software?',
@@ -114,7 +114,7 @@
 			<dl class="mt-4 space-y-2 text-sm">
 				<div>
 					<dt class="font-medium">Typical project</dt>
-					<dd>Small business site: ₦250,000 - ₦550,000</dd>
+					<dd>Small business site: From ₦500,000</dd>
 				</div>
 				<div>
 					<dt class="font-medium">E-commerce</dt>

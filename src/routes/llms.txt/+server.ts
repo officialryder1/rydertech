@@ -20,7 +20,7 @@ RyderTech serves businesses across Nigeria (Abuja, Lagos, Port Harcourt, and nat
 
 ## Pricing (Nigeria)
 
-- Simple business website: from about NGN 300,000
+- Simple business website: from NGN 500,000
 - Custom web or mobile app: typically NGN 1.5M - NGN 8M depending on scope
 - Free tailored estimate: https://www.rydertech.ng/labs/cost-estimator
 

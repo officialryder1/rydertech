@@ -26,7 +26,7 @@
 		},
 		{
 			q: 'How much does a website or app cost in Nigeria?',
-			a: 'A simple business website starts around ₦300,000, while a custom web app or mobile app typically ranges from ₦1.5M to ₦8M depending on scope. Use our free Website Cost Estimator to get a tailored range.'
+			a: 'A simple business website starts at ₦500,000, while a custom web app or mobile app typically ranges from ₦1.5M to ₦8M depending on scope. Use our free Website Cost Estimator to get a tailored range.'
 		},
 		{
 			q: 'Where is RyderTech based and who do you serve?',
