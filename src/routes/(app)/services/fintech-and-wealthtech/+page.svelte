@@ -20,6 +20,10 @@
   ];
 </script>
 
+<svelte:head>
+  <meta name="description" content="Software engineering for fintech and wealthtech companies from RyderTech in Abuja: fast, secure platforms and legacy system migration." />
+</svelte:head>
+
 <section class="relative py-40 px-6 lg:py-32 bg-background overflow-hidden">
   <div class="container max-w-6xl mx-auto text-center relative z-10">
     <Badge variant="outline" class="mb-4 px-4 py-1 border-primary/30 text-primary">
@@ -32,7 +36,7 @@
     </h1>
     
     <p class="text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
-      RydeTech provides specialized engineering for {niche} companies who need more than just "clean code." We build mission-critical infrastructure.
+      RyderTech provides specialized engineering for {niche} companies who need more than just "clean code." We build mission-critical infrastructure.
     </p>
 
     <div class="flex flex-col sm:flex-row gap-4 justify-center">

@@ -49,13 +49,13 @@
 	}).replace(/</g, '\\u003c');
 
 	const solutions = [
-		{ say: 'We answer the same WhatsApp messages all day.', name: 'A chat assistant', what: 'LLM chatbots and agents on WhatsApp or web that answer questions, take orders and book appointments at any hour, in English and Pidgin, grounded in your business data.' },
-		{ say: 'Someone retypes invoices and forms by hand.', name: 'Document intelligence', what: 'Machine learning that reads invoices, forms and contracts, then files the details for you, cutting manual data entry by up to 80%.' },
-		{ say: 'We run out of stock, or buy far too much.', name: 'Demand forecasting', what: 'Predictive models that forecast sales and stock needs before you order.' },
-		{ say: 'People visit our store and leave without buying.', name: 'A smarter web app', what: 'Custom web and AI apps with smart search and recommendations that put the right product in front of each visitor.' },
+		{ say: 'We answer the same WhatsApp messages all day.', name: 'AI chatbots and WhatsApp assistants', what: 'LLM chatbots and agents on WhatsApp or web that answer questions, take orders and book appointments at any hour, in English and Pidgin, grounded in your business data.' },
+		{ say: 'Someone retypes invoices and forms by hand.', name: 'AI document processing', what: 'Machine learning that reads invoices, forms and contracts, then files the details for you, cutting manual data entry by up to 80%.' },
+		{ say: 'We run out of stock, or buy far too much.', name: 'AI demand forecasting', what: 'Machine learning models that forecast sales and stock needs before you order.' },
+		{ say: 'People visit our store and leave without buying.', name: 'AI web app development', what: 'Custom web and AI apps with smart search and recommendations that put the right product in front of each visitor.' },
 		{ say: 'Defects and miscounts slip past our checks.', name: 'Computer vision', what: 'Image and video AI for detection, recognition and inspection that spots what tired eyes miss.' },
-		{ say: "Our tools don't talk to each other.", name: 'Process automation', what: 'Backends, APIs, cloud and MLOps that move data between your tools and run repetitive steps end to end.' },
-		{ say: 'Our customers live on their phones and we have no app.', name: 'A mobile app', what: 'Cross-platform iOS and Android apps with chat and personalisation that keep working offline.' }
+		{ say: "Our tools don't talk to each other.", name: 'Workflow automation and cloud', what: 'Backends, APIs, cloud and MLOps that move data between your tools and run repetitive steps end to end.' },
+		{ say: 'Our customers live on their phones and we have no app.', name: 'Mobile app development', what: 'Cross-platform iOS and Android apps with chat and personalisation that keep working offline.' }
 	];
 	let pain = $state(0);
 
@@ -134,6 +134,12 @@
 
 <svelte:head>
 	<link rel="canonical" href="https://www.rydertech.ng" />
+	<meta
+		name="description"
+		content="RyderTech is an AI and software development agency in Abuja, Nigeria. We build web apps, mobile apps, AI chatbots and automation for growing businesses."
+	/>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 	<link
 		href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600;12..96,75..100,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
 		rel="stylesheet"
@@ -155,7 +161,7 @@
 			</div>
 			<div class="intro">
 				<p>
-					We are an AI and software studio in Abuja. Don't take our word for it: use three things we know how to build,
+					We are an AI and software development agency in Abuja. Don't take our word for it: use three things we know how to build,
 					right here.
 				</p>
 				<p class="ctas">
@@ -172,7 +178,7 @@
 	<section class="work" id="work">
 		<div class="wrap pad">
 			<h2 class="mega" use:reveal>Built for clients</h2>
-			<p class="sub">Some of what we have shipped for other people.</p>
+			<p class="sub">Some of the websites and web apps we have built for other people.</p>
 
 			<a class="shot" href="https://edgetime.ng/" target="_blank" rel="noopener noreferrer">
 				<span class="frame" use:reveal><img src={edgetime} alt="EdgeTime homepage with a 100 metres results table" width="1200" height="640" loading="lazy" /></span>
@@ -216,6 +222,7 @@
 
 	<section class="wrap pad" id="problems">
 		<h2 class="mega" use:reveal>Which of these sounds like your week?</h2>
+		<p class="sub">Our AI and software development services for businesses in Abuja, Lagos and across Nigeria. Pick your problem.</p>
 		<div class="pains">
 			<div class="list" role="group" aria-label="Problems we solve">
 				{#each solutions as s, i (s.name)}
@@ -350,7 +357,13 @@
 	h3,
 	blockquote,
 	dt {
-		font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+		font-family: 'Bricolage Grotesque', 'Display Fallback', system-ui, sans-serif;
+	}
+	/* Stands in at about the same width while the web font loads, so headlines don't jump. */
+	@font-face {
+		font-family: 'Display Fallback';
+		src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+		size-adjust: 80%;
 	}
 	.home :global(:focus-visible) {
 		outline: 3px solid #35c6e8;
@@ -374,15 +387,17 @@
 		max-width: 100%;
 		font-weight: 800;
 		font-stretch: 80%;
-		font-size: clamp(56px, 10.4vw, 148px);
+		font-size: clamp(min(56px, 15vw), 10.4vw, 148px);
 		line-height: 0.92;
 		letter-spacing: -0.02em;
 	}
 	.row {
 		display: block;
+		white-space: nowrap;
 	}
 	.row span {
 		display: inline-block;
+		transform-origin: left;
 		animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--d) * 90ms) both;
 	}
 	.art {
@@ -437,6 +452,7 @@
 
 	/* Section headings stretch open as they arrive */
 	.mega {
+		transform-origin: left;
 		margin: 0;
 		max-width: 18ch;
 		font-weight: 800;
@@ -445,16 +461,13 @@
 		line-height: 0.98;
 	}
 	.mega:global(.pre) {
-		font-stretch: 100%;
 		opacity: 0;
-		transform: translateY(40px);
+		transform: translateY(40px) scaleX(1.12);
 	}
 	.mega:global(.pre.in) {
-		font-stretch: 80%;
 		opacity: 1;
 		transform: none;
 		transition:
-			font-stretch 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
 			opacity 0.5s,
 			transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 	}
@@ -634,7 +647,6 @@
 		flex-wrap: wrap;
 		align-items: flex-start;
 		gap: 32px;
-		margin-top: 40px;
 	}
 	.list {
 		flex: 1.4 1 360px;
@@ -883,12 +895,9 @@
 	.closer em {
 		font-style: normal;
 		display: inline-block;
+		transform-origin: bottom;
 	}
-	/* "slow" draws itself out, then settles */
-	.closer h2:global(.pre) em {
-		font-stretch: 75%;
-		letter-spacing: -0.02em;
-	}
+	/* "slow" draws itself up, then settles. Transform only, so nothing around it moves. */
 	.closer h2:global(.pre.in) em {
 		animation: slow 2.4s ease-in-out 3;
 	}
@@ -896,14 +905,12 @@
 	@keyframes rise {
 		from {
 			opacity: 0;
-			transform: translateY(0.7em) rotate(4deg);
-			font-stretch: 100%;
+			transform: translateY(0.7em) rotate(4deg) scaleX(1.12);
 		}
 	}
 	@keyframes slow {
 		50% {
-			font-stretch: 100%;
-			letter-spacing: 0.08em;
+			transform: scaleY(1.25);
 			color: #f2b92c;
 		}
 	}

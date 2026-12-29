@@ -124,7 +124,7 @@
 	{#if tab === 'order'}
 		<div class="split panel">
 			<div>
-				<h2>Send a message as a customer</h2>
+				<p class="label">Send a message as a customer</p>
 				<div class="messages">
 					{#each ORDERS as o, i (o.msg)}
 						<button type="button" class="msg" aria-pressed={picked === i} onclick={() => send(i)}>{o.msg}</button>
@@ -139,7 +139,7 @@
 				</div>
 			</div>
 			<div class="pipeline">
-				<h2>What the software does</h2>
+				<p class="label">What the software does</p>
 				<ol style="--done: {step / 5}">
 					{#each orderSteps(order) as [label, value], i (i)}
 						<li class:done={step > i} class:active={step === i} class:held={!order.ok && i >= 2}>
@@ -160,7 +160,7 @@
 	{:else if tab === 'gate'}
 		<div class="split panel">
 			<div>
-				<h2>You're on the door. Scan someone.</h2>
+				<p class="label">You're on the door. Scan someone.</p>
 				<div class="messages">
 					{#each TICKETS as t (t.label)}
 						<button type="button" class="ticketButton" onclick={() => scan(t.code)}>{t.label}</button>
@@ -223,7 +223,7 @@
 		cursor: pointer;
 		color: inherit;
 	}
-	h2 {
+	.label {
 		margin: 0 0 12px;
 		font-size: 15px;
 		font-weight: 700;
