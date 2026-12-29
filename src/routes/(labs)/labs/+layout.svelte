@@ -12,8 +12,8 @@
 
 <main>
     {@render children()}
-    <!-- The Website Rater links to other tools itself; the popup would cover its address box on phones. -->
-    {#if toolSlug !== 'website-rater'}
+    <!-- These pages link to other tools themselves; the popup would cover their controls on phones. -->
+    {#if !['website-rater', 'gateway-calc'].includes(toolSlug)}
         <LeadRetargetBanner toolKey={toolSlug} />
     {/if}
 </main>
