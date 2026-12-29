@@ -7,7 +7,7 @@
   const metaDescription = ogDescription ?? excerpt;
   const canonical = `https://www.rydertech.ng/blog/${slug ?? ''}`;
   const og = { title: ogTitle ?? metaTitle, description: metaDescription, type: 'article', url: canonical, image: image ?? 'https://www.rydertech.ng/icons/og-image.png' };
-  const twitter = { card: 'summary_large_image', site: '@rydertech', title: metaTitle, description: twitterText ?? metaDescription, image: og.image };
+  const twitter = { card: 'summary_large_image', site: '@official_ryder0', title: metaTitle, description: twitterText ?? metaDescription, image: og.image };
 </script>
 
 <Seo title={metaTitle} description={metaDescription} keywords={keywords ?? ''} canonical={canonical} {og} {twitter} />

@@ -104,7 +104,7 @@
   <meta property="og:image" content="https://www.rydertech.ng/og-image.jpg" />
   <meta property="og:url" content="https://www.rydertech.ng/blog" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@rydertech" />
+  <meta name="twitter:site" content="@official_ryder0" />
   <meta name="twitter:title" content="RyderTech Blog - Insights, Case Studies & Nigeria Tech" />
   <meta name="twitter:description" content="Practical guides on web development, AI automation, LLMs and software engineering for Nigerian and African businesses." />
   <meta name="twitter:image" content="https://www.rydertech.ng/og-image.jpg" />

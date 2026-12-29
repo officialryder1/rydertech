@@ -9,7 +9,7 @@
 	const canonical = 'https://www.rydertech.ng/locations/kano-web-design';
 	const keywords = 'web design Kano, web development Kano, software company Kano, Kano web designers, e-commerce development Kano, app development Kano, SEO Kano, software agency Kano Nigeria';
 	const og = { title, description, type: 'website', url: canonical, image: 'https://www.rydertech.ng/icons/og-image.png' };
-	const twitter = { card: 'summary_large_image', site: '@rydertech', title, description, image: og.image };
+	const twitter = { card: 'summary_large_image', site: '@official_ryder0', title, description, image: og.image };
 
 	const breadcrumbs = [
 		{ name: 'Home', url: '/', current: false },
@@ -48,8 +48,8 @@
 				},
 				areaServed: 'Kano, Nigeria',
 				sameAs: [
-					'https://twitter.com/official_ryder0',
-					'https://instagram.com/rydertech.ng'
+					'https://x.com/official_ryder0',
+					'https://www.instagram.com/rydertechafrica'
 				]
 			},
 			{

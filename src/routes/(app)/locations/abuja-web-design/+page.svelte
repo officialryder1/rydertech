@@ -9,7 +9,7 @@
 	const canonical = 'https://www.rydertech.ng/locations/abuja-web-design';
 	const keywords = 'Abuja web development agency, software agency Abuja, web development agency Abuja, software development agency Abuja, Abuja web developers, Abuja software developers, custom software Abuja, web design Abuja, AI automation Abuja, mobile app development Abuja';
 	const og = { title, description, type: 'website', url: canonical, image: 'https://www.rydertech.ng/icons/og-image.png' };
-	const twitter = { card: 'summary_large_image', site: '@rydertech', title, description, image: og.image };
+	const twitter = { card: 'summary_large_image', site: '@official_ryder0', title, description, image: og.image };
 
 	const breadcrumbs = [
 		{ name: 'Home', url: '/', current: false },
@@ -47,8 +47,8 @@
         },
         areaServed: 'Abuja, Nigeria',
         sameAs: [
-          'https://twitter.com/official_ryder0',
-          'https://instagram.com/rydertech.ng'
+          'https://x.com/official_ryder0',
+          'https://www.instagram.com/rydertechafrica'
         ]
       },
       {

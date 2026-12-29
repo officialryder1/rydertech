@@ -6,6 +6,7 @@
   import { afterNavigate } from '$app/navigation';
   import { page } from '$app/stores'
   import Navbar from '$lib/components/Navbar.svelte';
+  import SiteFooter from '$lib/components/SiteFooter.svelte';
   import WhatsAppFloat from '$lib/components/WhatsAppFloat.svelte';
   import AIDemoWidget from '$lib/components/AIDemoWidget.svelte';
   import '@fontsource/montserrat';
@@ -15,10 +16,7 @@
 
 	import { 
     CircuitBoard,
-    Zap,
-    Mail,
-    Phone,
-    MapPin
+    Zap
   } from '@lucide/svelte';
 	
   injectAnalytics({ mode: dev ? 'development' : 'production' });
@@ -27,7 +25,6 @@
 	let mouseX = $state(0);
   let mouseY = $state(0);
   let lastTick = $state(0)
-	let date = new Date();
 
   // afterNavigate runs every time the route changes
   afterNavigate(() => {
@@ -166,8 +163,8 @@ function applyUpdate() {
         "availableLanguage": ["English"]
       },
       "sameAs": [
-        "https://twitter.com/official_ryder0",
-        "https://instagram.com/rydertech.ng"
+        "https://x.com/official_ryder0",
+        "https://www.instagram.com/rydertechafrica"
       ]
     })}</script>`}
 </svelte:head>
@@ -219,69 +216,7 @@ function applyUpdate() {
     {@render children()}
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-gray-900 text-white py-16 px-4">
-    <div class="container mx-auto max-w-6xl">
-      <div class="grid md:grid-cols-4 gap-8">
-        <div class="md:col-span-2">
-          <div class="flex items-center space-x-3 mb-6">
-            <img src="/logo-icon.svg" alt="RyderTech" class="w-10 h-10" width="40" height="40" />
-            <div>
-              <div class="text-2xl font-black">RYDER<span class="text-[#D4AF37]">TECH</span></div>
-              <div class="text-gray-400 text-sm">Software &amp; AI Studio</div>
-            </div>
-          </div>
-          <p class="text-gray-400 max-w-md text-lg leading-relaxed">
-            We build the platforms that run your business web, mobile, and cloud and make them intelligent with AI, from chatbot to computer vision.
-          </p>
-        </div>
-        
-        <div>
-          <h3 class="font-black text-lg mb-4">Connect</h3>
-          <div class="space-y-3 text-gray-400">
-            <div class="flex items-center hover:text-white transition-colors cursor-pointer">
-              <Mail class="w-4 h-4 mr-3" />
-              rydertech.ng@gmail.com
-            </div>
-            <div class="flex items-center hover:text-white transition-colors cursor-pointer">
-              <Phone class="w-4 h-4 mr-3" />
-              +234 903 314 7769
-            </div>
-            <div class="flex items-center hover:text-white transition-colors cursor-pointer">
-              <MapPin class="w-4 h-4 mr-3" />
-              Jabi Lake Mall, Abuja, Nigeria
-            </div>
-          </div>
-        </div>
-        
-        <div>
-          <h3 class="font-black text-lg mb-4">Explore</h3>
-          <div class="space-y-2 text-gray-400">
-            {#each ['Services', 'Labs', 'Work', 'About', 'Locations', 'Reviews', 'Blog', 'Contact'] as item}
-              <a 
-                href={item === 'Labs' ? '/labs' : item === 'Locations' ? '/locations' : item === 'Work' ? '/work' : `/${item.toLowerCase()}`}
-                class="hover:text-white transition-colors cursor-pointer block"
-              >
-                {item}
-              </a>
-            {/each}
-          </div>
-        </div>
-
-        <div>
-          <h3 class="font-black text-lg mb-4">Legal</h3>
-          <div class="space-y-2 text-gray-400">
-            <a href="/terms" class="hover:text-white transition-colors cursor-pointer block">Terms &amp; Conditions</a>
-            <a href="/privacy" class="hover:text-white transition-colors cursor-pointer block">Privacy Policy</a>
-          </div>
-        </div>
-      </div>
-      
-      <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
-        <p>&copy; {date.getFullYear()} RyderTech. Building intelligent software with web, mobile, and AI.</p>
-      </div>
-    </div>
-  </footer>
+  <SiteFooter />
 
   <!-- Global WhatsApp contact button -->
   <WhatsAppFloat />
