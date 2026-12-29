@@ -23,7 +23,7 @@
       icon: '💧',
     },
     'website-rater': {
-      name: 'AI Website Copy Analyzer',
+      name: 'AI Website Rater',
       description: 'Paste your homepage URL and get AI-powered feedback on clarity, conversion, and SEO - in seconds.',
       color: 'from-violet-500/20 to-purple-500/20',
       icon: '🤖',

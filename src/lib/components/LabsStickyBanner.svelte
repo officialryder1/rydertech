@@ -20,7 +20,7 @@
   const tools: Record<string, ToolInfo> = {
     'cost-estimator': { name: 'Cost Estimator', desc: 'Get your website build quote' },
     'revleak': { name: 'RevLeak Auditor', desc: 'See how much your slow site costs you' },
-    'website-rater': { name: 'AI Copy Analyzer', desc: 'Get AI feedback on your site' },
+    'website-rater': { name: 'AI Website Rater', desc: 'Get AI feedback on your site' },
     'ops-drain': { name: 'Ops Drain Calculator', desc: 'Calculate your automation ROI' },
     'event-access-risk': { name: 'Event Risk Scanner', desc: 'Audit your event gate risk' },
     'gateway-calc': { name: 'Payment Gateway Calculator', desc: 'Compare Nigeria gateway fees' },
