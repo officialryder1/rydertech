@@ -2,6 +2,7 @@
     import '../../app.css';
     import Navbar from '$lib/components/Navbar.svelte';
     import SiteFooter from '$lib/components/SiteFooter.svelte';
+    import { page } from '$app/stores';
     let { children } = $props()
 
 </script>
@@ -12,8 +13,8 @@
 
 <Navbar />
 
-<!-- The top space keeps the fixed menu off the first heading. -->
-<main class="pt-20">
+<!-- The top space keeps the fixed menu off the first heading; the blog index has its own dark hero. -->
+<main class={$page.url.pathname === '/blog' ? '' : 'pt-20'}>
 {@render children()}
 </main>
 

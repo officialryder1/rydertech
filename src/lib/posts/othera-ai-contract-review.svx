@@ -1,11 +1,11 @@
 ---
-title: "Odera: The AI Contract Review Tool Built for Nigerian Businesses Who Sign Without a Lawyer"
+title: "Othera: The AI Contract Review Tool Built for Nigerian Businesses Who Sign Without a Lawyer"
 date: 2026-11-22
 author: "Kenneth Victor"
-excerpt: "Most Nigerian founders and freelancers sign contracts they don't fully understand. Odera changes that - an AI that reads your contracts, flags the risky clauses in plain English, and gives you negotiation-ready recommendations. Built by RyderTech, live at odera-beta.vercel.app."
+excerpt: "Most Nigerian founders and freelancers sign contracts they don't fully understand. Othera changes that - an AI that reads your contracts, flags the risky clauses in plain English, and gives you negotiation-ready recommendations. Built by RyderTech, live at otherahq.com."
 readTime: "7 min read"
 tags: ["ai contract review", "nigerian startups", "freelancer tools", "legal tech nigeria", "contract risk", "rydertech"]
-image: "https://www.rydertech.ng/images/blog/odera-contract-review.jpg"
+image: "https://www.rydertech.ng/othera-screenshot.png"
 views: 0
 comments: 0
 schemaType: "Article"
@@ -76,7 +76,7 @@ labs_tool: "clausescan"
 
   const howItWorks = [
     { step: '01', title: 'Submit your content', desc: 'Paste contract text or upload a PDF or Word document. The more detail you provide, the better the analysis.' },
-    { step: '02', title: 'Receive critical analysis', desc: 'Odera identifies risks, hidden assumptions, missing information and contradictions, organised by severity.' },
+    { step: '02', title: 'Receive critical analysis', desc: 'Othera identifies risks, hidden assumptions, missing information and contradictions, organised by severity.' },
     { step: '03', title: 'Take informed action', desc: 'Get specific recommendations and negotiation priorities, plus clear guidance on when professional review is needed.' }
   ];
 
@@ -93,9 +93,9 @@ labs_tool: "clausescan"
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Odera: The AI Contract Review Tool Built for Nigerian Businesses Who Sign Without a Lawyer",
-  "description": "Most Nigerian founders and freelancers sign contracts they don't fully understand. Odera changes that — an AI that reads your contracts, flags the risky clauses in plain English, and gives you negotiation-ready recommendations.",
-  "image": "https://www.rydertech.ng/images/blog/odera-contract-review.jpg",
+  "headline": "Othera: The AI Contract Review Tool Built for Nigerian Businesses Who Sign Without a Lawyer",
+  "description": "Most Nigerian founders and freelancers sign contracts they don't fully understand. Othera changes that — an AI that reads your contracts, flags the risky clauses in plain English, and gives you negotiation-ready recommendations.",
+  "image": "https://www.rydertech.ng/othera-screenshot.png",
   "author": {
     "@type": "Person",
     "name": "Kenneth Victor",
@@ -113,7 +113,7 @@ labs_tool: "clausescan"
   "dateModified": "2026-11-22",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://www.rydertech.ng/blog/odera-ai-contract-review"
+    "@id": "https://www.rydertech.ng/blog/othera-ai-contract-review"
   },
   "articleSection": "AI & Legal Tech",
   "keywords": "ai contract review nigeria, contract risk analysis, freelancer tools nigeria, legal tech africa, clause analysis ai"
@@ -130,18 +130,18 @@ labs_tool: "clausescan"
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Does Odera replace a lawyer?",
+      "name": "Does Othera replace a lawyer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Odera is a pre-review tool that helps you understand your contract and prepare for negotiations. It identifies risks and gives you specific questions to ask. For high-stakes deals, always consult a qualified lawyer."
+        "text": "No. Othera is a pre-review tool that helps you understand your contract and prepare for negotiations. It identifies risks and gives you specific questions to ask. For high-stakes deals, always consult a qualified lawyer."
       }
     },
     {
       "@type": "Question",
-      "name": "What Nigerian laws and jurisdictions does Odera cover?",
+      "name": "What Nigerian laws and jurisdictions does Othera cover?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Odera currently covers 12 jurisdictions including Nigerian contract law. Jurisdiction-specific findings are cited in the report with source references."
+        "text": "Othera currently covers 12 jurisdictions including Nigerian contract law. Jurisdiction-specific findings are cited in the report with source references."
       }
     },
     {
@@ -173,7 +173,7 @@ labs_tool: "clausescan"
 
 <p>These aren't our numbers — they're from Researchscape (2026), Rocket Lawyer (2025), and SMEDAN/NBS surveys. The pattern is clear: Nigerian founders, freelancers, and SMEs are signing agreements they don't fully understand, and it's costing them.</p>
 
-<p>Enter <strong>Odera</strong> — an AI contract review tool built specifically for Nigerian businesses who sign without a lawyer. Live now at <a href="https://odera-beta.vercel.app" target="_blank" rel="noopener" class="text-primary hover:underline font-medium">odera-beta.vercel.app</a>.</p>
+<p>Enter <strong>Othera</strong> — an AI contract review tool built specifically for Nigerian businesses who sign without a lawyer. Live now at <a href="https://otherahq.com" target="_blank" rel="noopener" class="text-primary hover:underline font-medium">otherahq.com</a>.</p>
 
 </div>
 
@@ -184,7 +184,7 @@ labs_tool: "clausescan"
 
 <p class="text-gray-600 mb-4">Most agreements get signed without a second read. The clause that lets your client deduct "any amounts considered outstanding" with no notice? You missed it. The 12-month probation with termination on one week's notice? You thought it was standard. The IP assignment that hands over work you haven't been paid for? You didn't catch it.</p>
 
-<p class="text-gray-600 mb-4">Odera was built for <em>the people who sign without a lawyer</em>:</p>
+<p class="text-gray-600 mb-4">Othera was built for <em>the people who sign without a lawyer</em>:</p>
 
 <ul class="space-y-3 text-gray-600">
 <li><strong>Freelancers</strong> — Protect your payment and your work. Catch scope creep, late-payment clauses, and IP assignments that hand over work you haven't been paid for.</li>
@@ -210,7 +210,7 @@ labs_tool: "clausescan"
 </section>
 
 <section class="bg-primary text-white rounded-xl p-6 md:p-8">
-<h2 class="text-2xl font-bold mb-4">What makes Odera different</h2>
+<h2 class="text-2xl font-bold mb-4">What makes Othera different</h2>
 
 <p class="text-primary-100 text-lg mb-6"><strong>We don't agree with you. We challenge you.</strong></p>
 
@@ -257,7 +257,7 @@ labs_tool: "clausescan"
 <section>
 <h2 class="text-2xl font-bold text-gray-900 mb-6">Real output: what a report looks like</h2>
 
-<p class="text-gray-600 mb-6">Odera doesn't just give you a risk score. You get a complete report with every flagged clause, plain-English explanations, what a normal review would miss, and the order to raise them in negotiations.</p>
+<p class="text-gray-600 mb-6">Othera doesn't just give you a risk score. You get a complete report with every flagged clause, plain-English explanations, what a normal review would miss, and the order to raise them in negotiations.</p>
 
 <div class="bg-gray-50 rounded-xl p-6 border border-gray-100 mb-6">
 <h3 class="font-semibold text-gray-900 mb-3">Sample: Employment Contract, Apex Consulting Ltd</h3>
@@ -275,7 +275,7 @@ labs_tool: "clausescan"
 </div>
 
 <div class="text-center">
-<a href="https://odera-beta.vercel.app" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-xl hover:bg-primary/90 transition-colors">
+<a href="https://otherahq.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-xl hover:bg-primary/90 transition-colors">
 <ArrowRight class="w-5 h-5" />
 View the full sample report
 </a>
@@ -308,7 +308,7 @@ View the full sample report
 </li>
 {/each}
 </ul>
-<a href="https://odera-beta.vercel.app" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 {tier.highlighted ? 'bg-primary text-white hover:bg-primary/90' : 'border-2 border-primary text-primary hover:bg-primary/5'} font-semibold rounded-xl transition-colors">
+<a href="https://otherahq.com" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 {tier.highlighted ? 'bg-primary text-white hover:bg-primary/90' : 'border-2 border-primary text-primary hover:bg-primary/5'} font-semibold rounded-xl transition-colors">
 {tier.cta}
 <ArrowRight class="w-4 h-4" />
 </a>
@@ -317,7 +317,7 @@ View the full sample report
 </div>
 
 <div class="mt-8 text-center">
-<p class="text-gray-600 mb-4"><strong>Only have one contract?</strong> A single full analysis is ₦3,000 — pay once, no plan, no renewal.</p>
+<p class="text-gray-600 mb-4"><strong>Only have one contract?</strong> A single full analysis is ₦2,000 — pay once, no plan, no renewal.</p>
 <p class="text-gray-600 mb-4"><strong>Paying yearly?</strong> Pay for 10 months, get 12. Startup works out at ₦12,417/month instead of ₦14,900.</p>
 <p class="text-gray-600"><strong>Founding member discount:</strong> First 100 subscribers keep −30% on any paid plan for as long as they stay subscribed. Startup from ₦10,430/month.</p>
 </div>
@@ -328,10 +328,10 @@ View the full sample report
 
 <ul class="space-y-3 text-gray-600">
 <li>Contracts and business documents stored in a private bucket — not public. Only you and your organisation can open them.</li>
-<li>We do not sell your data, and we do not use your documents to train AI models. Submitted content is processed by Odera AI to produce the analysis you asked for.</li>
+<li>We do not sell your data, and we do not use your documents to train AI models. Submitted content is processed by Othera AI to produce the analysis you asked for.</li>
 <li>Analyses and reports kept until you delete them; removing one also removes its report, findings and share links.</li>
-<li>Closing an account and erasing everything is done on request (email oderainbox@gmail.com).</li>
-<li>Full detail — including who we share data with and your rights under the Nigerian Data Protection Act — in our <a href="https://odera-beta.vercel.app" target="_blank" rel="noopener" class="text-primary hover:underline">privacy policy</a>.</li>
+<li>Closing an account and erasing everything is done on request (email inboxothera@gmail.com).</li>
+<li>Full detail — including who we share data with and your rights under the Nigerian Data Protection Act — in our <a href="https://otherahq.com/privacy" target="_blank" rel="noopener" class="text-primary hover:underline">privacy policy</a>.</li>
 </ul>
 </section>
 
@@ -339,11 +339,11 @@ View the full sample report
 <h2 class="text-2xl font-bold mb-4">Ready to read the fine print before you sign?</h2>
 <p class="text-gray-300 text-lg mb-8 max-w-xl mx-auto">Upload your contract and get a clear, critical read in about a minute. Free to start. No card required.</p>
 <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-<a href="https://odera-beta.vercel.app" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-8 py-3 bg-primary text-white font-semibold rounded-xl hover:bg-primary/90 transition-colors">
+<a href="https://otherahq.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-8 py-3 bg-primary text-white font-semibold rounded-xl hover:bg-primary/90 transition-colors">
 <Zap class="w-5 h-5" />
 Start analyzing for free
 </a>
-<a href="https://odera-beta.vercel.app" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-8 py-3 border-2 border-white/40 text-white font-semibold rounded-xl hover:bg-white/10 transition-colors">
+<a href="https://otherahq.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-8 py-3 border-2 border-white/40 text-white font-semibold rounded-xl hover:bg-white/10 transition-colors">
 <FileText class="w-5 h-5" />
 See a sample report
 </a>
@@ -356,7 +356,7 @@ See a sample report
 <!-- Footer CTA -->
 <div class="max-w-3xl mx-auto text-center mt-16 pt-8 border-t border-gray-100">
 <p class="text-sm text-gray-500 mb-2">Sources: <a href="https://www.researchscape.com" target="_blank" rel="noopener" class="text-primary hover:underline">Researchscape 2026 SMB Survey</a> · <a href="https://www.rocketlawyer.com" target="_blank" rel="noopener" class="text-primary hover:underline">Rocket Lawyer 2025 SMB Legal Concerns Survey</a> · <a href="https://www.smedan.gov.ng" target="_blank" rel="noopener" class="text-primary hover:underline">SMEDAN/NBS MSME National Survey 2017</a></p>
-<p class="text-xs text-gray-400">Published 2026-11-22 · Kenneth Victor, Co-Founder, RyderTech · Built with SvelteKit + Supabase + Gemini AI · <a href="https://odera-beta.vercel.app" target="_blank" rel="noopener" class="text-primary hover:underline">Try Odera →</a> · <a href="https://www.rydertech.ng/work" class="text-primary hover:underline">View case study →</a></p>
+<p class="text-xs text-gray-400">Published 2026-11-22 · Kenneth Victor, Co-Founder, RyderTech · Built with SvelteKit + Supabase + Gemini AI · <a href="https://otherahq.com" target="_blank" rel="noopener" class="text-primary hover:underline">Try Othera →</a> · <a href="https://www.rydertech.ng/work" class="text-primary hover:underline">View case study →</a></p>
 </div>
 
 <style>

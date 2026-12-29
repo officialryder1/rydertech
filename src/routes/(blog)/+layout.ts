@@ -1,5 +1,5 @@
 
-import { publishedOnly } from '$lib/postPublish';
+import { publishedOnly, toDateKey } from '$lib/postPublish';
 
 /**
  * NOTE: this layout deliberately does NOT set `prerender = true`.
@@ -27,7 +27,8 @@ export async function load() {
     // Only posts whose publish date has arrived, newest first, so the index and
     // the "featured" pick agree on what "latest" means.
     const visible = publishedOnly(all).sort(
-        (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+        // A few posts say `published` instead of `date`.
+        (a, b) => toDateKey(b.date ?? b.published).localeCompare(toDateKey(a.date ?? a.published))
     );
 
     return { posts: visible };
