@@ -729,7 +729,8 @@
 		margin-right: 16px;
 		border-radius: 12px;
 		overflow: hidden;
-		background: #fff;
+		/* Shows, with the name label, until the screenshot arrives. */
+		background: #c3c9e4;
 		transition: transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1);
 	}
 	.track a:hover {
