@@ -4,6 +4,7 @@
 	// audit (signalled via localStorage flag set by the tool), this surfaces their
 	// lead tier + links to the OTHER tools so one visit becomes a full-funnel tour.
 	import { onMount } from 'svelte';
+	import { fade } from 'svelte/transition';
 	import { TIER_LABEL, type Tier } from '$lib/leadScore';
 
 	let {

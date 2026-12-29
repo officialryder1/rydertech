@@ -12,7 +12,10 @@
 
 <main>
     {@render children()}
-    <LeadRetargetBanner toolKey={toolSlug} />
+    <!-- The Website Rater links to other tools itself; the popup would cover its address box on phones. -->
+    {#if toolSlug !== 'website-rater'}
+        <LeadRetargetBanner toolKey={toolSlug} />
+    {/if}
 </main>
 
 <SiteFooter />
