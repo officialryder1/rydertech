@@ -75,7 +75,7 @@
 	const faqs = [
 		{
 			question: 'How much does a website cost for a business in Kano?',
-			answer: 'A small business website typically costs ₦250,000–₦550,000. An online store with local payment integration (Paystack, Flutterwave) usually runs ₦500,000–₦1,500,000, and custom software starts from ₦1,500,000. Use our free Website Cost Estimator for a tailored range in under two minutes.'
+			answer: 'A small business website starts at ₦500,000. An online store with local payment integration (Paystack, Flutterwave) usually runs ₦500,000–₦1,500,000, and custom software starts from ₦1,500,000. Use our free Website Cost Estimator for a tailored range in under two minutes.'
 		},
 		{
 			question: 'Are you based in Kano? Can we meet in person?',
@@ -115,7 +115,7 @@
 			<dl class="mt-4 space-y-2 text-sm">
 				<div>
 					<dt class="font-medium">Typical project</dt>
-					<dd>Small business site: ₦250,000 - ₦550,000</dd>
+					<dd>Small business site: From ₦500,000</dd>
 				</div>
 				<div>
 					<dt class="font-medium">E-commerce</dt>

@@ -74,7 +74,7 @@
 	const faqs = [
 		{
 			question: 'How much does a website cost for a business in Enugu?',
-			answer: 'A small business website typically costs ₦250,000–₦550,000. Booking platforms and online stores run ₦500,000–₦1,500,000, and custom software starts from ₦1,500,000. Use our free Website Cost Estimator for a tailored range in under two minutes.'
+			answer: 'A small business website starts at ₦500,000. Booking platforms and online stores run ₦500,000–₦1,500,000, and custom software starts from ₦1,500,000. Use our free Website Cost Estimator for a tailored range in under two minutes.'
 		},
 		{
 			question: 'Are you based in Enugu? Can we meet?',
@@ -114,7 +114,7 @@
 			<dl class="mt-4 space-y-2 text-sm">
 				<div>
 					<dt class="font-medium">Typical project</dt>
-					<dd>Small business site: &#8358;250,000 - &#8358;550,000</dd>
+					<dd>Small business site: From &#8358;500,000</dd>
 				</div>
 				<div>
 					<dt class="font-medium">E-commerce</dt>

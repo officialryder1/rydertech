@@ -361,7 +361,7 @@ For complex systems like:
 
 ## RyderTech's Transparent Pricing Approach
 
-At RyderTech, we believe in **complete transparency** with our Nigerian clients. Here's what sets us apart:
+At RyderTech, we believe in **complete transparency** with our Nigerian clients. Our business websites start at ₦500,000. Here's what sets us apart:
 
 <div class="grid md:grid-cols-2 gap-6 my-8">
   <div class="space-y-4">
