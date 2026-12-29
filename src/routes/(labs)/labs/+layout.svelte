@@ -2,6 +2,7 @@
     import '../../../app.css';
     import { page } from '$app/stores';
     import LeadRetargetBanner from '$lib/components/LeadRetargetBanner.svelte';
+    import SiteFooter from '$lib/components/SiteFooter.svelte';
 
     let { children } = $props();
 
@@ -13,3 +14,5 @@
     {@render children()}
     <LeadRetargetBanner toolKey={toolSlug} />
 </main>
+
+<SiteFooter />

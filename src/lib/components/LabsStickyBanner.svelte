@@ -53,7 +53,7 @@
 {#if hasMounted && visible && tool}
   {@const t = tool!}
   <div
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 max-w-2xl w-[90vw] max-w-4xl z-[50]"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 max-w-2xl w-[90vw] max-w-4xl z-[40]"
     transition:fade={{ duration: 300 }}
   >
     <div class="relative flex items-center justify-between gap-4 rounded-2xl border border-primary/30 bg-white/90 backdrop-blur-md shadow-2xl shadow-black/10 p-5">
@@ -92,7 +92,7 @@
   </div>
 {:else if hasMounted && visible && !tool}
   <div
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 max-w-4xl z-[50]"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 max-w-4xl z-[40]"
     transition:fade={{ duration: 300 }}
   >
     <div class="relative flex items-center justify-between gap-4 rounded-2xl border border-primary/30 bg-white/90 backdrop-blur-md shadow-2xl shadow-black/10 p-5">

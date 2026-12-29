@@ -274,6 +274,11 @@
 		cursor: pointer;
 	}
 
+	@media print {
+		footer {
+			display: none;
+		}
+	}
 	@media (prefers-reduced-motion: reduce) {
 		.chat,
 		.social a,

@@ -25,8 +25,8 @@
   
   // Position classes
   const positionClasses = {
-    'top-right': 'top-4 right-4',
-    'top-left': 'top-4 left-4',
+    'top-right': 'top-24 right-4',
+    'top-left': 'top-24 left-4',
     'bottom-right': 'bottom-4 right-4',
     'bottom-left': 'bottom-4 left-4'
   };
@@ -36,7 +36,7 @@
   <div
     role="alert"
     aria-label="RyderTech promotional banner"
-    class="fixed z-[9999] {positionClasses[position]} transition-all duration-300 ease-out"
+    class="fixed z-[40] {positionClasses[position]} transition-all duration-300 ease-out"
     class:opacity-0={isAnimating}
     class:scale-95={isAnimating}
     onmouseenter={() => isHovered = true}
