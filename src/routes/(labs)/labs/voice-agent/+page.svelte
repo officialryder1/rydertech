@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Speak with Ryder, RyderTech's AI assistant. Tap the mic and talk - it replies aloud. A free voice-enabled AI demo." />
   <meta name="twitter:image" content="https://www.rydertech.ng/og-image.jpg" />
   <link rel="canonical" href="https://www.rydertech.ng/labs/voice-agent" />
-  {@html `<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Voice Agent - Talk to Ryder","url":"https://www.rydertech.ng/labs/voice-agent","description":"Speak with Ryder, RyderTech's AI assistant. Tap the mic and talk - it replies aloud. A free voice-enabled AI demo.","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"1"},"author":{"@type":"Organization","name":"RyderTech","url":"https://www.rydertech.ng"},"publisher":{"@type":"Organization","name":"RyderTech","url":"https://www.rydertech.ng"}}</script>`}
+  {@html `<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Voice Agent - Talk to Ryder","url":"https://www.rydertech.ng/labs/voice-agent","description":"Speak with Ryder, RyderTech's AI assistant. Tap the mic and talk - it replies aloud. A free voice-enabled AI demo.","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"RyderTech","url":"https://www.rydertech.ng"},"publisher":{"@type":"Organization","name":"RyderTech","url":"https://www.rydertech.ng"}}</script>`}
 </svelte:head>
 
 <div class="min-h-screen bg-background">
@@ -35,7 +35,7 @@
         <ArrowLeft class="h-4 w-4" />
         Back to Labs
       </Button>
-      <span class="text-sm text-muted-foreground">Voice Agent</span>
+      <h1 class="text-sm font-normal text-muted-foreground">Voice Agent: talk to Ryder</h1>
     </div>
   </div>
 

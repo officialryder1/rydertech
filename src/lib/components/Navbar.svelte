@@ -6,6 +6,8 @@
   let scrolled = $state(false);
   let mobileMenuOpen = $state(false);
   let isMobile = $state(false);
+  // The homepage opens on a dark hero, so the bar is light-on-dark until you scroll.
+  let onDark = $derived($page.url.pathname === '/' && !scrolled);
 
   const navItems = [
         { name: 'Services', href: '/services' },
@@ -59,8 +61,8 @@
     <div class="flex items-center justify-between">
       <!-- Logo -->
      <a href="/" class="flex items-center space-x-3 group cursor-pointer">
-       <img src="/logo-icon.svg" alt="RyderTech" class="w-9 h-9 md:w-10 md:h-10 transition-transform duration-300 group-hover:scale-105" width="40" height="40" />
-       <span class="text-2xl font-black bg-linear-to-r from-[#1E3A8A] to-[#1E3A8A] bg-clip-text text-transparent">RYDER<span class="text-[#D4AF37]">TECH</span></span>
+       <img src="/logo-icon.svg" alt="RyderTech" class="w-9 h-9 md:w-10 md:h-10 rounded-lg transition-transform duration-300 group-hover:scale-105 {onDark ? 'bg-white p-1' : ''}" width="40" height="40" />
+       <span class="text-2xl font-black {onDark ? 'text-white' : 'text-[#1E3A8A]'}">RYDER<span class="text-[#D4AF37]">TECH</span></span>
      </a>
 
       <!-- Desktop Navigation -->
@@ -68,7 +70,7 @@
         {#each navItems as item}
           <a
             href={item.href}
-            class="text-gray-700 font-medium hover:text-primary transition-colors duration-200 relative group"
+            class="{onDark ? 'text-white' : 'text-gray-700 hover:text-primary'} font-medium transition-colors duration-200 relative group"
           >
             {item.name}
             <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-linear-to-r from-primary to-[var(--secondary)] group-hover:w-full transition-all duration-300"></span>

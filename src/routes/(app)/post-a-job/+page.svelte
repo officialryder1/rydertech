@@ -42,6 +42,10 @@
   }
 </script>
 
+<svelte:head>
+  <meta name="description" content="Post a developer job on the RyderTech job board and reach software talent in Nigeria and remote." />
+</svelte:head>
+
 <div class="min-h-screen bg-gradient-to-br from-gray-50 to-white pt-32 pb-20">
   <div class="container mx-auto max-w-4xl px-4">
     <!-- Back Button -->
