@@ -209,12 +209,12 @@
 					<ul>
 						<li><a href="/blog/veripasshub-event-gate-costs-case-study"><strong>VeripassHub</strong>, QR tickets and gate check-in</a></li>
 						<li><a href="/labs"><strong>RyderTech Labs</strong>, free AI tools for founders</a></li>
-						<li><a href="https://odera-beta.vercel.app" target="_blank" rel="noopener noreferrer"><strong>Odera</strong>, contract and business risk checks</a></li>
+						<li><a href="https://otherahq.com" target="_blank" rel="noopener noreferrer"><strong>Othera</strong>, contract and business risk checks</a></li>
 					</ul>
 					<a class="more" href="/work">See everything we've built</a>
 				</div>
-				<a class="odera" href="https://odera-beta.vercel.app" target="_blank" rel="noopener noreferrer">
-					<span class="frame" use:reveal><img src="/odera-screenshot.png" alt="Odera homepage" width="1262" height="4069" loading="lazy" /></span>
+				<a class="othera" href="https://otherahq.com" target="_blank" rel="noopener noreferrer">
+					<span class="frame" use:reveal><img src="/othera-screenshot.png" alt="Othera homepage" width="1262" height="4069" loading="lazy" /></span>
 				</a>
 			</div>
 		</div>
@@ -504,7 +504,7 @@
 		object-position: top;
 	}
 	.shot:hover img,
-	.odera:hover img {
+	.othera:hover img {
 		transform: scale(1.04);
 	}
 	/* A cover slides off each screenshot. Clipping the image itself would hide it from the observer. */
@@ -519,7 +519,7 @@
 		background: #12206b;
 		transform-origin: right;
 	}
-	.odera .frame:global(.pre)::after {
+	.othera .frame:global(.pre)::after {
 		background: #3142a0;
 	}
 	.frame:global(.pre.in)::after {
@@ -624,11 +624,11 @@
 	.own li a:hover {
 		transform: translateX(8px);
 	}
-	.odera {
+	.othera {
 		flex: 1 1 340px;
 		min-width: 0;
 	}
-	.odera img {
+	.othera img {
 		aspect-ratio: 15 / 8;
 		object-fit: cover;
 		object-position: top;

@@ -5,6 +5,7 @@
   "outputDirectory": "build",
   "framework": "sveltekit",
   "redirects": [
+    { "source": "/blog/odera-ai-contract-review", "destination": "/blog/othera-ai-contract-review", "permanent": true },
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "rydertech.ng" }],
