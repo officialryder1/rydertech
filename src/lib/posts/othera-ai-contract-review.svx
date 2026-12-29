@@ -32,7 +32,7 @@ labs_tool: "clausescan"
       price: '₦0',
       period: '/month',
       description: 'See a real risk report before you pay',
-      features: ['3 analyses/month', 'Paste text', 'Risk level + top 3 findings', 'Clause highlighting', 'Suggested safer wording', 'PDF export', '1 seat'],
+      features: ['3 analyses/month', 'Paste text or upload PDF & DOCX', 'Risk level + top 3 findings', '1 seat'],
       cta: 'Start free',
       highlighted: false
     },
@@ -149,7 +149,7 @@ labs_tool: "clausescan"
       "name": "Can I upload PDF and Word documents?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Paid plans support PDF and DOCX uploads with clause highlighting directly in your document. Free plan accepts pasted text only."
+        "text": "Yes. Every plan, including Free, accepts PDF and DOCX uploads. Free shows the risk level and top 3 findings. Paid plans add the full report, clause highlighting, suggested rewrites and PDF export."
       }
     },
     {
@@ -285,7 +285,7 @@ View the full sample report
 <section>
 <h2 class="text-2xl font-bold text-gray-900 mb-6">Pricing: start free, upgrade when stakes are higher</h2>
 
-<p class="text-gray-600 mb-6">Prices in Nigerian Naira, billed monthly. Every paid plan uploads your PDF or DOCX and returns the full report. Tiers differ by volume and team size.</p>
+<p class="text-gray-600 mb-6">Prices in Nigerian Naira, billed monthly. Every plan accepts PDF and DOCX uploads, and paid plans return the full report. Tiers differ by volume and team size.</p>
 
 <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
 {#each pricingTiers as tier}
