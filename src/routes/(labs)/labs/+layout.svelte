@@ -13,7 +13,7 @@
 <main>
     {@render children()}
     <!-- These pages link to other tools themselves; the popup would cover their controls on phones. -->
-    {#if !['website-rater', 'gateway-calc', 'cost-estimator', 'revleak', 'automation-readiness', 'ops-drain', 'visibility', 'agentic-workflow-cost', 'aeo-readiness', 'property-chatbot', 'voice-agent', 'clausescan', 'content-repurposer', 'agent-templates'].includes(toolSlug)}
+    {#if !['website-rater', 'gateway-calc', 'cost-estimator', 'revleak', 'automation-readiness', 'ops-drain', 'visibility', 'agentic-workflow-cost', 'aeo-readiness', 'property-chatbot', 'voice-agent', 'clausescan', 'content-repurposer', 'agent-templates', 'event-access-risk', 'headline-studio'].includes(toolSlug)}
         <LeadRetargetBanner toolKey={toolSlug} />
     {/if}
 </main>

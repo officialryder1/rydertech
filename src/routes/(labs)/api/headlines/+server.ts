@@ -3,10 +3,12 @@ import type { RequestHandler } from './$types';
 import { generateHeadlines } from '$lib/headlineStudio.server';
 import type { HeadlineConfig } from '$lib/headlineStudio';
 import { z } from 'zod';
+import { take } from '$lib/server/usageLimit';
+import { LIMIT_MESSAGES } from '$lib/usageLimit';
 
 const schema = z.object({
-	topic: z.string().min(3, 'Topic must be at least 3 characters'),
-	industry: z.string().optional(),
+	topic: z.string().min(3).max(200),
+	industry: z.string().max(100).optional(),
 	styles: z.array(z.enum([
 		'curiosity', 'how-to', 'question', 'listicle', 'breaking',
 		'command', 'problem-agitate', 'benefit-driven', 'social-proof', 'fear-scarcity'
@@ -14,16 +16,25 @@ const schema = z.object({
 	count: z.number().min(1).max(20).default(8)
 });
 
-export const POST: RequestHandler = async ({ request }) => {
-	try {
-		const body = await request.json();
-		const parsed = schema.parse(body);
+export const POST: RequestHandler = async ({ request, getClientAddress }) => {
+	const parsed = schema.safeParse(await request.json().catch(() => null));
+	if (!parsed.success) {
+		return json(
+			{ success: false, error: 'Give a topic of 3 to 200 characters and pick at least one style.' },
+			{ status: 400 }
+		);
+	}
+	const verdict = await take('headlines', getClientAddress());
+	if (verdict !== 'ok') {
+		return json({ success: false, error: LIMIT_MESSAGES[verdict] }, { status: 429 });
+	}
 
+	try {
 		const input: HeadlineConfig = {
-			topic: parsed.topic,
-			industry: parsed.industry || 'general business',
-			styles: parsed.styles,
-			count: parsed.count
+			topic: parsed.data.topic,
+			industry: parsed.data.industry || 'general business',
+			styles: parsed.data.styles,
+			count: parsed.data.count
 		};
 
 		const result = await generateHeadlines(input);
@@ -31,7 +42,7 @@ export const POST: RequestHandler = async ({ request }) => {
 	} catch (error) {
 		console.error('Headline generation error:', error);
 		return json(
-			{ success: false, error: error instanceof Error ? error.message : 'Unknown error' },
+			{ success: false, error: 'Could not write your headlines. Please try again.' },
 			{ status: 500 }
 		);
 	}

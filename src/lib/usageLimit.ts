@@ -6,11 +6,16 @@ export type Limits = { short: number; day: number; total: number }; // per visit
 export type Verdict = 'ok' | 'short' | 'day' | 'total';
 
 export const LIMITS = {
+	headlines: { short: 5, day: 15, total: 200 },
 	chat: { short: 20, day: 60, total: 600 },
 	scan: { short: 5, day: 15, total: 200 },
 	repurpose: { short: 5, day: 15, total: 200 },
 	payStart: { short: 5, day: 20, total: 300 },
 	report: { short: 15, day: 40, total: 1000 },
+	// lead forms: per visitor only matters; the high total never blocks real leads
+	email: { short: 5, day: 20, total: 100_000 },
+	// welcome emails a day, all visitors together: the most a spammer can send to strangers
+	welcome: { short: 100, day: 100, total: 100 },
 	// per payment reference: how often one payment may produce a report
 	paidReference: { short: 5, day: 5, total: 100_000 }
 } satisfies Record<string, Limits>;

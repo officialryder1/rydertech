@@ -4,19 +4,22 @@ import { z } from 'zod';
 import { env } from '$env/dynamic/private';
 import { createSupabaseAdminClient } from '$lib/supabase/server';
 import { escapeHtml } from '$lib/escapeHtml';
+import { exactPattern } from '$lib/emailPattern';
+import { take } from '$lib/server/usageLimit';
+import { LIMIT_MESSAGES } from '$lib/usageLimit';
 
 const schema = z.object({
-	from_name: z.string().min(1),
-	from_email: z.string().email(),
-	company: z.string().optional(),
-	budget: z.string().optional(),
-	timeline: z.string().optional(),
-	message: z.string().min(1),
-	lead_type: z.string().optional(),
+	from_name: z.string().min(1).max(200),
+	from_email: z.string().email().max(254),
+	company: z.string().max(200).optional(),
+	budget: z.string().max(200).optional(),
+	timeline: z.string().max(200).optional(),
+	message: z.string().min(1).max(20_000),
+	lead_type: z.string().max(100).optional(),
 	lead_score: z.number().optional(),
-	lead_tier: z.string().optional(),
-	lead_source: z.string().optional(),
-	lead_tags: z.array(z.string()).optional()
+	lead_tier: z.string().max(100).optional(),
+	lead_source: z.string().max(500).optional(),
+	lead_tags: z.array(z.string().max(100)).max(20).optional()
 });
 
 function getResend() {
@@ -111,10 +114,14 @@ function buildSupabaseRow(data: z.infer<typeof schema>, table: string) {
 	};
 }
 
-export async function POST({ request }) {
+export async function POST({ request, getClientAddress }) {
+	const parsed = schema.safeParse(await request.json().catch(() => null));
+	if (!parsed.success) return json({ error: 'Check your details and try again.' }, { status: 400 });
+	const data = parsed.data;
+
 	try {
-		const body = await request.json();
-		const data = schema.parse(body);
+		const verdict = await take('email', getClientAddress());
+		if (verdict !== 'ok') return json({ error: LIMIT_MESSAGES[verdict] }, { status: 429 });
 
 		// Save first, so the lead survives an email failure.
 		const table = pickSupabaseTable(data.lead_type);
@@ -122,13 +129,19 @@ export async function POST({ request }) {
 		const tables =
 			data.lead_type === 'lead_magnet_cost_estimator' ? [table, 'contact_submissions'] : [table];
 		let saved = false;
-		let dbError: { table: string; message: string } | null = null;
+		// True only when we know the address was not on the list and is now.
+		let newSubscriber = false;
 		// Phone-only leads arrive with a shared placeholder address: never list or email it.
 		const placeholder = data.from_email === 'no-email@lead.com';
 		for (const t of placeholder ? [] : tables) {
 			try {
 				const admin = createSupabaseAdminClient();
 				const row = buildSupabaseRow(data, t);
+				let unlisted = false;
+				if (t === 'newsletter_subscriptions') {
+					const found = await admin.from(t).select('email').ilike('email', exactPattern(data.from_email)).limit(1);
+					unlisted = !found.error && found.data?.length === 0;
+				}
 				let { error } = await admin.from(t).insert([row]);
 				// PGRST204: a column is missing. Keep the lead even if the tags cannot be stored.
 				if (error?.code === 'PGRST204' && 'lead_tags' in row) {
@@ -136,14 +149,13 @@ export async function POST({ request }) {
 					({ error } = await admin.from(t).insert([untagged]));
 				}
 				// 23505: this email is already on the list.
-				if (!error || (error.code === '23505' && t === 'newsletter_subscriptions')) saved = true;
-				else {
-					console.error('Supabase admin insert failed:', t, error);
-					dbError = { table: t, message: error.message };
-				}
+				if (!error) {
+					saved = true;
+					if (unlisted) newSubscriber = true;
+				} else if (error.code === '23505' && t === 'newsletter_subscriptions') saved = true;
+				else console.error('Supabase admin insert failed:', t, error);
 			} catch (dbErr) {
 				console.error('Supabase admin client error:', dbErr);
-				dbError = { table: t, message: dbErr instanceof Error ? dbErr.message : String(dbErr) };
 			}
 		}
 
@@ -186,7 +198,7 @@ export async function POST({ request }) {
 
 		// New newsletter subscribers get an instant welcome email (best-effort:
 		// a welcome failure must never fail the lead itself).
-		if (table === 'newsletter_subscriptions' && resend && !placeholder) {
+		if (newSubscriber && resend && (await take('welcome', 'all')) === 'ok') {
 			try {
 				const { error } = await resend.emails.send({
 					from: 'Victor at RyderTech <onboarding@rydertech.ng>',
@@ -201,12 +213,9 @@ export async function POST({ request }) {
 			}
 		}
 
-		return json({ success: true, emailed, dbError });
+		return json({ success: true, emailed });
 	} catch (error) {
 		console.error('Email API error:', error);
-		return json(
-			{ error: error instanceof Error ? error.message : 'Failed to send' },
-			{ status: 500 }
-		);
+		return json({ error: 'Could not send your details' }, { status: 500 });
 	}
 }
