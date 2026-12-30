@@ -13,7 +13,7 @@
 <main>
     {@render children()}
     <!-- These pages link to other tools themselves; the popup would cover their controls on phones. -->
-    {#if !['website-rater', 'gateway-calc'].includes(toolSlug)}
+    {#if !['website-rater', 'gateway-calc', 'cost-estimator', 'revleak'].includes(toolSlug)}
         <LeadRetargetBanner toolKey={toolSlug} />
     {/if}
 </main>

@@ -36,6 +36,8 @@ export interface EngineResult {
 	enhancements: string[];
 }
 
+/** Naira per dollar, used to rank USD leaks against the naira thresholds. */
+export const USD_NGN = 1500;
 const OPTIMAL_LOAD_S = 2; // Google's "good" threshold for LCP-ish full load
 const DECAY_PER_SEC = 0.09; // ~9% of conversions lost per second over optimal (capped)
 const MAX_LOST = 0.7; // never attribute more than 70% of conversion to speed
@@ -69,11 +71,12 @@ export function computeRevLeak(input: EngineInput): EngineResult {
 	const annualLeak = round(monthlyLeak * 12);
 	const recoverableAnnual = annualLeak;
 
-	// Severity tiers on annual leak size (currency-agnostic thresholds scaled).
+	// Severity tiers on annual leak size, in naira.
+	const annualLeakNGN = input.currency === 'USD' ? annualLeak * USD_NGN : annualLeak;
 	let severity: EngineResult['severity'] = 'low';
-	if (annualLeak >= 20_000_000 || lostConversionPct >= 40) severity = 'critical';
-	else if (annualLeak >= 4_000_000 || lostConversionPct >= 22) severity = 'high';
-	else if (annualLeak >= 600_000 || lostConversionPct >= 10) severity = 'moderate';
+	if (annualLeakNGN >= 20_000_000 || lostConversionPct >= 40) severity = 'critical';
+	else if (annualLeakNGN >= 4_000_000 || lostConversionPct >= 22) severity = 'high';
+	else if (annualLeakNGN >= 600_000 || lostConversionPct >= 10) severity = 'moderate';
 
 	const verdict =
 		severity === 'critical'

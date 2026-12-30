@@ -3,6 +3,7 @@ import { Resend } from 'resend';
 import { z } from 'zod';
 import { env } from '$env/dynamic/private';
 import { createSupabaseAdminClient } from '$lib/supabase/server';
+import { escapeHtml } from '$lib/escapeHtml';
 
 const schema = z.object({
 	from_name: z.string().min(1),
@@ -113,62 +114,85 @@ export async function POST({ request }) {
 		const body = await request.json();
 		const data = schema.parse(body);
 
+		// Save first, so the lead survives an email failure.
+		const table = pickSupabaseTable(data.lead_type);
+		// The newsletter table has no columns for project details, so these go to both.
+		const tables =
+			data.lead_type === 'lead_magnet_cost_estimator' ? [table, 'contact_submissions'] : [table];
+		let saved = false;
+		let dbError: { table: string; message: string } | null = null;
+		for (const t of tables) {
+			try {
+				const { error } = await createSupabaseAdminClient()
+					.from(t)
+					.insert([buildSupabaseRow(data, t)]);
+				// 23505: this email is already on the list.
+				if (!error || (error.code === '23505' && t === 'newsletter_subscriptions')) saved = true;
+				else {
+					console.error('Supabase admin insert failed:', t, error);
+					dbError = { table: t, message: error.message };
+				}
+			} catch (dbErr) {
+				console.error('Supabase admin client error:', dbErr);
+				dbError = { table: t, message: dbErr instanceof Error ? dbErr.message : String(dbErr) };
+			}
+		}
+
+		const e = (v: string | number | undefined) => escapeHtml(String(v ?? '-') || '-');
 		const html = `
-      <h2>New Lead: ${data.lead_type || 'Contact Form'}</h2>
-      <p><strong>Name:</strong> ${data.from_name}</p>
-      <p><strong>Email:</strong> ${data.from_email}</p>
-      <p><strong>Company:</strong> ${data.company || '-'}</p>
-      <p><strong>Budget:</strong> ${data.budget || '-'}</p>
-      <p><strong>Timeline:</strong> ${data.timeline || '-'}</p>
-      <p><strong>Lead Score:</strong> ${data.lead_score ?? '-'} (${data.lead_tier || '-'})</p>
-      <p><strong>Source:</strong> ${data.lead_source || '-'}</p>
+      <h2>New Lead: ${e(data.lead_type || 'Contact Form')}</h2>
+      <p><strong>Name:</strong> ${e(data.from_name)}</p>
+      <p><strong>Email:</strong> ${e(data.from_email)}</p>
+      <p><strong>Company:</strong> ${e(data.company)}</p>
+      <p><strong>Budget:</strong> ${e(data.budget)}</p>
+      <p><strong>Timeline:</strong> ${e(data.timeline)}</p>
+      <p><strong>Lead Score:</strong> ${e(data.lead_score)} (${e(data.lead_tier)})</p>
+      <p><strong>Source:</strong> ${e(data.lead_source)}</p>
       <hr />
       <p><strong>Message:</strong></p>
-      <pre>${data.message}</pre>
+      <pre>${e(data.message)}</pre>
     `;
 
-		const resend = getResend();
-		await resend.emails.send({
-			from: 'RyderTech Leads <onboarding@rydertech.ng>',
-			to: 'rydertech.ng@gmail.com',
-			subject: `New ${data.lead_type?.replace('lead_magnet_', '').replace('_', ' ') || 'Contact'} Lead: ${data.from_name}`,
-			html,
-			replyTo: data.from_email
-		});
-
-		// Server-side Supabase write (service role, bypasses RLS) - guaranteed audit trail
-		const table = pickSupabaseTable(data.lead_type);
-		let dbError: { table: string; message: string } | null = null;
+		// Resend reports failures in `error` rather than throwing.
+		let emailed = false;
+		let resend: Resend | null = null;
 		try {
-			const admin = createSupabaseAdminClient();
-			const row = buildSupabaseRow(data, table);
-			const { error } = await admin.from(table).insert([row]);
-			if (error) {
-				console.error('Supabase admin insert failed:', error);
-				dbError = { table, message: error.message };
-			}
-		} catch (dbErr) {
-			console.error('Supabase admin client error:', dbErr);
-			dbError = { table: 'unknown', message: dbErr instanceof Error ? dbErr.message : String(dbErr) };
+			resend = getResend();
+			const { error } = await resend.emails.send({
+				from: 'RyderTech Leads <onboarding@rydertech.ng>',
+				to: 'rydertech.ng@gmail.com',
+				subject: `New ${data.lead_type?.replace('lead_magnet_', '').replace('_', ' ') || 'Contact'} Lead: ${data.from_name}`,
+				html,
+				replyTo: data.from_email
+			});
+			if (error) console.error('Lead email failed:', error);
+			else emailed = true;
+		} catch (mailErr) {
+			console.error('Lead email failed:', mailErr);
+		}
+
+		if (!saved && !emailed) {
+			return json({ error: 'Could not send your details' }, { status: 502 });
 		}
 
 		// New newsletter subscribers get an instant welcome email (best-effort:
 		// a welcome failure must never fail the lead itself).
-		if (table === 'newsletter_subscriptions') {
+		if (table === 'newsletter_subscriptions' && resend) {
 			try {
-				await resend.emails.send({
+				const { error } = await resend.emails.send({
 					from: 'Victor at RyderTech <onboarding@rydertech.ng>',
 					to: data.from_email,
 					replyTo: 'rydertech.ng@gmail.com',
 					subject: "You're in — here's what to expect from RyderTech",
 					html: buildWelcomeHtml()
 				});
+				if (error) console.error('Welcome email failed:', error);
 			} catch (welcomeErr) {
 				console.error('Welcome email failed:', welcomeErr);
 			}
 		}
 
-		return json({ success: true, dbError });
+		return json({ success: true, emailed, dbError });
 	} catch (error) {
 		console.error('Email API error:', error);
 		return json(

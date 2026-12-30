@@ -35,11 +35,11 @@
   questions={[
     {
       question: 'How accurate is the website cost estimator?',
-      answer: 'Our estimator provides a realistic range based on 50+ projects completed in Nigeria. While not a final quote, it gives you a solid starting point for budgeting your website development.'
+      answer: 'Our estimator gives a realistic range for budgeting. While not a final quote, it gives you a solid starting point for budgeting your website development.'
     },
     {
       question: 'Can I get an estimate in Nigerian Naira (NGN)?',
-      answer: 'Yes! Our tool supports both USD and NGN. We use real-time exchange rates to provide accurate NGN estimates for Nigerian businesses.'
+      answer: 'Yes! Our tool supports both USD and NGN. NGN figures use a fixed exchange rate, which is shown with your estimate.'
     },
     {
       question: 'How long does it take to get a website estimate?',
