@@ -372,7 +372,10 @@ export class InternalNurtureAutomation {
 		}
 
 		// Combine and deduplicate by email
-		const allLeads = [...(contactLeads || []), ...(newsletterLeads || [])];
+		const allLeads = [
+			...(contactLeads || []).filter((l) => l.lead_source !== '/labs/cost-estimator'),
+			...(newsletterLeads || [])
+		];
 		const seen = new Set<string>();
 		const uniqueLeads = allLeads.filter(lead => {
 			const email = lead.from_email || lead.email || lead.source_email;

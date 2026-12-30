@@ -39,6 +39,7 @@ export async function POST({ locals }) {
 
     if (!contactError && contactLeads) {
       for (const lead of contactLeads) {
+        if (lead.lead_source === '/labs/cost-estimator') continue;
         const email = lead.from_email || lead.email;
         if (!email) continue;
 

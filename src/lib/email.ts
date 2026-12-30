@@ -21,7 +21,11 @@ async function tryResend(params: LeadEmailParams): Promise<boolean> {
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(params)
 		});
-		return res.ok;
+		if (!res.ok) return false;
+		const body = await res.json().catch(() => ({}));
+		// Saved but not emailed: still try to notify through the fallback.
+		if (body.emailed === false) await tryEmailJS(params);
+		return true;
 	} catch {
 		return false;
 	}
