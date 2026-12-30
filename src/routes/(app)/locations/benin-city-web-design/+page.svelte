@@ -5,7 +5,7 @@
 	import FAQSchema from '$lib/components/seo/FAQSchema.svelte';
 
 	const title = 'Web Design & Software Development in Benin City - RyderTech';
-	const description = 'RyderTech builds fast, conversion-focused websites, booking platforms, and custom software for businesses in Benin City, Edo State. Free estimates from an experienced Nigerian software agency.';
+	const description = 'Websites, booking platforms and custom software for businesses in Benin City. Free estimates from a Nigerian software agency.';
 	const canonical = 'https://www.rydertech.ng/locations/benin-city-web-design';
 	const keywords = 'web design Benin City, web development Benin City, software company Benin City, Benin web designers, app development Edo State, SEO Benin City, software agency Benin City Nigeria';
 	const og = { title, description, type: 'website', url: canonical, image: 'https://www.rydertech.ng/icons/og-image.png' };

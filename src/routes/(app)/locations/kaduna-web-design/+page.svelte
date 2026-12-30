@@ -5,7 +5,7 @@
 	import FAQSchema from '$lib/components/seo/FAQSchema.svelte';
 
 	const title = 'Web Design & Software Development in Kaduna - RyderTech';
-	const description = 'RyderTech builds fast, conversion-focused websites, portals, and custom software for businesses and organisations in Kaduna, Kaduna State. Free estimates from an experienced Nigerian software agency.';
+	const description = 'Websites, portals and custom software for businesses and organisations in Kaduna. Free estimates from a Nigerian software agency.';
 	const canonical = 'https://www.rydertech.ng/locations/kaduna-web-design';
 	const keywords = 'web design Kaduna, web development Kaduna, software company Kaduna, Kaduna web designers, app development Kaduna, SEO Kaduna, software agency Kaduna Nigeria';
 	const og = { title, description, type: 'website', url: canonical, image: 'https://www.rydertech.ng/icons/og-image.png' };

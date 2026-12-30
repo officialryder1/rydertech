@@ -164,7 +164,8 @@ function applyUpdate() {
       },
       "sameAs": [
         "https://x.com/official_ryder0",
-        "https://www.instagram.com/rydertechafrica"
+        "https://www.instagram.com/rydertechafrica",
+        "https://www.linkedin.com/in/victor-kenneth-789976435"
       ]
     })}</script>`}
 </svelte:head>

@@ -251,6 +251,13 @@
 </script>
 
 <svelte:head>
+	{@html `<script type="application/ld+json">${JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		name: 'RyderTech Labs',
+		description: 'Free tools from RyderTech for founders and businesses.',
+		url: 'https://www.rydertech.ng/labs'
+	})}</script>`}
 	<title>RyderTech Labs - Free AI Tools for Founders</title>
 	<link rel="canonical" href="https://www.rydertech.ng/labs" />
 	<meta

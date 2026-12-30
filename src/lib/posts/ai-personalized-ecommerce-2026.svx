@@ -1,4 +1,5 @@
 ---
+seoTitle: "AI Personalization for Small E-Commerce Businesses"
 title: "The Future of Digital Transformation: How AI-Powered Personalization is Changing E-Commerce for Small Businesses in 2026"
 description: "Discover how AI-powered personalization is revolutionizing e-commerce for small businesses in 2026. Learn how to leverage digital transformation to drive growth."
 date: 2026-07-29

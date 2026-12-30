@@ -151,9 +151,9 @@
 
 <SEOMeta
 	data={{
-		title: 'RevLeak Auditor - How Much Revenue Your Slow Site Is Losing | RyderTech',
+		title: 'RevLeak: What a Slow Website Costs You | RyderTech',
 		description:
-			'Calculate the revenue your slow website leaks every month from lost conversions. Free diagnostic from RyderTech - enter your traffic, conversion, and load time to see the cost.',
+			'Enter your traffic, conversion rate and load time to estimate what a slow website costs you each month. Free tool from RyderTech.',
 		canonical: 'https://www.rydertech.ng/labs/revleak'
 	}}
 />

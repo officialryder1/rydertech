@@ -1,4 +1,5 @@
 ---
+seoTitle: "How to Build an E-commerce Website in Nigeria"
 title: "How to Build a Successful E-commerce Website in Nigeria: Complete Guide"
 description: "Step-by-step guide to creating an e-commerce website for the Nigerian market. Learn about payment gateways, delivery logistics, and Nigerian consumer behavior."
 date: "2026-01-23"

@@ -1,4 +1,5 @@
 ---
+seoTitle: "Computer Vision for Nigerian Businesses: Uses, Costs"
 title: "Computer Vision for Nigerian Businesses: Use Cases, Pricing & What to Build in 2026"
 description: "How computer vision helps Nigerian businesses with retail analytics, quality control, OCR, and face recognition - with real local use cases and honest pricing."
 date: 2026-08-21

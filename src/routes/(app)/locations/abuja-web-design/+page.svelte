@@ -6,7 +6,7 @@
 	import FAQSchema from '$lib/components/seo/FAQSchema.svelte';
 
 	const title = 'Abuja Web Development & Software Agency - RyderTech';
-	const description = 'RyderTech is a leading Abuja web development agency and software agency. We build fast, conversion-focused websites, web apps, and AI automation for businesses in Abuja, Nigeria.';
+	const description = 'Fast websites, web apps and AI automation for businesses in Abuja, from a web development and software agency based in the city.';
 	const canonical = 'https://www.rydertech.ng/locations/abuja-web-design';
 	const keywords = 'Abuja web development agency, software agency Abuja, web development agency Abuja, software development agency Abuja, Abuja web developers, Abuja software developers, custom software Abuja, web design Abuja, AI automation Abuja, mobile app development Abuja';
 	const og = { title, description, type: 'website', url: canonical, image: 'https://www.rydertech.ng/icons/og-image.png' };

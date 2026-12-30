@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { topics, topicOf, related } from '$lib/blog/topics';
 	import { labsTool } from '$lib/blog/tools';
+	import { snippet } from '$lib/seo';
 	import { toDateKey } from '$lib/postPublish';
 	import '$lib/styles/brand.css';
 
@@ -12,6 +13,7 @@
 	const Body = $derived(data.post.default);
 
 	const topic = $derived(topics.find((t) => t.id === topicOf(meta.category))!);
+	const seoTitle = $derived(meta.seoTitle || meta.title);
 	const summary = $derived(meta.excerpt || meta.description || '');
 	const author = $derived(meta.author || 'RyderTech');
 	const day = $derived(toDateKey(meta.date ?? meta.published));
@@ -105,17 +107,18 @@
 </script>
 
 <svelte:head>
-	<title>{meta.title} | RyderTech</title>
-	<meta name="description" content={summary} />
+	<!-- Long headlines drop the brand so search results show more of them. -->
+	<title>{seoTitle.length > 53 ? seoTitle : `${seoTitle} | RyderTech`}</title>
+	<meta name="description" content={snippet(summary)} />
 	<link rel="canonical" href={url} />
 	<meta property="og:type" content="article" />
 	<meta property="og:title" content={meta.title} />
-	<meta property="og:description" content={summary} />
+	<meta property="og:description" content={snippet(summary)} />
 	<meta property="og:url" content={url} />
 	<meta property="og:image" content={shareImage} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={meta.title} />
-	<meta name="twitter:description" content={summary} />
+	<meta name="twitter:description" content={snippet(summary)} />
 	<meta name="twitter:image" content={shareImage} />
 	<meta
 		name="robots"

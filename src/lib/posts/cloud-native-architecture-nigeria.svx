@@ -1,4 +1,5 @@
 ---
+seoTitle: "Cloud-Native Architecture for Nigerian Startups"
 title: "The Importance of Cloud-Native Architecture for Nigerian Startups in 2026"
 description: "Why Nigerian startups should adopt cloud-native architecture to build high-performance products."
 date: 2026-07-31

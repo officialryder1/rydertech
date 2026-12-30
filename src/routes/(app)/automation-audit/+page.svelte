@@ -138,9 +138,9 @@
 
 <SEOMeta
 	data={{
-		title: 'Automation Audit - How Much Is Manual Work Costing You Every Month? | RyderTech',
+		title: 'Automation Audit: What Manual Work Costs You | RyderTech',
 		description:
-			'Find out what your manual ops drag costs - and whether automation pays for itself inside 12 months. Calculate your ops drain in naira, see your payback period, and book a free automation audit call.',
+			'See what manual work costs your business in naira, how fast automation could pay for itself, and book a free automation audit call.',
 		canonical: 'https://www.rydertech.ng/automation-audit',
 		keywords: [
 			'automation audit',

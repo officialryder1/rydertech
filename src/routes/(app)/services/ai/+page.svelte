@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Faq from '$lib/components/Faq.svelte';
   import LeadMagnetDownload from '$lib/components/LeadMagnetDownload.svelte';
   import { reveal } from '$lib/home/motion';
   import '$lib/styles/brand.css';
@@ -44,9 +45,11 @@
 </script>
 
 <svelte:head>
-  <title>AI & ML Services | RyderTech - Intelligent Software for Nigerian Businesses</title>
+	<meta property="og:image" content="https://www.rydertech.ng/og-image.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
+  <title>AI &amp; ML Services for Nigerian Businesses | RyderTech</title>
   <link rel="canonical" href="https://www.rydertech.ng/services/ai" />
-  <meta name="description" content="RyderTech builds AI & ML solutions: LLM chatbots, computer vision, ML automation, and AI-ready apps for businesses in Lagos, Abuja, Port Harcourt, and worldwide. Book an AI consult." />
+  <meta name="description" content="AI solutions for businesses in Nigeria and abroad: LLM chatbots, computer vision, ML automation and AI-ready apps. Book an AI consult." />
   <meta name="keywords" content="AI development Nigeria, machine learning Nigeria, LLM chatbot, computer vision, AI automation, AI app development Lagos, RAG agent, MLOps Nigeria" />
   {@html `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
@@ -142,6 +145,16 @@
   <section class="wrap pad magnet">
     <LeadMagnetDownload />
   </section>
+
+  <Faq
+    title="AI questions, answered"
+    items={[
+      ['How much does an AI chatbot cost in Nigeria?', 'At RyderTech, LLM chatbots and agents start from ₦900,000 (or $800) and usually take 2 to 5 weeks. The final quote depends on what the chatbot has to do.'],
+      ['How much do machine learning and computer vision projects cost?', 'Machine learning and automation starts from ₦1,000,000 ($900). Computer vision starts from ₦1,200,000 ($1,000). Both usually take 3 to 8 weeks.'],
+      ['Can the chatbot work on WhatsApp?', 'Yes. We build assistants that run on WhatsApp or on your website and answer from your own business information.'],
+      ['How do we start?', 'Tell us the job that takes the most time in your business and we will show you where AI can help first. Use the contact page or call +234 903 314 7769.']
+    ]}
+  />
 
   <section class="closer">
     <div class="wrap">

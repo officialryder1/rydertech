@@ -1,4 +1,5 @@
 ---
+seoTitle: "Scaling Fintech Infrastructure: Lessons Learned"
 title: "Scaling Fintech Infrastructure: Lessons from 5 Years of Development"
 description: "Insights into building robust, secure, and scalable fintech platforms based on over 5 years of engineering experience."
 date: 2026-07-30

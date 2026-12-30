@@ -386,14 +386,14 @@
 </script>
 
 <svelte:head>
-	<title>Our Work - RyderTech Case Studies | Web, Mobile, AI & Automation Builds</title>
+	<title>Our Work: Web, Mobile &amp; AI Case Studies | RyderTech</title>
 	<link rel="canonical" href="https://www.rydertech.ng/work" />
 	<meta
 		name="description"
-		content="Real RyderTech case studies: marketplaces, booking systems, AI platforms, client websites and automation systems (VeripassHub QR gates, WhatsApp order automation, Gym House)."
+		content="RyderTech case studies: marketplaces, booking systems, AI platforms, client websites and automation, including VeripassHub QR gates and Gym House."
 	/>
 	<meta property="og:type" content="website" />
-	<meta property="og:title" content="Our Work - RyderTech Case Studies" />
+	<meta property="og:title" content="Our Work: Web, Mobile & AI Case Studies | RyderTech" />
 	<meta property="og:description" content="Marketplaces, booking systems, client websites and AI platforms we've shipped. See what we built." />
 	<meta property="og:url" content="https://www.rydertech.ng/work" />
 	<meta property="og:image" content="https://www.rydertech.ng/og-image.jpg" />

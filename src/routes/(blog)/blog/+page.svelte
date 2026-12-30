@@ -89,6 +89,13 @@
 </script>
 
 <svelte:head>
+	{@html `<script type="application/ld+json">${JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		name: 'RyderTech Blog',
+		description: 'Guides on web development, AI automation and software for Nigerian and African businesses.',
+		url: 'https://www.rydertech.ng/blog'
+	})}</script>`}
 	<title>Blog - RyderTech | Insights, Case Studies & Nigeria Tech</title>
 	<meta
 		name="description"

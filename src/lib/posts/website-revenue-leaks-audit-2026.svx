@@ -1,4 +1,5 @@
 ---
+seoTitle: "Is Your Website Costing You Money? A 60-Second Check"
 title: "Your Website Is Either Making You Money or Costing You Money - Here's How to Tell in 60 Seconds"
 description: "Most Nigerian business websites leak revenue without owners noticing. Use our free AI website audit to spot the gaps and fix what's actually costing you customers."
 date: 2026-11-03

@@ -1,4 +1,5 @@
 ---
+seoTitle: "Property Chatbot Demo for Abuja Real Estate Agents"
 title: "Property Chatbot Demo: How Abuja Real Estate Agents Can Capture 24/7 Leads Without a Call Centre"
 description: "Stop losing leads after 6pm. Our 7-step property chatbot captures visitor contact details and inspection requests 24/7 - try the demo and see how it works for your listings."
 date: 2026-10-28

@@ -1,4 +1,5 @@
 ---
+seoTitle: "Calculator: What Manual Work Costs Your Business"
 title: "We Built a Calculator That Shows Exactly How Much Manual Work Costs You"
 description: "How much is manual work costing your Nigerian business every month? Our Ops Drain Calculator reveals the real cost in naira - and how fast automation actually pays for itself."
 date: "2026-10-12"
