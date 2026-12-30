@@ -8,6 +8,7 @@ export type Verdict = 'ok' | 'short' | 'day' | 'total';
 export const LIMITS = {
 	chat: { short: 20, day: 60, total: 600 },
 	scan: { short: 5, day: 15, total: 200 },
+	repurpose: { short: 5, day: 15, total: 200 },
 	payStart: { short: 5, day: 20, total: 300 },
 	report: { short: 15, day: 40, total: 1000 },
 	// per payment reference: how often one payment may produce a report
