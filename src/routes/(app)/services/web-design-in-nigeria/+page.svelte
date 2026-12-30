@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Faq from '$lib/components/Faq.svelte';
   import LeadMagnetDownload from '$lib/components/LeadMagnetDownload.svelte';
   import { reveal } from '$lib/home/motion';
   import '$lib/styles/brand.css';
@@ -26,9 +27,11 @@
 </script>
 
 <svelte:head>
+	<meta property="og:image" content="https://www.rydertech.ng/og-image.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
   <title>Web Design & AI Software Nigeria | RyderTech Studio</title>
   <link rel="canonical" href="https://www.rydertech.ng/services/web-design-in-nigeria" />
-  <meta name="description" content="RyderTech is a Nigerian web & AI software studio. We build professional, responsive websites and add intelligence - LLM chatbots, automation, and computer vision - for businesses across Lagos, Abuja, and all Nigerian cities." />
+  <meta name="description" content="Professional, responsive websites for businesses in Lagos, Abuja and every Nigerian city, with AI chatbots and automation when you need them." />
   <meta name="keywords" content="web design Nigeria, website development Nigeria, Nigerian web agency, Lagos web design, Abuja website developers, e-commerce Nigeria" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
@@ -164,6 +167,16 @@
     </div>
     <LeadMagnetDownload />
   </section>
+
+  <Faq
+    title="Web design questions, answered"
+    items={[
+      ['How much does a website cost in Nigeria?', 'RyderTech business websites start at ₦500,000. Online stores usually run ₦500,000 to ₦1,500,000 and custom web applications start from ₦1,500,000.'],
+      ['How long does it take to build a website?', 'Usually 4 to 8 weeks. Online stores typically take 6 to 10 weeks.'],
+      ['Do you work with businesses outside Abuja?', 'Yes. We are based in Abuja and work with businesses in Lagos, Port Harcourt, Kano, Ibadan and every other state.'],
+      ['Can I pay through my website with local gateways?', 'Yes. We integrate payment gateways such as Paystack and Flutterwave.']
+    ]}
+  />
 
   <section class="closer">
     <div class="wrap">

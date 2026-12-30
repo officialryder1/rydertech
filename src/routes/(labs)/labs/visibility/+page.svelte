@@ -146,7 +146,7 @@
 
 			// The server saves the lead before emailing it.
 			await sendLeadEmail({
-				from_name: company || businessName || 'Local Visibility Audit lead',
+				from_name: company || businessName || 'Local Visibility Audit for Google | RyderTech',
 				from_email: email,
 				company: company || businessName,
 				budget: money(result.revenueAtRisk),
@@ -168,9 +168,9 @@
 
 <SEOMeta
 	data={{
-		title: 'Local Visibility Audit - Is Your Business Findable on Google? | RyderTech',
+		title: 'Local Visibility Audit for Google | RyderTech',
 		description:
-			'Score how findable your business is on Google Maps and local search. Free 60-second audit shows the customers and revenue you lose to poor local visibility - no signup required.',
+			'Score how findable your business is on Google Maps and local search, and what poor visibility may cost you. Free, no signup.',
 		canonical: 'https://www.rydertech.ng/labs/visibility'
 	}}
 />

@@ -1,4 +1,5 @@
 ---
+seoTitle: "AI Chatbots for Nigerian Businesses: 2026 Guide"
 title: "AI Chatbots for Nigerian Businesses: A 2026 Guide to LLM Bots & WhatsApp Assistants"
 description: "How LLM chatbots and WhatsApp AI assistants help Nigerian businesses cut support costs and close more leads - with real use cases, honest pricing, and mistakes to avoid."
 date: 2026-08-20

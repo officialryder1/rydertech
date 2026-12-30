@@ -78,7 +78,7 @@
 <SEOMeta
 	data={{
 		title: '14-Day Proof - RyderTech',
-		description: 'Fixed-scope paid pilot: we build a working slice of your product in your repo in 14 days. Demo at day 14 or the milestone isn\'t billed. ₦150k–₦400k credited toward full build.',
+		description: 'A paid 14-day pilot: we build a working slice of your product in your repo. ₦150k–₦400k, credited toward the full build, or the milestone is not billed.',
 		canonical: 'https://www.rydertech.ng/14'
 	}}
 />

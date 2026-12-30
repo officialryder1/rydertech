@@ -168,8 +168,8 @@
 
 <SEOMeta
 	data={{
-		title: 'Q-Day Readiness Score - Quantum Crypto Risk Assessment | RyderTech',
-		description: 'Check your exposure to the quantum threat to encryption. A free self-assessment with an exposure score, an illustrative revenue figure and a post-quantum action plan.',
+		title: 'Q-Day Readiness Score: Quantum Risk | RyderTech',
+		description: 'Check your exposure to the quantum threat to encryption: a free self-assessment with an exposure score and a post-quantum action plan.',
 		canonical: 'https://www.rydertech.ng/labs/q-day-readiness',
 		ogImage: 'https://www.rydertech.ng/icons/og-image.png'
 	}}

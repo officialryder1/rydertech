@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { snippet } from '$lib/seo';
   import { CheckCircle, ArrowRight, Clock, Layers, Signal, Users, ShoppingCart } from '@lucide/svelte';
   import { Button } from '$lib/components/ui/button';
   import { Badge } from '$lib/components/ui/badge';
@@ -12,8 +13,10 @@
 </script>
 
 <svelte:head>
+	<meta property="og:image" content="https://www.rydertech.ng/og-image.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
   <title>{course.title} - RyderTech Course | {course.category}</title>
-  <meta name="description" content={course.description} />
+  <meta name="description" content={snippet(course.description)} />
   <meta name="keywords" content={`${course.title}, ${course.category}, AI course Nigeria, learn ${course.category}, RyderTech course`} />
   <link rel="canonical" href={canonical} />
   <meta property="og:title" content={`${course.title} - RyderTech`} />

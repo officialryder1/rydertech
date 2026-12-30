@@ -8,9 +8,11 @@
 </script>
 
 <svelte:head>
+	<meta property="og:image" content="https://www.rydertech.ng/og-image.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
   <title>Courses - RyderTech | Learn AI Automation, Video & LLM Agents</title>
   <link rel="canonical" href="https://www.rydertech.ng/courses" />
-  <meta name="description" content="Hands-on RyderTech courses: AI automation mastery, AI video generation for ads, building LLM chatbots & agents, and no-code AI for business ops. Learn the skills we use on client projects." />
+  <meta name="description" content="Hands-on courses in AI automation, AI video ads, LLM chatbots and no-code AI for business, teaching the skills we use on client work." />
   <meta name="keywords" content="AI course Nigeria, AI automation course, AI video generation course, LLM chatbot course, no-code AI training, learn AI automation" />
   {@html `<script type="application/ld+json">${coursesItemListJsonLd().replace(/</g, '\\u003c')}</` + `script>`}
 </svelte:head>

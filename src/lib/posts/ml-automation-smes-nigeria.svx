@@ -1,4 +1,5 @@
 ---
+seoTitle: "ML and Automation for Nigerian SMEs: What Pays Off"
 title: "ML & Intelligent Automation for Nigerian SMEs: Where It Actually Pays Off"
 description: "How machine learning and process automation help Nigerian SMEs with forecasting, churn prediction, fraud detection, and document processing - with pricing and use cases."
 date: 2026-08-23

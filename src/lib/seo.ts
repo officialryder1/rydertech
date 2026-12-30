@@ -45,3 +45,9 @@ export function generateMetaTags(data: Partial<SEOData> = {}) {
 		...(seo.author && { 'article:author': seo.author })
 	};
 }
+
+// Search results cut descriptions at about 160 characters; end on a whole word.
+export function snippet(text: string, max = 158) {
+	if (text.length <= max) return text;
+	return text.slice(0, text.lastIndexOf(' ', max)).replace(/[\s,.;:–-]+$/, '') + '…';
+}

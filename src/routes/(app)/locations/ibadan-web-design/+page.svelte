@@ -5,7 +5,7 @@
 	import FAQSchema from '$lib/components/seo/FAQSchema.svelte';
 
 	const title = 'Web Design & Software Development in Ibadan - RyderTech';
-	const description = 'RyderTech builds fast, mobile-first websites, e-commerce stores, and custom software for businesses in Ibadan, Oyo State. Free estimates from an experienced Nigerian software agency.';
+	const description = 'Mobile-first websites, online stores and custom software for businesses in Ibadan. Free estimates from a Nigerian software agency.';
 	const canonical = 'https://www.rydertech.ng/locations/ibadan-web-design';
 	const keywords = 'web design Ibadan, web development Ibadan, software company Ibadan, Ibadan web designers, app development Ibadan, SEO Ibadan, software agency Ibadan Oyo State';
 	const og = { title, description, type: 'website', url: canonical, image: 'https://www.rydertech.ng/icons/og-image.png' };

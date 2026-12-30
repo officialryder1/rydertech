@@ -107,6 +107,8 @@
 </script>
 
 <svelte:head>
+	<meta property="og:image" content="https://www.rydertech.ng/og-image.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
   <title>Client Reviews - RyderTech</title>
   <link rel="canonical" href="https://www.rydertech.ng/reviews" />
   <meta name="description" content="Read verified reviews from our satisfied clients. See what businesses say about working with RyderTech." />

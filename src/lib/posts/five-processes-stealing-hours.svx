@@ -1,4 +1,5 @@
 ---
+seoTitle: "5 Processes Stealing Hours From Your Team Each Week"
 title: "5 Processes Stealing 10+ Hours a Week From Your Team (And How to Get Them Back)"
 description: "The five manual processes we find in almost every business audit - check-in, scheduling, data entry, invoicing, and reporting. Here's what each one actually costs in naira and hours."
 date: "2026-10-13"

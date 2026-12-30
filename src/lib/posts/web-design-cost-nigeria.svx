@@ -21,7 +21,7 @@ labs_tool: "cost-estimator"
   const priceRanges = [
     { 
       type: 'Basic Business Website', 
-      price: '₦150,000 - ₦300,000', 
+      price: 'From ₦500,000', 
       features: ['5-10 pages', 'Responsive design', 'Basic SEO', 'Contact form'],
       bestFor: 'Small businesses, startups, personal brands'
     },
@@ -33,7 +33,7 @@ labs_tool: "cost-estimator"
     },
     { 
       type: 'Custom Web Application', 
-      price: '₦1,000,000+', 
+      price: '₦1,500,000+', 
       features: ['Custom functionality', 'Database integration', 'API development', 'User management'],
       bestFor: 'SaaS platforms, enterprise solutions, complex systems'
     }
@@ -65,7 +65,7 @@ labs_tool: "cost-estimator"
     }
   },
   "datePublished": "2026-01-21",
-  "dateModified": "2026-01-21",
+  "dateModified": "2026-12-30",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.rydertech.ng/blog/web-design-cost-nigeria"
@@ -88,7 +88,7 @@ labs_tool: "cost-estimator"
       "name": "How much does a basic business website cost in Nigeria?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A basic business website in Nigeria typically costs between ₦150,000 to ₦300,000. This includes 5-10 pages, responsive design, basic SEO setup, and standard features like contact forms. The exact price depends on specific requirements and design complexity."
+        "text": "A small business website from RyderTech in Nigeria starts at ₦500,000. E-commerce websites usually run ₦500,000 to ₦1,500,000 and custom web applications start from ₦1,500,000. A business website includes 5-10 pages, responsive design, basic SEO setup, and standard features like contact forms. The exact price depends on specific requirements and design complexity."
       }
     },
     {
@@ -104,7 +104,7 @@ labs_tool: "cost-estimator"
       "name": "Is it cheaper to use a template or custom design?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Template-based websites are generally more affordable (₦150,000-₦250,000) while custom designs range from ₦300,000-₦500,000+. Custom designs offer better uniqueness and branding alignment but templates can be cost-effective for startups."
+        "text": "Template-based websites are generally cheaper than custom designs. At RyderTech, business websites start at ₦500,000. Custom designs offer better uniqueness and branding alignment but templates can be cost-effective for startups."
       }
     },
     {
@@ -126,7 +126,7 @@ labs_tool: "cost-estimator"
 
 If you're a Nigerian business owner looking to establish an online presence, one of your first questions is likely: **"How much will a website cost me?"** With varying quotes from different agencies and freelancers across Nigeria, it can be confusing to understand what's reasonable and what you're actually paying for.
 
-In this comprehensive guide, we'll break down **web design costs in Nigeria for 2026**, providing transparent pricing information based on our experience serving hundreds of Nigerian businesses across Lagos, Abuja, Port Harcourt, and beyond.
+In this comprehensive guide, we'll break down **web design costs in Nigeria for 2026**, with our own prices for businesses in Lagos, Abuja, Port Harcourt, and beyond.
 
 ---
 
@@ -165,7 +165,7 @@ In this comprehensive guide, we'll break down **web design costs in Nigeria for 
 
 ## 2026 Web Design Price Guide for Nigeria
 
-Here's a transparent breakdown of what you can expect to pay for different types of websites in Nigeria:
+These are RyderTech's prices. Some freelancers and agencies quote less, so compare what each quote includes:
 
 <div class="overflow-x-auto my-8">
   <table class="min-w-full divide-y divide-gray-200">
@@ -180,7 +180,7 @@ Here's a transparent breakdown of what you can expect to pay for different types
     <tbody class="bg-white divide-y divide-gray-200">
       <tr>
         <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Basic Business Website</td>
-        <td class="px-6 py-4 whitespace-nowrap text-blue-600 font-bold">₦150,000 - ₦300,000</td>
+        <td class="px-6 py-4 whitespace-nowrap text-blue-600 font-bold">From ₦500,000</td>
         <td class="px-6 py-4">Small businesses, startups, professionals</td>
         <td class="px-6 py-4">2-4 weeks</td>
       </tr>
@@ -192,7 +192,7 @@ Here's a transparent breakdown of what you can expect to pay for different types
       </tr>
       <tr>
         <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Custom Web Application</td>
-        <td class="px-6 py-4 whitespace-nowrap text-blue-600 font-bold">₦1,000,000+</td>
+        <td class="px-6 py-4 whitespace-nowrap text-blue-600 font-bold">₦1,500,000+</td>
         <td class="px-6 py-4">SaaS platforms, enterprise systems</td>
         <td class="px-6 py-4">8+ weeks</td>
       </tr>
@@ -204,7 +204,7 @@ Here's a transparent breakdown of what you can expect to pay for different types
 
 ## Detailed Price Breakdown
 
-### 1. Basic Business Website (₦150,000 - ₦300,000)
+### 1. Basic Business Website (from ₦500,000)
 
 <div class="grid md:grid-cols-2 gap-6 my-8">
   <div class="p-6 bg-white rounded-xl border border-gray-200">
@@ -296,7 +296,7 @@ Here's a transparent breakdown of what you can expect to pay for different types
   </div>
 </div>
 
-### 3. Custom Web Applications (₦1,000,000+)
+### 3. Custom Web Applications (₦1,500,000+)
 
 For complex systems like:
 - **SaaS platforms** for Nigerian businesses
@@ -307,26 +307,26 @@ For complex systems like:
 
 ---
 
-## Web Design Costs by Nigerian City
+## Web Design Prices by Nigerian City
 
 <div class="my-8">
   <div class="flex items-center gap-3 mb-6">
     <div class="p-3 bg-orange-100 rounded-lg">
       <Globe class="w-8 h-8 text-orange-600" />
     </div>
-    <h3 class="text-xl font-bold text-gray-900">Regional Price Variations</h3>
+    <h3 class="text-xl font-bold text-gray-900">Where We Build</h3>
   </div>
 
   <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
     {#each cities as city}
       <div class="text-center p-4 bg-gray-50 rounded-lg">
         <h4 class="font-bold text-gray-900 mb-1">{city}</h4>
-        <p class="text-sm text-gray-600">Average: ₦200,000 - ₦400,000</p>
+        <p class="text-sm text-gray-600">From ₦500,000</p>
       </div>
     {/each}
   </div>
   <p class="text-center text-gray-500 text-sm mt-4">
-    *Prices may vary based on specific agency and project requirements
+    *The final quote depends on what your project needs
   </p>
 </div>
 
@@ -462,11 +462,11 @@ We implement:
 
 Investing in a professional website is **crucial for Nigerian businesses** in today's digital economy. While cost is important, remember that a well-designed website is an **investment that pays returns** through increased visibility, credibility, and sales.
 
-**Key takeaway**: Budget between ₦150,000 - ₦300,000 for a basic professional website in Nigeria, and ensure you're working with an agency that understands the Nigerian market and can provide proper after-sales support.
+**Key takeaway**: Budget from ₦500,000 for a professional business website built by RyderTech, and ensure you're working with an agency that understands the Nigerian market and can provide proper after-sales support.
 
 ---
 
-*Published on January 21, 2026 • Last updated: January 21, 2026*
+*Published on January 21, 2026 • Last updated: December 30, 2026*
 
 <div class="flex items-center justify-between mt-12 pt-6 border-t border-gray-200">
   <div>
@@ -486,10 +486,10 @@ Investing in a professional website is **crucial for Nigerian businesses** in to
 <div class="mt-8 p-6 bg-gray-50 rounded-xl">
   <h3 class="text-lg font-bold text-gray-900 mb-4">Share This Article:</h3>
   <div class="flex gap-3">
-    <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=https://rydertech.com/blog/web-design-cost-nigeria`} 
+    <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=https://www.rydertech.ng/blog/web-design-cost-nigeria`} 
        class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600" 
        target="_blank">X</a>
-    <a href="https://www.facebook.com/sharer/sharer.php?u=https://rydertech.com/blog/web-design-cost-nigeria"
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https://www.rydertech.ng/blog/web-design-cost-nigeria"
        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
        target="_blank">Facebook</a>
   </div>

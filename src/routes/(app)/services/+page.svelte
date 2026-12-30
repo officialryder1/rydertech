@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Faq from '$lib/components/Faq.svelte';
 	import { reveal } from '$lib/home/motion';
 	import '$lib/styles/brand.css';
 
@@ -134,7 +135,7 @@
 <svelte:head>
     <title>Our Services - RyderTech | Web, Mobile, Cloud & AI Development</title>
     <link rel="canonical" href="https://www.rydertech.ng/services" />
-    <meta name="description" content="RyderTech builds web, mobile, and cloud software - and makes it intelligent with AI: LLM chatbots, computer vision, and ML automation for Nigerian and global businesses." />
+    <meta name="description" content="Web, mobile and cloud software made smarter with AI: LLM chatbots, computer vision and ML automation for businesses in Nigeria and abroad." />
     <meta name="keywords" content="software development Nigeria, web development, mobile apps, cloud MLOps, AI chatbot, computer vision, ML automation, custom software Lagos, Abuja" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RyderTech" />
@@ -260,7 +261,17 @@
 		</ul>
 	</section>
 
-	<section class="closer">
+	<Faq
+    title="Questions people ask us"
+    items={[
+      ['How much does a website or app cost?', 'Web development starts from ₦500,000 (or $500), mobile apps from ₦1,000,000 ($700) and LLM chatbots from ₦900,000 ($800). The final quote depends on what your project needs.'],
+      ['How long does a project take?', 'Usually 4 to 8 weeks for web development, 6 to 12 weeks for a mobile app and 2 to 5 weeks for a chatbot.'],
+      ['What does RyderTech build?', 'Web and mobile apps, backends and APIs, cloud and MLOps, security reviews, LLM chatbots and agents, machine learning automation and computer vision.'],
+      ['Where is RyderTech based?', 'In Abuja, Nigeria. We work with businesses in Lagos, Abuja, Port Harcourt, across Nigeria and abroad.']
+    ]}
+  />
+
+  <section class="closer">
 		<div class="wrap">
 			<h2 use:reveal>Ready to start your project?</h2>
 			<p>Tell us what you need and we will propose a way to build it.</p>

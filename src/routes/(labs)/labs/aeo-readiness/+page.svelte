@@ -170,9 +170,9 @@
 
 <SEOMeta
 	data={{
-		title: 'AI Search Readiness Audit - Are You Cited by ChatGPT & Google AI? | RyderTech',
+		title: 'AI Search Readiness (AEO) Audit | RyderTech',
 		description:
-			'Score how ready your business is to be quoted by AI answer engines (Google AI Overviews, ChatGPT, Gemini). Free 60-second AEO audit shows the customers you miss when AI names a competitor instead.',
+			'Score how ready your business is to be quoted by Google AI Overviews, ChatGPT and Gemini. A free 60-second AEO audit.',
 		canonical: 'https://www.rydertech.ng/labs/aeo-readiness'
 	}}
 />

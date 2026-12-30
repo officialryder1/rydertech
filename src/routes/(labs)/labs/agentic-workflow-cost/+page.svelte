@@ -160,7 +160,7 @@
 			// Send the lead via unified helper (Resend primary, EmailJS fallback).
 			// The server route also saves it to the database.
 			await sendLeadEmail({
-				from_name: company || 'Agentic Workflow Cost Calculator lead',
+				from_name: company || 'Agentic Workflow Cost Calculator | RyderTech',
 				from_email: email,
 				company,
 				budget: money(buildCost),
@@ -182,9 +182,9 @@
 
 <SEOMeta
 	data={{
-		title: 'Agentic Workflow Cost Calculator - What Manual Coordination Costs Your Business | RyderTech',
+		title: 'Agentic Workflow Cost Calculator | RyderTech',
 		description:
-			'Calculate the annual cost of WhatsApp orders, M-Pesa reconciliation, invoice chasing, and other manual tasks an AI agent could automate. Free, instant, no signup to calculate.',
+			'Calculate the yearly cost of WhatsApp orders, payment matching, invoice chasing and other work an AI agent could do. Free, no signup.',
 		canonical: 'https://www.rydertech.ng/labs/agentic-workflow-cost'
 	}}
 />

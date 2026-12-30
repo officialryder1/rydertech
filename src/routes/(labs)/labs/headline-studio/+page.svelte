@@ -189,9 +189,9 @@
 
 <SEOMeta
 	data={{
-		title: 'AI Headline Studio - Write and Test Headlines for Your Topic',
+		title: 'AI Headline Studio: Write and Test Headlines | RyderTech',
 		description:
-			'Test a headline as you type, then get AI-written variants in styles such as Curiosity, How-To, Listicle, Question and PAS, each with a rule-of-thumb score. Free, no signup.',
+			'Test a headline as you type, then get AI-written versions in several styles, each with a rule-of-thumb score. Free, no signup.',
 		canonical: 'https://www.rydertech.ng/labs/headline-studio'
 	}}
 />

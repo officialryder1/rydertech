@@ -6,6 +6,8 @@
 </script>
 
 <svelte:head>
+	<meta property="og:image" content="https://www.rydertech.ng/og-image.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
 	<title>Terms of Service | RyderTech</title>
 	<meta
 		name="description"

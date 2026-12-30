@@ -1,4 +1,5 @@
 ---
+seoTitle: "Cloud 3.0 and Sovereign AI Infrastructure"
 title: "Cloud 3.0 and the Rise of Sovereign AI Infrastructure: Why AI-at-Scale Needs a New Operating Model"
 description: "Hybrid multi-cloud is the default operating model. Edge is the connective tissue. Sovereign cloud is the new perimeter. Here's how Cloud 3.0 - and the cost governance crisis it creates - defines 2026 infrastructure strategy."
 date: 2026-09-22

@@ -183,7 +183,7 @@
 
 <SEOMeta
 	data={{
-		title: 'GPT-6 Readiness Checker - Is Your Business Ready for AI Agents? | RyderTech Labs',
+		title: 'GPT-6 Readiness Checker for Businesses | RyderTech',
 		description:
 			'Answer seven questions about your team, data and budget and get a readiness score for AI agents, with the gaps to close first. Free, no signup to see your score.',
 		canonical: 'https://www.rydertech.ng/labs/gpt-6-checker',

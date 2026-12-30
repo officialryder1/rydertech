@@ -5,7 +5,7 @@
 	import FAQSchema from '$lib/components/seo/FAQSchema.svelte';
 
 	const title = 'Web Design & Software Development in Enugu - RyderTech';
-	const description = 'RyderTech builds professional websites, booking platforms, and custom software for businesses in Enugu, Enugu State. Free estimates from an experienced Nigerian software agency.';
+	const description = 'Websites, booking platforms and custom software for businesses in Enugu. Free estimates from a Nigerian software agency.';
 	const canonical = 'https://www.rydertech.ng/locations/enugu-web-design';
 	const keywords = 'web design Enugu, web development Enugu, software company Enugu, Enugu web designers, app development Enugu, SEO Enugu, software agency Enugu Nigeria';
 	const og = { title, description, type: 'website', url: canonical, image: 'https://www.rydertech.ng/icons/og-image.png' };

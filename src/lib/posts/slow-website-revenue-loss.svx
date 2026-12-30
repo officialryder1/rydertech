@@ -1,4 +1,5 @@
 ---
+seoTitle: "How Much Revenue a Slow Website Loses"
 title: "How Much Revenue Your Slow Website Is Quietly Losing (And the 2-Second Rule)"
 description: "A slow website doesn't just annoy visitors - it bleeds revenue. Learn the conversion-decay rule, how to calculate your real monthly leak, and what a fix is worth for a Nigerian business."
 date: 2026-08-20

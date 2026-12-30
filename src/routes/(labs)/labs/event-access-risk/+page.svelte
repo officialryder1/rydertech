@@ -160,7 +160,7 @@
 
 					// Send the lead via unified helper (Resend primary, EmailJS fallback).
 					await sendLeadEmail({
-						from_name: company || 'Event Access Risk Scanner lead',
+						from_name: company || 'Event Access Risk Scanner for Gates | RyderTech',
 						from_email: email,
 						company,
 						budget: money(result.staffingDelta),
@@ -213,7 +213,7 @@
 
 <SEOMeta
 	data={{
-		title: 'Event Access Risk Scanner - Gate Bottleneck & Gatecrash Exposure | RyderTech',
+		title: 'Event Access Risk Scanner for Gates | RyderTech',
 		description:
 			'Estimate how long your event gate will back up, how many guests could get in unpaid, and what that costs. Free diagnostic, no signup to scan.',
 		canonical: 'https://www.rydertech.ng/labs/event-access-risk'

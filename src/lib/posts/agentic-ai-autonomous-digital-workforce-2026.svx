@@ -1,4 +1,5 @@
 ---
+seoTitle: "Agentic AI and the Autonomous Digital Workforce"
 title: "Agentic AI Has Left the Chat: The Rise of the Autonomous Digital Workforce in 2026"
 description: "AI agents are moving from conversation into real-world execution - across software, commerce, and physical operations. Here's why 2026 is the year autonomy becomes operational infrastructure, and how to govern it."
 date: 2026-09-22

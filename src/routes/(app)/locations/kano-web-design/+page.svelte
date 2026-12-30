@@ -6,7 +6,7 @@
 	import FAQSchema from '$lib/components/seo/FAQSchema.svelte';
 
 	const title = 'Web Design & Software Development in Kano - RyderTech';
-	const description = 'RyderTech builds fast, conversion-focused websites, e-commerce stores, and custom software for businesses in Kano, Kano State. Get a free estimate from an experienced Nigerian software agency.';
+	const description = 'Fast websites, online stores and custom software for businesses in Kano. Get a free estimate from a Nigerian software agency.';
 	const canonical = 'https://www.rydertech.ng/locations/kano-web-design';
 	const keywords = 'web design Kano, web development Kano, software company Kano, Kano web designers, e-commerce development Kano, app development Kano, SEO Kano, software agency Kano Nigeria';
 	const og = { title, description, type: 'website', url: canonical, image: 'https://www.rydertech.ng/icons/og-image.png' };

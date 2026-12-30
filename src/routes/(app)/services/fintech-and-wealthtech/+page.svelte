@@ -27,6 +27,8 @@
 </script>
 
 <svelte:head>
+	<meta property="og:image" content="https://www.rydertech.ng/og-image.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
 	<title>Fintech and Wealthtech Software Development | RyderTech</title>
 	<link rel="canonical" href="https://www.rydertech.ng/services/fintech-and-wealthtech" />
 	<meta name="description" content="Software engineering for fintech and wealthtech companies from RyderTech in Abuja: fast, secure platforms and legacy system migration." />
