@@ -6,7 +6,7 @@
 
     let { children } = $props();
 
-    // Derive the active tool slug from the URL, e.g. /labs/ops-drain -> 'ops-drain', 'visibility', 'agentic-workflow-cost', 'aeo-readiness', 'property-chatbot'
+    // Derive the active tool slug from the URL, e.g. /labs/ops-drain -> 'ops-drain', 'visibility', 'agentic-workflow-cost', 'aeo-readiness', 'property-chatbot', 'voice-agent', 'clausescan'
     const toolSlug = $derived($page.url.pathname.replace('/labs/', '').replace(/\/$/, '') || 'labs');
 </script>
 

@@ -1,6 +1,8 @@
 import { json } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
 import type { RequestHandler } from './$types';
+import { take } from '$lib/server/usageLimit';
+import { LIMIT_MESSAGES } from '$lib/usageLimit';
 
 // Live AI demo backend - proxies chat to Google Gemini.
 // The API key stays server-side (never shipped to the client).
@@ -19,7 +21,7 @@ Your job:
 const MODEL = env.GEMINI_MODEL || 'gemini-flash-latest';
 const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=`;
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async ({ request, getClientAddress }) => {
   const key = env.GOOGLE_API_KEY;
   if (!key) {
     return json(
@@ -40,12 +42,17 @@ export const POST: RequestHandler = async ({ request }) => {
     return json({ error: 'No messages provided.' }, { status: 400 });
   }
 
-  // Cap history to last 12 messages to bound token use.
+  const verdict = await take('chat', getClientAddress());
+  if (verdict !== 'ok') {
+    return json({ error: LIMIT_MESSAGES[verdict] }, { status: 429 });
+  }
+
+  // Cap history and message length to bound token use.
   const recent = messages.slice(-12);
 
   const contents = recent.map((m) => ({
     role: m.role === 'assistant' ? 'model' : 'user',
-    parts: [{ text: m.content }]
+    parts: [{ text: String(m?.content ?? '').slice(0, 4000) }]
   }));
 
   try {
