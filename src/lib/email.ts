@@ -12,6 +12,7 @@ export interface LeadEmailParams {
 	lead_score?: number;
 	lead_tier?: string;
 	lead_source?: string;
+	lead_tags?: string[];
 }
 
 async function tryResend(params: LeadEmailParams): Promise<boolean> {

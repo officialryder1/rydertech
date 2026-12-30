@@ -1,39 +1,7 @@
 <script lang="ts">
-	import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '$lib/components/ui/card';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Badge } from '$lib/components/ui/badge';
-	import { Label } from '$lib/components/ui/label';
 	import SEOMeta from '$lib/components/SEOMeta.svelte';
-	import { supabase } from '$lib/supabaseClient';
-	import { env } from '$env/dynamic/public';
 	import { sendLeadEmail } from '$lib/email';
-	import {
-		Calculator,
-		TrendingDown,
-		Plus,
-		X,
-		ArrowLeft,
-		CheckCircle2,
-		AlertTriangle,
-		ArrowRight,
-		Building2,
-		Users,
-		ShoppingCart,
-		FileText,
-		Settings,
-		MessageSquare,
-		Truck,
-		CreditCard,
-		BarChart2,
-		Target,
-		ChevronDown,
-		ChevronUp,
-		Mail,
-		Download,
-		Star
-	} from '@lucide/svelte';
-
+	import { USD_NGN } from '$lib/revLeak';
 	import {
 		computeDrain,
 		formatMoney,
@@ -44,6 +12,9 @@
 	import { scoreLead } from '$lib/leadScore';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
+	import { tick } from 'svelte';
+	import { reveal, reducedMotion } from '$lib/home/motion';
+	import '$lib/styles/brand.css';
 
 // ---- Nigerian SMB Workflow Presets by Category ----
 interface WorkflowPreset extends Omit<TaskInput, 'id'> {
@@ -87,13 +58,13 @@ const WORKFLOW_PRESETS: WorkflowPreset[] = [
 	{ label: 'Returns & reverse logistics', people: 1, minutesEach: 45, frequency: 'weekly', errorRatePct: 25, automatablePct: 70, category: 'logistics', description: 'RMA creation, pickup scheduling, inspection, restock/refund', nigerianContext: 'Self-serve returns portal + courier integration + auto-refund' }
 ];
 
-const CATEGORY_INFO: Record<string, { icon: any; label: string; color: string; description: string }> = {
-	finance: { icon: CreditCard, label: 'Finance & Accounting', color: 'text-emerald-500', description: 'Invoicing, expenses, reconciliation, payroll' },
-	operations: { icon: Settings, label: 'Operations', color: 'text-blue-500', description: 'Onboarding, inventory, quality, vendor management' },
-	sales: { icon: Target, label: 'Sales & CRM', color: 'text-amber-500', description: 'Lead qualification, quotes, follow-ups, forecasting' },
-	support: { icon: MessageSquare, label: 'Customer Support', color: 'text-violet-500', description: 'Ticket triage, onboarding, refunds, knowledge base' },
-	hr: { icon: Users, label: 'HR & People', color: 'text-rose-500', description: 'Leave, onboarding, performance, compliance' },
-	logistics: { icon: Truck, label: 'Logistics & Fulfillment', color: 'text-orange-500', description: 'Orders, delivery, returns, inventory sync' }
+const CATEGORY_INFO: Record<string, { label: string }> = {
+	finance: { label: 'Finance and accounting' },
+	operations: { label: 'Operations' },
+	sales: { label: 'Sales and CRM' },
+	support: { label: 'Customer support' },
+	hr: { label: 'HR and people' },
+	logistics: { label: 'Logistics and fulfilment' }
 };
 
 const PRESETS_BY_CATEGORY: Record<string, WorkflowPreset[]> = {};
@@ -117,9 +88,10 @@ let industry = $state('');
 let isSubmitting = $state(false);
 let unlocked = $state(false);
 let error = $state<string | null>(null);
-let currentStep = $state(1); // 1: diagnose, 2: results, 3: capture
+let sendState = $state<'sending' | 'sent' | 'failed'>('sending');
+let resultsHeading = $state<HTMLElement>();
+let currentStep = $state(1); // 1: diagnose, 2: results
 let expectedPayback = $state(18);
-let showReport = $state(false);
 
 const _utmSource = $page.url.searchParams.get('utm_source');
 const _utmMedium = $page.url.searchParams.get('utm_medium');
@@ -136,12 +108,26 @@ const result = $derived(computeDrain({ hourlyCost, tasks, buildCost, monthlyRunC
 const stack = $derived(recommendStack(result.tasks));
 const worthIt = $derived(result.paybackMonths !== null && result.paybackMonths <= 18);
 const money = (n: number) => formatMoney(n, currency);
+const ranked = $derived(result.tasks.filter(t => t.recoverableCost > 0).sort((a, b) => b.recoverableCost - a.recoverableCost));
 
-const totalRecoverableHours = $derived(result.recoverableAnnualHours);
+// One working year is 260 squares. Bigger workloads make each square worth more days.
+const YEAR = 260;
+const manualDays = $derived(result.totalAnnualHours / 8);
+const daysPerSquare = $derived(Math.max(1, Math.ceil(manualDays / YEAR)));
+const filled = $derived(Math.ceil(manualDays / daysPerSquare));
+const freed = $derived(Math.round(result.recoverableAnnualHours / 8 / daysPerSquare));
+const whatsapp = $derived(
+	`https://wa.me/2349033147769?text=${encodeURIComponent(
+		tasks.length
+			? `Hello RyderTech, my automation readiness check shows manual work costing ${money(result.totalAnnualCost)} a year, with ${money(result.recoverableAnnualCost)} recoverable. Top task: ${ranked[0]?.label ?? 'not sure'}. I want help automating it.`
+			: 'Hello RyderTech, I want help automating manual work in my business.'
+	)}`
+);
+
 const leadScoreInput = $derived({
 	tool: 'ops_drain' as const,
-	impactValue: result.recoverableAnnualCost,
-	revenueAtRisk: result.recoverableAnnualCost,
+	impactValue: result.recoverableAnnualCost * (currency === 'USD' ? USD_NGN : 1),
+	revenueAtRisk: result.recoverableAnnualCost * (currency === 'USD' ? USD_NGN : 1),
 	healthScore: 100 - Math.min(100, Math.round(result.recoverableAnnualHours / 20))
 });
 const leadScoreResult = $derived(scoreLead(leadScoreInput));
@@ -234,21 +220,21 @@ function switchCurrency(next: 'NGN' | 'USD') {
 	}
 }
 
-function nextStep() {
-	if (currentStep === 1 && tasks.length === 0) {
+async function nextStep() {
+	if (tasks.length === 0) {
 		error = 'Add at least one manual task to see your automation roadmap.';
 		return;
 	}
 	error = null;
-	currentStep = Math.min(3, currentStep + 1);
-	if (currentStep === 2) {
-		// Scroll to results
-		setTimeout(() => document.getElementById('results')?.scrollIntoView({ behavior: 'smooth' }), 100);
-	}
+	currentStep = 2;
+	await tick();
+	resultsHeading?.focus({ preventScroll: true });
+	document.getElementById('results')?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
 }
 
-function prevStep() {
-	currentStep = Math.max(1, currentStep - 1);
+function backToDiagnose() {
+	currentStep = 1;
+	window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
 }
 
 async function handleSubmit(e: Event) {
@@ -260,6 +246,7 @@ async function handleSubmit(e: Event) {
 	}
 	isSubmitting = true;
 	try {
+		sendState = 'sending';
 		unlocked = true;
 		try {
 			localStorage.setItem('rydertech_automation_readiness_email', email);
@@ -268,8 +255,8 @@ async function handleSubmit(e: Event) {
 
 		const lead = scoreLead({
 			tool: 'ops_drain',
-			impactValue: result.recoverableAnnualCost,
-			revenueAtRisk: result.recoverableAnnualCost,
+			impactValue: result.recoverableAnnualCost * (currency === 'USD' ? USD_NGN : 1),
+			revenueAtRisk: result.recoverableAnnualCost * (currency === 'USD' ? USD_NGN : 1),
 			healthScore: 100 - Math.min(100, Math.round(result.recoverableAnnualHours / 20))
 		});
 		const leadScoreVal = lead.points;
@@ -289,58 +276,15 @@ async function handleSubmit(e: Event) {
 			lead_tags: ['automation-readiness', businessSize]
 		});
 
-		try {
-			const { error: dbError } = await supabase
-				.from('newsletter_subscriptions')
-				.insert([{
-					email,
-					source: 'lead_magnet_automation_readiness',
-					subscribed_at: new Date().toISOString(),
-					lead_score: leadScoreVal,
-					lead_tier: leadTier,
-					lead_source: leadSource,
-					lead_tags: ['automation-readiness', businessSize]
-				}]);
-			if (dbError) {
-				console.error('Automation readiness lead NOT persisted:', dbError.code, dbError.message, { email });
-			}
-		} catch (dbErr) {
-			console.error('Automation readiness lead backup threw (DB unavailable):', dbErr, { email });
-		}
+		sendState = 'sent';
 	} catch (err) {
 		console.warn('Automation readiness lead email failed:', err);
+		sendState = 'failed';
 	} finally {
 		isSubmitting = false;
 	}
 }
 
-function summaryText() {
-	const lines = result.tasks.map(
-		(t) => `- ${t.label}: ${t.totalHours}h/yr, ${money(t.annualCost)}/yr (recoverable ${money(t.recoverableCost)})`
-	);
-	return [
-		`Annual cost of manual work: ${money(result.totalAnnualCost)}`,
-		`Recoverable via automation: ${money(result.recoverableAnnualCost)}`,
-		`Staff days freed per year: ${result.daysFreedPerYear}`,
-		`Net annual saving: ${money(result.netAnnualSaving)}`,
-		`Payback: ${result.paybackMonths === null ? 'never at this budget' : result.paybackMonths + ' months'}`,
-		`First-year ROI: ${result.firstYearRoiPct}%`,
-		`Severity: ${result.severity}`,
-		`Lead score: ${leadScoreResult.points}/100 (${leadScoreResult.tier})`,
-		'',
-		'Tasks:',
-		...lines,
-		'',
-		'Recommended build:',
-		...stack.map((s) => `- ${s}`)
-	].join('\n');
-}
-
-const tierColors: Record<string, string> = {
-	hot: 'bg-red-500',
-	warm: 'bg-amber-500',
-	cool: 'bg-emerald-500'
-};
 </script>
 
 <SEOMeta
@@ -351,655 +295,482 @@ const tierColors: Record<string, string> = {
 	}}
 />
 
-<div class="min-h-screen bg-background">
-	<div class="container mx-auto max-w-7xl px-4 py-10">
-		<a
-			href="/labs"
-			class="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"
-		>
-			<ArrowLeft class="h-4 w-4" />
-			Back to Labs
-		</a>
+<svelte:head>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600;12..96,75..100,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+		rel="stylesheet"
+	/>
+</svelte:head>
 
-		<!-- Progress Indicator -->
-		<div class="mb-8 flex items-center gap-2">
-			{#each [1, 2, 3] as step}
-				<div class="flex items-center gap-2">
-					<div
-						class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium transition-all
-							{step <= currentStep ? 'bg-primary text-white' : 'bg-muted text-muted-foreground'}"
-					>
-						{step}
-					</div>
-					{#if step < 3}
-						<div
-							class="h-1 flex-1 max-w-24 transition-colors
-								{step < currentStep ? 'bg-primary' : 'bg-border'}"
-						/>
-					{/if}
-				</div>
-				{#if step === 1} <span class="text-xs text-muted-foreground ml-1">Diagnose</span> {:else if step === 2} <span class="text-xs text-muted-foreground ml-1">Roadmap</span> {:else} <span class="text-xs text-muted-foreground ml-1">Get Blueprint</span> {/if}
-			{/each}
+{#snippet year()}
+	<div class="year" aria-hidden="true">
+		{#each { length: YEAR } as _, i (i)}
+			<i class={i < freed ? 'freed' : i < filled ? 'manual' : ''}></i>
+		{/each}
+	</div>
+	<ul class="key">
+		<li><i class="freed"></i> {result.daysFreedPerYear.toLocaleString()} days automation could free</li>
+		<li><i class="manual"></i> {Math.max(0, Math.round(manualDays - result.daysFreedPerYear)).toLocaleString()} days still by hand</li>
+	</ul>
+	<p class="scale">
+		One square is {daysPerSquare === 1 ? 'one 8-hour working day' : `${daysPerSquare} working days of 8 hours`}. The full grid is {(YEAR * daysPerSquare).toLocaleString()} days{daysPerSquare === 1 ? ', one person’s working year' : ''}.
+	</p>
+{/snippet}
+
+<div class="brand ready">
+	<header class="hero">
+		<div class="wrap">
+			<nav class="bar" aria-label="RyderTech">
+				<a class="logo" href="/">RYDER<span>TECH</span></a>
+				<a href="/labs">All tools</a>
+				<a href="/services">Services</a>
+				<a class="wide" href="/blog">Blog</a>
+				<a href="/contact">Contact</a>
+			</nav>
+			<h1>
+				<span class="row"><span style="--d: 0">How much of your year</span></span>
+				<span class="row"><span style="--d: 1">is busywork?</span></span>
+			</h1>
+			<p class="lead">
+				Pick the tasks your team does by hand. See the working days they take, what that costs, and which one to automate first. No signup to calculate.
+			</p>
 		</div>
+	</header>
 
-		{#if currentStep === 1}
-			<!-- STEP 1: DIAGNOSE -->
-			<header class="mb-10 max-w-3xl">
-				<Badge variant="secondary" class="mb-3">Automation Diagnostic</Badge>
-				<h1 class="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-					Find the workflows automation should touch first.
-				</h1>
-				<p class="mt-4 text-lg text-muted-foreground">
-					Most Nigerian SMBs automate the wrong things. Pick your real manual tasks, see the
-					annual cost, and get a prioritized build roadmap with Nigerian pricing benchmarks.
-				</p>
-			</header>
+	{#if currentStep === 1}
+		<div class="wrap board">
+			<div class="stack">
+				<section class="panel" aria-labelledby="tasks-h">
+					<h2 id="tasks-h">Your manual tasks</h2>
+					<p class="hint">Open a category, add what your team does, then adjust the numbers to match.</p>
+					<div class="chips" role="group" aria-label="Filter by category">
+						<button type="button" aria-pressed={selectedCategory === 'all'} onclick={() => (selectedCategory = 'all')}>All categories</button>
+						{#each Object.entries(CATEGORY_INFO) as [cat, info] (cat)}
+							<button type="button" aria-pressed={selectedCategory === cat} onclick={() => (selectedCategory = cat)}>{info.label}</button>
+						{/each}
+					</div>
 
-			<div class="grid gap-8 lg:grid-cols-[1fr_400px]">
-				<!-- INPUTS -->
-				<section class="space-y-6">
-					<Card>
-						<CardHeader class="pb-4">
-							<div class="flex items-center justify-between">
-								<CardTitle class="flex items-center gap-2 text-base">
-									<Building2 class="h-4 w-4 text-primary" />
-									Business context
-								</CardTitle>
-							</div>
-						</CardHeader>
-						<CardContent class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-							<label class="block">
-								<span class="mb-1.5 block text-xs text-muted-foreground">Business size</span>
-								<select
-									bind:value={businessSize}
-									class="border-input h-10 w-full rounded-md border bg-transparent px-3 text-sm outline-none focus-visible:border-ring"
-								>
-									<option value="micro">Micro (1-9 staff)</option>
-									<option value="small">Small (10-49 staff)</option>
-									<option value="medium">Medium (50-249 staff)</option>
-									<option value="large">Large (250+ staff)</option>
-								</select>
-							</label>
-							<label class="block">
-								<span class="mb-1.5 block text-xs text-muted-foreground">Industry</span>
-								<Input
-									type="text"
-									bind:value={industry}
-									placeholder="e.g. Fintech, Logistics, Manufacturing"
-								/>
-							</label>
-							<label class="block sm:col-span-2">
-								<span class="mb-1.5 block text-xs text-muted-foreground">Staff cost / hour (fully loaded)</span>
-								<Input type="number" min="0" bind:value={hourlyCost} />
-							</label>
-						</CardContent>
-					</Card>
-
-					<Card>
-						<CardHeader class="pb-4">
-							<div class="flex items-center justify-between">
-								<CardTitle class="flex items-center gap-2 text-base">
-									<Calculator class="h-4 w-4 text-primary" />
-									Automation budget
-								</CardTitle>
-								<div class="flex gap-1 rounded-lg border p-1">
-									{#each ['NGN', 'USD'] as c}
-										<button
-											type="button"
-											onclick={() => switchCurrency(c as 'NGN' | 'USD')}
-											class="rounded px-3 py-1 text-xs font-medium transition
-												{currency === c
-													? 'bg-primary text-white'
-													: 'text-muted-foreground hover:text-foreground'}"
-										>
-											{c}
-										</button>
-									{/each}
-								</div>
-							</div>
-						</CardHeader>
-						<CardContent class="grid gap-4 sm:grid-cols-3">
-							<label class="block">
-								<span class="mb-1.5 block text-xs text-muted-foreground">Build budget (one-off)</span>
-								<Input type="number" min="0" bind:value={buildCost} />
-							</label>
-							<label class="block">
-								<span class="mb-1.5 block text-xs text-muted-foreground">Monthly run cost</span>
-								<Input type="number" min="0" bind:value={monthlyRunCost} />
-							</label>
-							<label class="block">
-								<span class="mb-1.5 block text-xs text-muted-foreground">Expected payback target</span>
-								<select
-													bind:value={expectedPayback}
-													class="border-input h-10 w-full rounded-md border bg-transparent px-3 text-sm outline-none focus-visible:border-ring"
-												>
-													<option value="12">12 months</option>
-													<option value="18" selected>18 months</option>
-													<option value="24">24 months</option>
-												</select>
-							</label>
-						</CardContent>
-					</Card>
-
-					<Card>
-						<CardHeader class="pb-4">
-							<CardTitle class="flex items-center gap-2 text-base">
-								<Target class="h-4 w-4 text-primary" />
-								Your manual tasks
-							</CardTitle>
-							<CardDescription>
-								Browse common Nigerian SMB workflows by category. Click to add - adjust numbers to match your reality.
-							</CardDescription>
-						</CardHeader>
-						<CardContent class="space-y-4">
-							<!-- Category Tabs -->
-							<div class="flex flex-wrap gap-2">
-								<button
-									type="button"
-									onclick={() => selectedCategory = 'all'}
-									class="rounded-lg px-3 py-1.5 text-sm font-medium transition
-										{selectedCategory === 'all'
-											? 'bg-primary text-white'
-											: 'bg-muted hover:bg-muted/80'}"
-								>
-									All categories
+					{#each Object.entries(PRESETS_BY_CATEGORY) as [cat, presets] (cat)}
+						{#if selectedCategory === 'all' || selectedCategory === cat}
+							<div class="group">
+								<button type="button" class="toggle" aria-expanded={!!expandedCategories[cat]} onclick={() => (expandedCategories[cat] = !expandedCategories[cat])}>
+									<span>{CATEGORY_INFO[cat].label}</span>
+									<small>{presets.length} workflows <b aria-hidden="true">{expandedCategories[cat] ? '−' : '+'}</b></small>
 								</button>
-								{#each Object.entries(CATEGORY_INFO) as [cat, info]}
-									<button
-										type="button"
-										onclick={() => selectedCategory = cat as any}
-										class="rounded-lg px-3 py-1.5 text-sm font-medium transition flex items-center gap-1.5
-											{selectedCategory === cat
-												? 'bg-primary text-white'
-												: 'bg-muted hover:bg-muted/80'}"
-									>
-										<info.icon class="h-3.5 w-3.5" style="color: var(--primary)" />
-										{info.label}
-									</button>
-								{/each}
-							</div>
-
-							<!-- Presets by Category -->
-							<div class="space-y-4">
-								{#each Object.entries(PRESETS_BY_CATEGORY) as [cat, presets]}
-									{#if selectedCategory === 'all' || selectedCategory === cat}
-										<div class="border rounded-lg overflow-hidden">
-											<button
-												type="button"
-												onclick={() => expandedCategories[cat] = !expandedCategories[cat]}
-												class="w-full flex items-center justify-between p-3 bg-muted/30 hover:bg-muted/50 transition"
-											>
-												<div class="flex items-center gap-2">
-													<svelte:component this={CATEGORY_INFO[cat].icon} class="h-4 w-4" style="color: var(--primary)" />
-													<span class="font-medium">{CATEGORY_INFO[cat].label}</span>
-													<Badge variant="secondary" class="text-xs">{presets.length} workflows</Badge>
+								{#if expandedCategories[cat]}
+									<ul>
+										{#each presets as preset (preset.label)}
+											{@const added = tasks.some((t) => t.label === preset.label)}
+											<li class="preset">
+												<div>
+													<b>{preset.label}</b>
+													<span>{preset.description}. Done {preset.frequency}.</span>
+													<small>How: {preset.nigerianContext}</small>
 												</div>
-												{#if expandedCategories[cat]}
-													<ChevronUp class="h-4 w-4 text-muted-foreground" />
-												{:else}
-													<ChevronDown class="h-4 w-4 text-muted-foreground" />
-												{/if}
-											</button>
-
-											{#if expandedCategories[cat]}
-												<div class="p-4 space-y-3 bg-background">
-													{#each presets as preset}
-														<div class="rounded-lg border bg-muted/30 p-4 hover:border-primary/30 transition">
-															<div class="flex items-start justify-between gap-3">
-																<div class="flex-1 min-w-0">
-																	<div class="flex items-center gap-2 mb-1">
-																		<span class="font-medium">{preset.label}</span>
-																		<Badge variant="outline" class="text-xs">
-																			{preset.frequency}
-																		</Badge>
-																	</div>
-																	<p class="text-sm text-muted-foreground mb-2">{preset.description}</p>
-																	<p class="text-xs text-primary/80 bg-primary/5 px-2 py-1 rounded inline-block">
-																		🇳🇬 {preset.nigerianContext}
-																	</p>
-																</div>
-																{#if tasks.some(t => t.label === preset.label)}
-																	<Badge variant="secondary" class="shrink-0">Added</Badge>
-																{:else}
-																	<Button
-																		variant="outline"
-																		size="sm"
-																		onclick={() => addPreset(preset)}
-																		class="shrink-0"
-																	>
-																		<Plus class="h-3.5 w-3.5 mr-1" /> Add
-																	</Button>
-																{/if}
-															</div>
-														</div>
-													{/each}
-												</div>
-											{/if}
-										</div>
-									{/if}
-								{/each}
-							</div>
-
-							<!-- Custom Task -->
-							<div class="rounded-lg border bg-muted/30 p-4">
-								<div class="flex items-center justify-between">
-									<div>
-										<span class="font-medium">Add custom task</span>
-										<p class="text-sm text-muted-foreground">For workflows not listed above</p>
-									</div>
-									<Button variant="outline" onclick={addCustomTask}>
-										<Plus class="h-3.5 w-3.5 mr-1" /> Add custom
-									</Button>
-								</div>
-							</div>
-						</CardContent>
-					</Card>
-
-					<!-- Added Tasks Summary -->
-					{#if tasks.length > 0}
-						<Card>
-							<CardHeader class="pb-4">
-								<CardTitle class="flex items-center gap-2 text-base">
-									<FileText class="h-4 w-4 text-primary" />
-									Your selected tasks ({tasks.length})
-								</CardTitle>
-							</CardHeader>
-							<CardContent class="space-y-3">
-								{#each tasks as task, i (task.id)}
-									<div class="rounded-lg border bg-muted/30 p-4">
-										<div class="mb-3 flex items-center gap-3">
-											<Input bind:value={task.label} placeholder="Task name" class="flex-1 font-medium" />
-											<span class="whitespace-nowrap text-xs text-muted-foreground">
-												{money(result.tasks[i]?.annualCost ?? 0)}/yr
-											</span>
-											<button
-												type="button"
-												onclick={() => removeTask(task.id)}
-												class="text-muted-foreground transition hover:text-destructive"
-												aria-label="Remove task"
-											>
-												<X class="h-4 w-4" />
-											</button>
-										</div>
-										<div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
-											<label class="block">
-												<span class="mb-1 block text-[10px] uppercase text-muted-foreground">People</span>
-												<Input type="number" min="0" bind:value={task.people} class="h-8 text-sm" />
-											</label>
-											<label class="block">
-												<span class="mb-1 block text-[10px] uppercase text-muted-foreground">Mins each</span>
-												<Input type="number" min="0" bind:value={task.minutesEach} class="h-8 text-sm" />
-											</label>
-											<label class="block">
-												<span class="mb-1 block text-[10px] uppercase text-muted-foreground">Frequency</span>
-												<select
-													bind:value={task.frequency}
-													class="border-input h-8 w-full rounded-md border bg-transparent px-2 text-sm outline-none focus-visible:border-ring"
-												>
-													{#each ['daily', 'weekly', 'monthly'] as f}
-														<option value={f}>{f}</option>
-													{/each}
-												</select>
-											</label>
-											<label class="block">
-												<span class="mb-1 block text-[10px] uppercase text-muted-foreground">Rework %</span>
-												<Input type="number" min="0" max="100" bind:value={task.errorRatePct} class="h-8 text-sm" />
-											</label>
-											<label class="block">
-												<span class="mb-1 block text-[10px] uppercase text-muted-foreground">Automatable %</span>
-												<Input type="number" min="0" max="100" bind:value={task.automatablePct} class="h-8 text-sm" />
-											</label>
-										</div>
-									</div>
-								{/each}
-							</CardContent>
-						</Card>
-					{/if}
-
-					<!-- Navigation -->
-					<div class="flex justify-end gap-3 pt-4 border-t">
-						<Button variant="primary" onclick={nextStep} class="w-full sm:w-auto gap-2" disabled={tasks.length === 0}>
-							See my roadmap
-							<ArrowRight class="h-4 w-4" />
-						</Button>
-					</div>
-				</section>
-
-				<!-- QUICK PREVIEW / HELP -->
-				<aside class="space-y-6 lg:sticky lg:top-8 lg:self-start">
-					<Card>
-						<CardHeader class="pb-3">
-							<CardTitle class="text-lg">How it works</CardTitle>
-						</CardHeader>
-						<CardContent class="space-y-4 text-sm text-muted-foreground">
-							<div class="flex gap-3">
-								<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-									<Calculator class="h-4 w-4 text-primary" />
-								</div>
-								<div>
-									<p class="font-medium">1. Pick your tasks</p>
-									<p>Browse 18+ Nigerian SMB workflows or add custom ones.</p>
-								</div>
-							</div>
-							<div class="flex gap-3">
-								<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-									<Target class="h-4 w-4 text-primary" />
-								</div>
-								<div>
-									<p class="font-medium">2. See the math</p>
-									<p>Annual cost, recoverable hours, payback, ROI - instantly.</p>
-								</div>
-							</div>
-							<div class="flex gap-3">
-								<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-									<ArrowRight class="h-4 w-4 text-primary" />
-								</div>
-								<div>
-									<p class="font-medium">3. Get the blueprint</p>
-									<p>Prioritized roadmap with Nigerian build costs & stack recs.</p>
-								</div>
-							</div>
-						</CardContent>
-					</Card>
-
-					{#if tasks.length > 0}
-						<Card class="border-primary/30 bg-primary/5">
-							<CardContent class="pt-6">
-								<div class="text-center">
-									<p class="text-sm text-muted-foreground">Estimated annual manual cost</p>
-									<p class="text-3xl font-bold text-primary">{money(result.totalAnnualCost)}</p>
-									<p class="text-xs text-muted-foreground mt-1">{result.tasks.length} tasks • {result.totalAnnualHours.toLocaleString()} hrs/yr</p>
-								</div>
-							</CardContent>
-						</Card>
-					{/if}
-				</aside>
-			</div>
-
-		{:else if currentStep === 2}
-			<!-- STEP 2: RESULTS / ROADMAP -->
-			<header class="mb-10 max-w-3xl" id="results">
-				<Badge variant="secondary" class="mb-3">Your Automation Roadmap</Badge>
-				<h1 class="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-					Here's what automation should touch first - ranked by ROI.
-				</h1>
-				<p class="mt-4 text-lg text-muted-foreground">
-					Based on your inputs, these are the highest-impact workflows to automate, with Nigerian build costs.
-				</p>
-			</header>
-
-			<div class="grid gap-8 lg:grid-cols-[1fr_400px]">
-				<!-- ROADMAP -->
-				<section class="space-y-6">
-					<!-- Severity Header -->
-					<Card class="border-destructive/30 bg-destructive/5">
-						<CardHeader class="pb-3">
-							<CardDescription class="flex items-center gap-1.5">
-								<AlertTriangle class="h-3.5 w-3.5" />
-								Automation urgency: <span class="font-semibold capitalize">{result.severity}</span>
-							</CardDescription>
-							<p class="text-4xl font-bold text-destructive">{money(result.totalAnnualCost)}</p>
-							<p class="text-sm text-muted-foreground">{severityCopy[result.severity]}</p>
-						</CardHeader>
-						<CardContent>
-							<dl class="space-y-3 border-t pt-4 text-sm grid grid-cols-2 gap-4">
-								<div class="flex justify-between">
-									<dt class="text-muted-foreground">Hours consumed / year</dt>
-									<dd class="font-medium">{result.totalAnnualHours.toLocaleString()}</dd>
-								</div>
-								<div class="flex justify-between">
-									<dt class="text-muted-foreground">Recoverable by automation</dt>
-									<dd class="font-medium text-primary">{money(result.recoverableAnnualCost)}</dd>
-								</div>
-								<div class="flex justify-between">
-									<dt class="text-muted-foreground">Staff days freed / year</dt>
-									<dd class="font-medium">{result.daysFreedPerYear}</dd>
-								</div>
-								<div class="flex justify-between">
-									<dt class="text-muted-foreground">Net saving after run costs</dt>
-									<dd class="font-medium {result.netAnnualSaving > 0 ? 'text-primary' : 'text-destructive'}">{money(result.netAnnualSaving)}</dd>
-								</div>
-								<div class="flex justify-between">
-									<dt class="text-muted-foreground">Payback period</dt>
-									<dd class="font-medium">{result.paybackMonths === null ? 'Never at this budget' : `${result.paybackMonths} months`}</dd>
-								</div>
-								<div class="flex justify-between">
-									<dt class="text-muted-foreground">First-year ROI</dt>
-									<dd class="font-medium {result.firstYearRoiPct >= 0 ? 'text-primary' : 'text-destructive'}">{result.firstYearRoiPct}%</dd>
-								</div>
-								<div class="flex justify-between">
-									<dt class="text-muted-foreground">Lead score</dt>
-									<dd class="font-medium">
-										<Badge class={tierColors[leadScoreResult.tier]}>{leadScoreResult.points}/100 ({leadScoreResult.tier})</Badge>
-									</dd>
-								</div>
-								<div class="flex justify-between">
-									<dt class="text-muted-foreground">Top priority</dt>
-									<dd class="font-medium text-primary">{result.tasks.filter(t => t.recoverableCost > 0).sort((a, b) => b.recoverableCost - a.recoverableCost)[0]?.label || '-'}</dd>
-								</div>
-							</dl>
-						</CardContent>
-					</Card>
-
-					<!-- Task Rankings -->
-					<Card>
-						<CardHeader class="pb-4">
-							<CardTitle class="flex items-center gap-2 text-base">
-								<BarChart2 class="h-4 w-4 text-primary" />
-								Tasks ranked by recoverable value
-							</CardTitle>
-							<CardDescription>
-								Highest recoverable cost first = biggest ROI. Adjust automatable % to re-rank.
-							</CardDescription>
-						</CardHeader>
-						<CardContent class="space-y-3">
-							{#each result.tasks.filter(t => t.recoverableCost > 0).sort((a, b) => b.recoverableCost - a.recoverableCost) as task, rank}
-								<div class="rounded-lg border bg-muted/30 p-4">
-									<div class="flex items-center justify-between">
-										<div class="flex items-center gap-3">
-											<span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">{rank + 1}</span>
-											<div>
-												<p class="font-medium">{task.label}</p>
-												<p class="text-xs text-muted-foreground">
-													{task.totalHours}h/yr • {money(task.annualCost)}/yr • {Math.round(task.recoverableHours)}h recoverable
-												</p>
-											</div>
-										</div>
-										<div class="text-right">
-											<p class="font-bold text-primary">{money(task.recoverableCost)}</p>
-											<p class="text-xs text-muted-foreground">{task.automatablePct}% automatable</p>
-										</div>
-									</div>
-								</div>
-							{/each}
-							{#if result.tasks.filter(t => t.recoverableCost > 0).length === 0}
-								<p class="text-center text-muted-foreground py-8">No recoverable cost detected. Increase automatable % or add higher-volume tasks.</p>
-							{/if}
-						</CardContent>
-					</Card>
-
-					<!-- Recommended Stack -->
-					<Card>
-						<CardHeader class="pb-4">
-							<CardTitle class="flex items-center gap-2 text-base">
-								<Settings class="h-4 w-4 text-primary" />
-								Recommended automation stack
-							</CardTitle>
-							<CardDescription>What RyderTech would actually deploy for your task mix.</CardDescription>
-						</CardHeader>
-						<CardContent>
-							<ul class="space-y-3">
-								{#each stack as item}
-									<li class="flex gap-2.5 text-sm text-muted-foreground">
-										<span class="mt-0.5 text-primary">▸</span>
-										<span>{item}</span>
-									</li>
-								{/each}
-							</ul>
-						</CardContent>
-					</Card>
-
-					<!-- Verdict Box -->
-					<div
-						class="mt-4 flex gap-2 rounded-lg border p-3 text-sm
-							{worthIt
-								? 'border-primary/30 bg-primary/5'
-								: result.paybackMonths === null
-									? 'border-destructive/30 bg-destructive/5'
-									: 'bg-muted/40'}"
-					>
-						{#if worthIt}
-							<CheckCircle2 class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-							<span>This build pays for itself in under 18 months. Worth doing now.</span>
-						{:else if result.paybackMonths === null}
-							<AlertTriangle class="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
-							<span>At this budget the automation costs more than it saves. Reduce scope or run cost.</span>
-						{:else}
-							<AlertTriangle class="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
-							<span>Payback is {result.paybackMonths} months - long. Trim scope or target higher-volume tasks first.</span>
-						{/if}
-					</div>
-				</section>
-
-				<!-- SIDEBAR: CAPTURE FORM -->
-				<aside class="space-y-6 lg:sticky lg:top-8 lg:self-start">
-					<Card>
-						<CardContent class="pt-6">
-							{#if !unlocked}
-								<h3 class="text-lg font-semibold">Get the full automation blueprint</h3>
-								<p class="mt-1.5 text-sm text-muted-foreground">
-									We'll email you the scoped build plan for your exact tasks - the systems, the
-									sequence, Nigerian vendor benchmarks, and what each phase costs.
-								</p>
-								<form onsubmit={handleSubmit} class="mt-4 space-y-3">
-									<Input type="text" bind:value={company} placeholder="Company name" />
-									<Input type="email" bind:value={email} placeholder="you@company.com" required />
-									<div class="grid gap-3 sm:grid-cols-2">
-										<label class="block">
-											<span class="mb-1 block text-xs text-muted-foreground">Business size</span>
-											<select
-												bind:value={businessSize}
-												class="border-input h-10 w-full rounded-md border bg-transparent px-3 text-sm outline-none focus-visible:border-ring"
-											>
-												<option value="micro">Micro (1-9)</option>
-												<option value="small">Small (10-49)</option>
-												<option value="medium">Medium (50-249)</option>
-												<option value="large">Large (250+)</option>
-											</select>
-										</label>
-										<label class="block">
-											<span class="mb-1 block text-xs text-muted-foreground">Industry</span>
-											<Input type="text" bind:value={industry} placeholder="e.g. Fintech, Logistics" />
-										</label>
-									</div>
-									{#if error}
-										<p class="text-xs text-destructive">{error}</p>
-									{/if}
-									<Button type="submit" disabled={isSubmitting} class="w-full gap-2">
-										{isSubmitting ? 'Sending…' : 'Send me the blueprint'}
-										<Mail class="h-4 w-4" />
-									</Button>
-								</form>
-								<p class="mt-3 text-center text-xs text-muted-foreground">
-									No spam. Unsubscribe anytime. Your data helps us benchmark Nigerian automation costs.
-								</p>
-							{:else}
-								<div class="space-y-4">
-									<h3 class="flex items-center gap-2 text-lg font-semibold text-primary">
-										<CheckCircle2 class="h-5 w-5" />
-										Blueprint sent - check your inbox
-									</h3>
-									<ul class="space-y-3">
-										{#each stack.slice(0, 3) as item}
-											<li class="flex gap-2.5 text-sm text-muted-foreground">
-												<span class="mt-0.5 text-primary">▸</span>
-												<span>{item}</span>
+												<button type="button" class="add" disabled={added} aria-label={added ? `${preset.label} added` : `Add ${preset.label}`} onclick={() => addPreset(preset)}>
+													{added ? 'Added' : 'Add'}
+												</button>
 											</li>
 										{/each}
 									</ul>
-									<Button href="/contact?tool=automation-readiness" class="w-full gap-2">
-										Book a scoping call
-										<ArrowRight class="h-4 w-4" />
-									</Button>
-									<Button variant="outline" class="w-full gap-2" onclick={getReport}>
-										<Download class="h-4 w-4" /> Get shareable audit report
-									</Button>
-									<Button variant="ghost" class="w-full gap-2" onclick={() => { currentStep = 1; window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-										<ArrowLeft class="h-4 w-4" /> Back to diagnose
-									</Button>
-								</div>
-							{/if}
-						</CardContent>
-					</Card>
+								{/if}
+							</div>
+						{/if}
+					{/each}
 
-					<!-- Nigerian Context Box -->
-					<Card class="border-amber/30 bg-amber/5">
-						<CardHeader class="pb-3">
-							<CardTitle class="flex items-center gap-2 text-base">
-								<Star class="h-4 w-4 text-amber-500" />
-								Nigerian benchmarks used
-							</CardTitle>
-						</CardHeader>
-						<CardContent class="space-y-2 text-sm text-muted-foreground">
-							<p>• Staff cost: <strong>₦6,500/hr</strong> (mid-level Lagos)</p>
-							<p>• Build: <strong>₦3.5M</strong> (custom workflow, 6-8 weeks)</p>
-							<p>• Run: <strong>₦60k/mo</strong> (hosting + API + monitoring)</p>
-							<p>• Paystack/Flutterwave webhooks, BVN/NIN APIs, WhatsApp Business API</p>
-							<p>• PenCom, NHF, PAYE, VAT compliance built-in</p>
-						</CardContent>
-					</Card>
-				</aside>
+					<div class="custom">
+						<p><b>Something else?</b> Add your own task.</p>
+						<button type="button" class="add" onclick={addCustomTask}>Add custom task</button>
+					</div>
+				</section>
+
+				{#if tasks.length > 0}
+					<section class="panel" aria-labelledby="selected-h">
+						<h2 id="selected-h">Your selected tasks ({tasks.length})</h2>
+						{#each tasks as task, i (task.id)}
+							<fieldset class="task">
+								<legend class="sr">{task.label || 'Task'}</legend>
+								<div class="task-head">
+									<input type="text" aria-label="Task name" placeholder="Task name" bind:value={task.label} />
+									<button type="button" class="remove" aria-label={`Remove ${task.label || 'task'}`} onclick={() => removeTask(task.id)}>Remove</button>
+								</div>
+								<div class="nums">
+									<label>People <input type="number" min="0" bind:value={task.people} /></label>
+									<label>Minutes each <input type="number" min="0" bind:value={task.minutesEach} /></label>
+									<label>Frequency
+										<select bind:value={task.frequency}>
+											{#each ['daily', 'weekly', 'monthly'] as f (f)}
+												<option value={f}>{f}</option>
+											{/each}
+										</select>
+									</label>
+									<label>Rework % <input type="number" min="0" max="100" bind:value={task.errorRatePct} /></label>
+									<label>Automatable % <input type="number" min="0" max="100" bind:value={task.automatablePct} /></label>
+								</div>
+								<p class="cost">{money(result.tasks[i]?.annualCost ?? 0)} a year</p>
+							</fieldset>
+						{/each}
+					</section>
+				{/if}
+
+				<section class="panel" aria-labelledby="money-h">
+					<div class="head">
+						<h2 id="money-h">Your costs</h2>
+						<div class="chips" role="group" aria-label="Currency">
+							{#each ['NGN', 'USD'] as c (c)}
+								<button type="button" aria-pressed={currency === c} onclick={() => switchCurrency(c as 'NGN' | 'USD')}>{c}</button>
+							{/each}
+						</div>
+					</div>
+					<div class="pair">
+						<label>Staff cost per hour, fully loaded ({currency}) <input type="number" min="0" bind:value={hourlyCost} /></label>
+						<label>One-off build budget ({currency}) <input type="number" min="0" bind:value={buildCost} /></label>
+						<label>Monthly run cost ({currency}) <input type="number" min="0" bind:value={monthlyRunCost} /></label>
+						<label>Expected payback target
+							<select bind:value={expectedPayback}>
+								<option value={12}>12 months</option>
+								<option value={18}>18 months</option>
+								<option value={24}>24 months</option>
+							</select>
+						</label>
+						<label>Business size
+							<select bind:value={businessSize}>
+								<option value="micro">Micro (1-9 staff)</option>
+								<option value="small">Small (10-49 staff)</option>
+								<option value="medium">Medium (50-249 staff)</option>
+								<option value="large">Large (250+ staff)</option>
+							</select>
+						</label>
+						<label>Industry <input type="text" placeholder="e.g. Fintech, Logistics" bind:value={industry} /></label>
+					</div>
+				</section>
 			</div>
 
-		{:else}
-			<!-- STEP 3: CAPTURE (same as step 2 sidebar but full width) -->
-			<div class="max-w-xl mx-auto text-center py-20">
-				{#if !unlocked}
-					<Mail class="h-16 w-16 mx-auto text-muted-foreground/50" />
-					<h2 class="mt-6 text-2xl font-bold">Unlock your full automation blueprint</h2>
-					<p class="mt-3 text-muted-foreground">
-						Get the detailed build plan, Nigerian vendor cost benchmarks, and phased rollout
-						sequence emailed to you.
+			<aside class="panel dark side" aria-labelledby="year-h">
+				<h2 id="year-h">Your year in manual work</h2>
+				<p class="big" aria-live="polite">{Math.round(manualDays).toLocaleString()} <small>working days</small></p>
+				{@render year()}
+				<p class="money">
+					{#if tasks.length}Costing about <b>{money(result.totalAnnualCost)}</b> a year.{:else}Add a task and the squares fill in.{/if}
+				</p>
+				{#if error}<p class="error" role="alert">{error}</p>{/if}
+				<button type="button" class="pill solid" disabled={tasks.length === 0} onclick={nextStep}>See my roadmap</button>
+			</aside>
+		</div>
+
+		<!-- Keeps the next step in reach on phones, where the panel sits below the long form. -->
+		{#if tasks.length > 0}
+			<div class="dock">
+				<span><b>{Math.round(manualDays).toLocaleString()}</b> days a year by hand</span>
+				<button type="button" class="pill solid" onclick={nextStep}>See my roadmap</button>
+			</div>
+		{/if}
+	{:else}
+		<div class="wrap board results" id="results">
+			<section class="panel dark verdict" aria-labelledby="res-h">
+				<div>
+					<h2 id="res-h" tabindex="-1" bind:this={resultsHeading}>Manual work costs you</h2>
+					<p class="big cost-big">{money(result.totalAnnualCost)} <small>a year</small></p>
+					<p>Automation urgency: <b>{result.severity}</b>. {severityCopy[result.severity]}</p>
+					<p>
+						{#if worthIt}
+							This build pays for itself in {result.paybackMonths} months.
+						{:else if result.paybackMonths === null}
+							At this budget the automation costs more than it saves. Reduce scope or run cost.
+						{:else}
+							Payback is {result.paybackMonths} months, which is long. Trim scope or target higher-volume tasks first.
+						{/if}
 					</p>
-					<form onsubmit={handleSubmit} class="mt-8 max-w-md mx-auto space-y-3">
-						<Input type="text" bind:value={company} placeholder="Company name" />
-						<Input type="email" bind:value={email} placeholder="you@company.com" required />
-						<div class="grid gap-3 sm:grid-cols-2">
-							<label class="block">
-								<span class="mb-1 block text-xs text-muted-foreground">Business size</span>
-								<select
-									bind:value={businessSize}
-									class="border-input h-10 w-full rounded-md border bg-transparent px-3 text-sm outline-none focus-visible:border-ring"
-								>
+					<p class="ctas">
+						<a class="pill solid" href="#plan">{unlocked ? 'Next steps' : 'Ask us to scope this'}</a>
+						<button type="button" class="pill ghost" onclick={backToDiagnose}>Change my tasks</button>
+					</p>
+				</div>
+				<div>{@render year()}</div>
+			</section>
+
+			<div class="stack">
+				<section class="panel" aria-labelledby="rank-h">
+					<h2 id="rank-h">What to automate first</h2>
+					<p class="hint">Ranked by the cost automation could recover.</p>
+					<ol class="rank">
+						{#each ranked as task, rank (task.id)}
+							<li>
+								<div class="line">
+									<b>{rank + 1}. {task.label}</b>
+									<strong>{money(task.recoverableCost)}</strong>
+								</div>
+								<div class="meter" aria-hidden="true"><i style="width: {(task.recoverableCost / ranked[0].recoverableCost) * 100}%"></i></div>
+								<small>{task.totalHours} hours a year, costing {money(task.annualCost)}. {Math.round(task.recoverableHours)} hours recoverable.</small>
+							</li>
+						{/each}
+					</ol>
+					{#if ranked.length === 0}
+						<p>No recoverable cost detected. Increase automatable % or add higher-volume tasks.</p>
+					{/if}
+				</section>
+
+				<section class="panel" aria-labelledby="num-h">
+					<h2 id="num-h">The numbers</h2>
+					<dl>
+						<div><dt>Hours consumed a year</dt><dd>{result.totalAnnualHours.toLocaleString()}</dd></div>
+						<div><dt>Recoverable by automation</dt><dd>{money(result.recoverableAnnualCost)}</dd></div>
+						<div><dt>Staff days freed a year</dt><dd>{result.daysFreedPerYear}</dd></div>
+						<div><dt>Net saving after run costs</dt><dd>{money(result.netAnnualSaving)}</dd></div>
+						<div><dt>Payback period</dt><dd>{result.paybackMonths === null ? 'Never at this budget' : `${result.paybackMonths} months`}</dd></div>
+						<div><dt>First-year ROI</dt><dd>{result.firstYearRoiPct}%</dd></div>
+						<div><dt>Lead score</dt><dd>{leadScoreResult.points}/100 ({leadScoreResult.tier})</dd></div>
+					</dl>
+				</section>
+
+				<section class="panel" aria-labelledby="build-h">
+					<h2 id="build-h">What we would build</h2>
+					<ul class="build">
+						{#each stack as item (item)}
+							<li>{item}</li>
+						{/each}
+					</ul>
+				</section>
+			</div>
+
+			<aside class="side stack">
+				<section class="panel plan" id="plan" aria-labelledby="plan-h">
+					{#if !unlocked}
+						<h2 id="plan-h">Get this scoped for your business</h2>
+						<p class="hint">Send us your result and we'll follow up about what to automate first.</p>
+						<form onsubmit={handleSubmit}>
+							<label>Company name <input type="text" autocomplete="organization" bind:value={company} /></label>
+							<label>Email <input type="email" autocomplete="email" placeholder="you@company.com" required bind:value={email} /></label>
+							<label>Business size
+								<select bind:value={businessSize}>
 									<option value="micro">Micro (1-9)</option>
 									<option value="small">Small (10-49)</option>
 									<option value="medium">Medium (50-249)</option>
 									<option value="large">Large (250+)</option>
 								</select>
 							</label>
-							<label class="block">
-								<span class="mb-1 block text-xs text-muted-foreground">Industry</span>
-								<Input type="text" bind:value={industry} placeholder="e.g. Fintech, Logistics" />
-							</label>
+							<label>Industry <input type="text" placeholder="e.g. Fintech, Logistics" bind:value={industry} /></label>
+							{#if error}<p class="error" role="alert">{error}</p>{/if}
+							<button type="submit" class="pill fill" disabled={isSubmitting}>{isSubmitting ? 'Sending…' : 'Send my result'}</button>
+						</form>
+						<p class="fine">Your email also joins our list. Reply "stop" to any email to leave it.</p>
+					{:else}
+						<div aria-live="polite">
+							{#if sendState === 'sending'}
+								<h2 id="plan-h">Sending your result…</h2>
+							{:else if sendState === 'sent'}
+								<h2 id="plan-h">We have your result</h2>
+								<p>We'll follow up at {email}.</p>
+							{:else}
+								<h2 id="plan-h">That did not send</h2>
+								<p class="error">Your details did not reach us. Try again, or message us on WhatsApp.</p>
+								<button type="button" class="pill outline" onclick={() => (unlocked = false)}>Try again</button>
+							{/if}
 						</div>
-						{#if error}
-							<p class="text-xs text-destructive">{error}</p>
-						{/if}
-						<Button type="submit" disabled={isSubmitting} class="w-full">
-							{isSubmitting ? 'Sending…' : 'Send me the blueprint'}
-						</Button>
-					</form>
-				{:else}
-					<CheckCircle2 class="h-16 w-16 mx-auto text-primary" />
-					<h2 class="mt-6 text-2xl font-bold">Blueprint sent!</h2>
-					<p class="mt-3 text-muted-foreground">Check your inbox for the full automation roadmap.</p>
-					<div class="mt-6 flex flex-col gap-3 max-w-md mx-auto">
-						<Button href="/contact?tool=automation-readiness" class="w-full">Book a scoping call</Button>
-						<Button variant="outline" class="w-full" onclick={getReport}>Get shareable audit report</Button>
-						<Button variant="ghost" class="w-full" onclick={() => { currentStep = 1; window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Back to diagnose</Button>
-					</div>
-				{/if}
+						<div class="actions">
+							<a class="pill fill" href="/contact?tool=automation-readiness">Book a scoping call</a>
+							<a class="pill outline" href={whatsapp} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+							<button type="button" class="pill outline" onclick={getReport}>Get shareable audit report</button>
+						</div>
+					{/if}
+				</section>
+
+				<section class="panel" aria-labelledby="bench-h">
+					<h2 id="bench-h">Starting assumptions (naira)</h2>
+					<ul class="build">
+						<li>Staff cost: <b>₦6,500 an hour</b> (mid-level Lagos)</li>
+						<li>Build: <b>₦3.5M</b> (custom workflow, 6-8 weeks)</li>
+						<li>Run: <b>₦60k a month</b> (hosting, API, monitoring)</li>
+						<li>Paystack/Flutterwave webhooks, BVN/NIN APIs, WhatsApp Business API</li>
+						<li>PenCom, NHF, PAYE, VAT compliance built-in</li>
+					</ul>
+				</section>
+			</aside>
+		</div>
+	{/if}
+
+	<section class="closer">
+		<div class="wrap">
+			<h2 use:reveal>Give your team those days back.</h2>
+			<p>Tell us the task that eats the most time. We will talk through how to automate it.</p>
+			<div class="ctas">
+				<a class="pill solid" href={whatsapp} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+				<a class="pill ghost" href="/contact?tool=automation-readiness">Contact RyderTech</a>
 			</div>
-		{/if}
-	</div>
+		</div>
+	</section>
 </div>
+
+<style>
+	.ready .hero { padding-block: 28px 140px; }
+	.bar { display: flex; align-items: center; gap: 24px; margin-bottom: 56px; font-weight: 600; }
+	.bar a:hover { text-decoration: underline; text-underline-offset: 6px; }
+	.logo { margin-right: auto; font-weight: 800; font-size: 22px; }
+	.logo span { color: #d4af37; }
+	.ready h1 { font-size: clamp(min(52px, 13vw), 7vw, 100px); }
+	.ready .hero .lead { margin-top: 20px; }
+
+	.board {
+		display: grid;
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+		gap: 24px;
+		align-items: start;
+		margin-top: -88px;
+		padding-bottom: 96px;
+	}
+	.stack { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+	.side { position: sticky; top: 16px; }
+	.results .side { position: static; }
+	.panel {
+		min-width: 0;
+		padding: 32px;
+		border-radius: 24px;
+		background: #fff;
+		box-shadow: 0 24px 60px rgb(14 21 51 / 0.16);
+		scroll-margin-top: 24px;
+	}
+	.dark { background: #0e1533; color: #fff; }
+	h2:not(.closer h2) { margin: 0; }
+	.panel h2 { font-size: 28px; font-weight: 800; font-stretch: 80%; line-height: 1.1; outline: none; }
+	.hint { margin: 8px 0 0; color: #4a5275; }
+
+	button, input, select { font: inherit; }
+	button { cursor: pointer; }
+	button:disabled { cursor: not-allowed; opacity: 0.6; }
+	label { display: block; margin-top: 16px; font-weight: 600; }
+	input, select {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		height: 50px;
+		margin-top: 6px;
+		padding: 10px 14px;
+		border: 2px solid #c3caf0;
+		border-radius: 12px;
+		background: #fff;
+		color: #0e1533;
+	}
+
+	.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+	.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 16px; }
+	.chips button { padding: 7px 16px; border: 2px solid #c3caf0; border-radius: 999px; background: #fff; color: #0e1533; font-weight: 600; }
+	.chips button[aria-pressed='true'] { border-color: #12206b; background: #12206b; color: #fff; }
+	.head .chips { margin: 0; }
+	.group { border-top: 2px solid #12206b; }
+	.toggle {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 4px 12px;
+		width: 100%;
+		padding: 16px 0;
+		border: 0;
+		background: none;
+		color: #0e1533;
+		text-align: left;
+		font-weight: 700;
+		font-size: 18px;
+	}
+	.toggle small { font-size: 14px; color: #4a5275; }
+	.toggle small b { display: inline-block; width: 18px; text-align: right; font-size: 18px; }
+	.preset { display: flex; flex-wrap: wrap; align-items: start; gap: 12px; padding-block: 14px; border-top: 1px solid #e3e6f3; }
+	.preset div { flex: 1 1 200px; min-width: 0; }
+	.preset b, .preset span, .preset small { display: block; }
+	.preset span { color: #4a5275; font-size: 15px; }
+	.preset small { margin-top: 4px; color: #12206b; font-size: 13px; }
+	.add { padding: 8px 18px; border: 2px solid #12206b; border-radius: 999px; background: #fff; color: #12206b; font-weight: 700; }
+	.custom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; border-top: 2px solid #12206b; }
+	.custom p { margin: 0; }
+
+	.task { min-width: 0; margin: 20px 0 0; padding: 18px 0 0; border: 0; border-top: 2px solid #12206b; }
+	.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.task-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+	.task-head input { flex: 1 1 200px; width: auto; margin: 0; font-weight: 700; }
+	.remove { border: 0; background: none; padding: 8px 0; color: #a3200d; text-decoration: underline; }
+	.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0 12px; align-items: end; }
+	.nums label { font-size: 14px; }
+	.cost { margin: 10px 0 0; font-weight: 700; color: #12206b; text-align: right; }
+	.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; align-items: end; }
+
+	.big {
+		margin: 12px 0 16px;
+		font-family: 'Bricolage Grotesque', 'Display Fallback', sans-serif;
+		font-size: clamp(40px, 5vw, 66px);
+		font-weight: 800;
+		font-stretch: 80%;
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+		overflow-wrap: anywhere;
+	}
+	.big small { font-size: 22px; }
+
+	/* The working year, one square per day */
+	.year { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; }
+	.year i { aspect-ratio: 1; border-radius: 3px; background: rgb(255 255 255 / 0.12); transition: background-color 0.4s; }
+	.year i.manual, .key i.manual { background: #ff8a7a; }
+	.year i.freed, .key i.freed { background: #35c6e8; }
+	.key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px !important; font-weight: 600; font-size: 14px; }
+	.key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; }
+	.scale { margin: 8px 0 0; font-size: 13px; color: #b9c1ee; }
+	.money { font-size: 18px; color: #d9def7; }
+	.side .pill.solid { width: 100%; border: 2px solid #fff; }
+	.dock { display: none; }
+
+	.results { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+	.verdict { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 40px; align-items: center; }
+	.verdict .ctas { margin-top: 24px; }
+	.cost-big { color: #ff8a7a; }
+	.ready .ghost { background: transparent; }
+
+	.rank li { padding-block: 16px; border-top: 1px solid #e3e6f3; }
+	.rank { margin-top: 16px !important; }
+	.line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 18px; }
+	.line strong { font-variant-numeric: tabular-nums; }
+	.meter { height: 10px; margin-block: 8px; border-radius: 999px; background: #eceefa; overflow: hidden; }
+	.meter i { display: block; height: 100%; background: #35c6e8; }
+	.rank small { color: #4a5275; }
+	dl { margin: 16px 0 0; }
+	dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding-block: 10px; border-top: 1px solid #e3e6f3; }
+	dt { color: #4a5275; }
+	dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+	.build { margin-top: 14px !important; }
+	.build li { padding-block: 10px; border-top: 1px solid #e3e6f3; }
+
+	.plan { border: 4px solid #35c6e8; overflow-wrap: anywhere; }
+	.plan form .pill { width: 100%; margin-top: 20px; font-weight: 700; }
+	.actions { display: grid; gap: 12px; margin-top: 20px; }
+	.actions .pill, .plan .outline { text-align: center; font-weight: 700; }
+	.plan .outline { border-color: #12206b; background: #fff; color: #12206b; }
+	.fine { font-size: 14px; color: #4a5275; }
+	.error { color: #a3200d; font-weight: 600; }
+	.dark .error { color: #ff8a7a; }
+
+	@media (max-width: 900px) {
+		.board, .verdict { grid-template-columns: minmax(0, 1fr); }
+		.side { position: static; }
+		.dock {
+			position: sticky;
+			bottom: 0;
+			z-index: 5;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			align-items: center;
+			gap: 8px 12px;
+			padding: 12px 24px;
+			background: #12206b;
+			color: #fff;
+		}
+	}
+	@media (max-width: 640px) {
+		.bar { gap: 14px; font-size: 14px; margin-bottom: 40px; }
+		.bar .wide { display: none; }
+		.logo { font-size: 18px; }
+		.panel { padding: 22px; }
+		.pair { grid-template-columns: minmax(0, 1fr); }
+		.year { gap: 2px; }
+	}
+</style>
