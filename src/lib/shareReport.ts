@@ -377,13 +377,14 @@ const STYLE_LABELS_SHORT: Record<string, string> = {
   'fear-scarcity': 'Fear/Scarcity'
 };
 
-export function reportFromQDay(r: QDayResult, email: string): ReportPayload {
+// The share link is forwarded and logged, so it must never carry the visitor's email.
+export function reportFromQDay(r: QDayResult): ReportPayload {
   const riskLabel = r.score >= 80 ? 'Critical' : r.score >= 65 ? 'High' : r.score >= 40 ? 'Moderate' : 'Low';
   const isBad = r.riskLevel === 'critical' || r.riskLevel === 'high';
   return {
     tool: 'q-day-readiness',
     title: 'Q-Day Readiness Audit Report',
-    heroLabel: 'Quantum-readiness score',
+    heroLabel: 'Quantum exposure score (higher is worse)',
     heroValue: `${r.score}/100 (${riskLabel})`,
     heroTone: isBad ? 'bad' : 'neutral',
     verdict: `Your organisation faces ${riskLabel.toLowerCase()}-risk exposure. Post-quantum computers capable of breaking current cryptography are projected to arrive within ${r.timeUntilExposed}.`,
@@ -395,8 +396,7 @@ export function reportFromQDay(r: QDayResult, email: string): ReportPayload {
         ? [{ label: 'Revenue at risk (USD)', value: `$${r.revenueAtRiskUSD.toLocaleString()}`, tone: 'bad' as const }]
         : []),
       { label: 'Risk factors identified', value: `${r.factors.length}`, tone: 'neutral' },
-      { label: 'Action items', value: `${r.recommendations.length}`, tone: 'neutral' },
-      { label: 'Report generated for', value: email || 'anonymous visitor', tone: 'neutral' }
+      { label: 'Action items', value: `${r.recommendations.length}`, tone: 'neutral' }
     ],
     recommendations: r.recommendations.slice(0, 4).map(rec =>
       `[${rec.priority.toUpperCase()}] ${rec.title}: ${rec.description} (Effort: ${rec.estimatedEffort})`
