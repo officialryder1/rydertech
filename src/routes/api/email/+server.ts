@@ -123,7 +123,9 @@ export async function POST({ request }) {
 			data.lead_type === 'lead_magnet_cost_estimator' ? [table, 'contact_submissions'] : [table];
 		let saved = false;
 		let dbError: { table: string; message: string } | null = null;
-		for (const t of tables) {
+		// Phone-only leads arrive with a shared placeholder address: never list or email it.
+		const placeholder = data.from_email === 'no-email@lead.com';
+		for (const t of placeholder ? [] : tables) {
 			try {
 				const admin = createSupabaseAdminClient();
 				const row = buildSupabaseRow(data, t);
@@ -184,7 +186,7 @@ export async function POST({ request }) {
 
 		// New newsletter subscribers get an instant welcome email (best-effort:
 		// a welcome failure must never fail the lead itself).
-		if (table === 'newsletter_subscriptions' && resend) {
+		if (table === 'newsletter_subscriptions' && resend && !placeholder) {
 			try {
 				const { error } = await resend.emails.send({
 					from: 'Victor at RyderTech <onboarding@rydertech.ng>',

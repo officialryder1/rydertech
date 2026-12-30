@@ -1,24 +1,6 @@
 <script lang="ts">
-	import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '$lib/components/ui/card';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Badge } from '$lib/components/ui/badge';
 	import SEOMeta from '$lib/components/SEOMeta.svelte';
 	import StructuredData from '$lib/components/StructuredData.svelte';
-
-	import {
-		MessageCircle,
-		ArrowLeft,
-		Send,
-		User,
-		Phone,
-		Calendar,
-		MapPin,
-		Bed,
-		Bath,
-		Home,
-		CheckCircle2
-	} from '@lucide/svelte';
 
 	import type { EngineState, ChatMessage, Property, Lead, ConversationStep, LocationKey } from '$lib/propertyChatbot';
 	import {
@@ -30,7 +12,6 @@
 		enterPhone,
 		enterInspectionDate,
 		formatDate,
-		getSampleLead,
 		getProperties,
 		getLocationLabels,
 		LOCATION_LABELS
@@ -40,6 +21,9 @@
 	import { env } from '$env/dynamic/public';
 	import { sendLeadEmail } from '$lib/email';
 	import { page } from '$app/stores';
+	import { tick } from 'svelte';
+	import { reveal } from '$lib/home/motion';
+	import '$lib/styles/brand.css';
 
 	// Capture lead source from URL params
 	const _utmSource = $page.url.searchParams.get('utm_source');
@@ -77,6 +61,24 @@
 	const properties = getProperties();
 	const locationLabels = getLocationLabels();
 
+	const STEPS: ConversationStep[] = ['property_type', 'location', 'property_detail', 'name', 'phone', 'inspection_date'];
+	const stepNumber = $derived(engineState.step === 'complete' ? 7 : STEPS.indexOf(engineState.step) + 1);
+	const collecting = $derived(['name', 'phone', 'inspection_date', 'complete'].includes(engineState.step));
+	const scored = $derived(scoreLeadFromState(engineState));
+	const whatsapp = `https://wa.me/2349033147769?text=${encodeURIComponent('Hello RyderTech, I tried the property chatbot demo and want one for my property business.')}`;
+
+	// The engine's scripted lines promise updates and an inspection that nothing performs, so restate them here.
+	function restate(state: EngineState, content: string): EngineState {
+		const last = state.messages[state.messages.length - 1];
+		return { ...state, messages: [...state.messages.slice(0, -1), { ...last, content }] };
+	}
+
+	// Keyboard users stay in the conversation after the control they used goes away.
+	async function focusNext() {
+		await tick();
+		document.querySelector<HTMLElement>('[data-next]')?.focus({ preventScroll: true });
+	}
+
 	function handleOptionClick(option: string) {
 		const step = engineState.step;
 
@@ -103,11 +105,7 @@
 				engineState = selectProperty(engineState, prop.id);
 			}
 		}
-	}
-
-	function handleInputChange(e: Event) {
-		const target = e.target as HTMLInputElement;
-		inputValue = target.value;
+		focusNext();
 	}
 
 	function handleFormSubmit(e: Event) {
@@ -118,14 +116,22 @@
 		const val = inputValue.trim();
 
 		if (step === 'name') {
-			engineState = enterName(engineState, val);
+			engineState = restate(
+				enterName(engineState, val),
+				`Nice to meet you, ${val}! What is your phone number? This demo does not send property updates or book inspections. Your answer fills in the sample enquiry.`
+			);
 		} else if (step === 'phone') {
 			engineState = enterPhone(engineState, val);
 		} else if (step === 'inspection_date') {
-			engineState = enterInspectionDate(engineState, val);
+			const done = enterInspectionDate(engineState, val);
+			engineState = restate(
+				done,
+				`Thank you, ${done.name}! That is the whole conversation. Nothing has been sent yet, and because the listings are samples, no inspection is booked for ${formatDate(val)}. To send your details to RyderTech, use the form below the enquiry card.`
+			);
 		}
 
 		inputValue = '';
+		focusNext();
 	}
 
 	async function handleLeadCapture(e: Event) {
@@ -185,23 +191,26 @@
 				lead_source: leadSource
 			});
 
-			// Persist to Supabase
-			try {
-				const { error: dbError } = await supabase.from('newsletter_subscriptions').insert([
-					{
-						email: emailInput || `${phoneInput}@lead.com`,
-						source: 'lead_magnet_property_chatbot',
-						subscribed_at: new Date().toISOString(),
-						lead_score: lead.points,
-						lead_tier: lead.tier,
-						lead_source: leadSource
+			// The server saves the lead before emailing. Without an email it can only store the shared
+			// placeholder address, so keep this row: it is the only database record of the phone number.
+			if (!emailInput) {
+				try {
+					const { error: dbError } = await supabase.from('newsletter_subscriptions').insert([
+						{
+							email: `${phoneInput}@lead.com`,
+							source: 'lead_magnet_property_chatbot',
+							subscribed_at: new Date().toISOString(),
+							lead_score: lead.points,
+							lead_tier: lead.tier,
+							lead_source: leadSource
+						}
+					]);
+					if (dbError) {
+						console.error('Property chatbot lead NOT persisted to DB:', dbError.code, dbError.message);
 					}
-				]);
-				if (dbError) {
-					console.error('Property chatbot lead NOT persisted to DB:', dbError.code, dbError.message);
+				} catch (dbErr) {
+					console.warn('Supabase insert failed (property chatbot):', dbErr);
 				}
-			} catch (dbErr) {
-				console.warn('Supabase insert failed (property chatbot):', dbErr);
 			}
 
 			// Store in localStorage for demo preview
@@ -214,6 +223,7 @@
 			leadReceived = leadData;
 		} catch (err) {
 			console.warn('Property chatbot lead capture failed:', err);
+			leadError = 'Your details did not reach us. Try again or message us on WhatsApp.';
 		} finally {
 			isSubmitting = false;
 		}
@@ -223,20 +233,6 @@
 		engineState = initialState();
 		leadSubmitted = false;
 		leadReceived = null;
-	}
-
-	function getStepLabel(step: ConversationStep): string {
-		const labels: Record<ConversationStep, string> = {
-			welcome: 'Intro',
-			property_type: 'Property Type',
-			location: 'Location',
-			property_detail: 'Property Detail',
-			name: 'Name',
-			phone: 'Phone',
-			inspection_date: 'Inspection Date',
-			complete: 'Complete'
-		};
-		return labels[step];
 	}
 
 	function getInputLabel(step: ConversationStep): string {
@@ -265,298 +261,580 @@
 <StructuredData type="SoftwareApplication" />
 <StructuredData type="WebSite" />
 
-<div class="min-h-screen bg-background">
-	<div class="container mx-auto max-w-6xl px-4 py-10">
-		<a
-			href="/labs"
-			class="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"
-			aria-label="Back to Labs"
-		>
-			<ArrowLeft class="h-4 w-4" />
-			Back to Labs
-		</a>
+<svelte:head>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600;12..96,75..100,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+		rel="stylesheet"
+	/>
+</svelte:head>
 
-		<!-- Hero / Header -->
-		<header class="mb-10 max-w-3xl">
-			<Badge variant="secondary" class="mb-3" aria-label="Demo tool">Real Estate Demo</Badge>
-			<h1 class="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-				Property chatbot
-				<span class="text-transparent bg-clip-text bg-gradient-to-r from-[#1E3A8A] to-[#06B6D4]">
-					lead capture
-				</span>
+<div class="brand bot">
+	<header class="hero">
+		<div class="wrap">
+			<nav class="bar" aria-label="RyderTech">
+				<a class="logo" href="/">RYDER<span>TECH</span></a>
+				<a href="/labs">All tools</a>
+				<a href="/services">Services</a>
+				<a class="wide" href="/blog">Blog</a>
+				<a href="/contact">Contact</a>
+			</nav>
+			<h1>
+				<span class="row"><span style="--d: 0">Property chatbot</span></span>
+				<span class="row"><span style="--d: 1">lead capture</span></span>
 			</h1>
-			<p class="mt-4 text-lg text-muted-foreground">
-				Watch the chatbot guide a prospect from property interest to inspection booking, then capture
-				their name, phone, and preferred date as a qualified lead ready for your CRM.
+			<p class="lead">
+				Play the buyer or tenant. Answer the chatbot and watch your answers turn into an enquiry a
+				property team can act on.
 			</p>
-		</header>
+			<p class="note">
+				This is a demo. The replies are scripted, not generated by AI, and the listings and prices are
+				sample data.
+			</p>
+		</div>
+	</header>
 
-		{#if !leadSubmitted}
-			<div class="grid gap-8 lg:grid-cols-[1fr_400px]">
-				<!-- Chat Interface -->
-				<section class="space-y-6">
-					<Card>
-						<CardHeader class="pb-4">
-							<div class="flex items-center gap-2">
-								<div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-									<MessageCircle class="h-5 w-5 text-primary" />
-								</div>
-								<CardTitle class="flex items-center gap-2 text-base">Property Assistant</CardTitle>
-								<Badge variant="outline" class="ml-auto text-xs">
-								Step {engineState.step !== 'complete' ? ['property_type','location','property_detail','name','phone','inspection_date'].indexOf(engineState.step) + 1 : 7}/7
-								</Badge>
-							</div>
-							<CardDescription>Chat with the demo to see how the lead capture flow works</CardDescription>
-						</CardHeader>
-						<CardContent>
-								<!-- Messages -->
-								<div bind:this={messagesContainer} class="mb-4 flex h-[320px] flex-col gap-3 overflow-y-auto rounded-lg bg-slate-50 p-4">
-									{#each engineState.messages as msg, i}
-										<div class="flex gap-3 {msg.role === 'user' ? 'justify-end' : 'justify-start'}">
-											<div
-												class="max-w-[80%] rounded-2xl px-3 py-2 text-sm {msg.role === 'user'
-													? 'bg-primary text-white'
-													: 'bg-white text-slate-800 border border-slate-200'}"
-											>
-												<p class="whitespace-pre-wrap">{msg.content}</p>
-												{#if msg.property}
-													{@const p = msg.property as Property}
-													<div class="mt-2 rounded-lg border border-slate-200 bg-slate-50 p-2">
-														<img
-															src={p.image}
-															alt={p.title}
-															class="mb-1 h-24 w-full rounded object-cover"
-															loading="lazy"
-														/>
-														<p class="font-semibold text-xs text-slate-900">{p.title}</p>
-														<div class="mt-1 flex gap-3 text-[10px] text-slate-600">
-															<span class="flex items-center gap-1"><Bed class="h-3 w-3" />{p.bedrooms} bed</span>
-															<span class="flex items-center gap-1"><Bath class="h-3 w-3" />{p.bathrooms} bath</span>
-															<span class="flex items-center gap-1"><Home class="h-3 w-3" />{p.sqft} sqft</span>
-														</div>
-														<p class="mt-1 font-semibold text-primary text-xs">{p.priceFormatted}</p>
-													</div>
-												{/if}
-												{#if msg.options}
-													<div class="mt-2 flex flex-col gap-1.5">
-														{#each msg.options as opt}
-															<button
-																onclick={() => handleOptionClick(opt)}
-																class="text-left rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:border-primary hover:text-primary transition-all"
-															>
-																{opt}
-															</button>
-														{/each}
-													</div>
-												{/if}
-											</div>
-										</div>
-									{/each}
-								</div>
-
-								<!-- Input for name/phone/date steps -->
-								{#if engineState.step === 'name' || engineState.step === 'phone' || engineState.step === 'inspection_date'}
-									<form onsubmit={handleFormSubmit} class="flex gap-2">
-										<Input
-											type={engineState.step === 'inspection_date' ? 'date' : engineState.step === 'phone' ? 'tel' : 'text'}
-											bind:value={inputValue}
-											placeholder={getInputLabel(engineState.step)}
-											required
-											class="flex-1"
-										/>
-										<Button type="submit" size="sm">
-											<Send class="h-4 w-4" />
-										</Button>
-									</form>
-								{:else if engineState.step !== 'complete'}
-									<div class="text-center text-xs text-slate-500">
-										Pick an option above to continue the conversation.
-									</div>
-								{/if}
-							</CardContent>
-					</Card>
-				</section>
-
-				<!-- Lead capture form (appears after property is selected) -->
-				<aside class="space-y-6">
-					{#if engineState.step === 'name' || engineState.step === 'phone' || engineState.step === 'inspection_date'}
-						<Card>
-							<CardHeader>
-								<CardTitle class="text-lg">Your Lead Details</CardTitle>
-								<CardDescription>The chatbot collected your property interest. Just confirm your details.</CardDescription>
-							</CardHeader>
-							<CardContent>
-								<form onsubmit={handleLeadCapture} class="space-y-3">
-									<div>
-										<label for="lead-name" class="block text-xs font-medium text-slate-600">Full Name</label>
-										<Input id="lead-name" type="text" required placeholder="John Doe" />
-									</div>
-									<div>
-										<label for="lead-phone" class="block text-xs font-medium text-slate-600">Phone</label>
-										<Input id="lead-phone" type="tel" required placeholder="+234 803 000 0000" />
-									</div>
-									<div>
-										<label for="lead-email" class="block text-xs font-medium text-slate-600">Email (optional)</label>
-										<Input id="lead-email" type="email" placeholder="you@business.com" />
-									</div>
-									{#if leadError}
-										<p class="text-xs text-destructive">{leadError}</p>
-									{/if}
-									<Button type="submit" disabled={isSubmitting} class="w-full">
-										{isSubmitting ? 'Submitting...' : 'Capture Lead'}
-									</Button>
-								</form>
-							</CardContent>
-						</Card>
-					{:else if engineState.step === 'property_detail'}
-						<div class="rounded-xl border border-slate-200 bg-slate-50 p-6 text-center">
-							<div class="mb-2 text-3xl"><Home class="h-8 w-8 text-primary" /></div>
-							<p class="text-sm text-slate-600">
-								Select a property in the chat to unlock the lead capture form.
-							</p>
-						</div>
-					{:else}
-						<div class="rounded-xl border border-slate-200 bg-slate-50 p-6 text-center">
-							<div class="mb-2 text-3xl"><MessageCircle class="h-8 w-8 text-muted-foreground/30" /></div>
-							<p class="text-sm text-slate-600">
-								Start the conversation to see the lead capture flow in action.
-							</p>
-						</div>
-					{/if}
-				</aside>
-			</div>
-
-			<!-- Preview: how the lead looks when it arrives -->
-			<section class="mt-12">
-				<h2 class="mb-4 text-lg font-semibold text-foreground">How the lead arrives to your real estate team</h2>
-				<div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-					{#if engineState.selectedProperty}
-						{@const prop = engineState.selectedProperty}
-						{@const scoreObj = scoreLeadFromState(engineState)}
-						<div class="flex items-start gap-3">
-							<div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
-								<User class="h-4 w-4 text-primary" />
-							</div>
-							<div class="flex-1">
-								<div class="flex items-center gap-2">
-									<span class="font-medium text-sm text-foreground">{engineState.name || 'John Doe'}</span>
-									<span class="rounded-full {scoreObj.tier === 'hot' ? 'bg-green-100 text-green-800' : scoreObj.tier === 'warm' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-800'} px-2 py-0.5 text-[10px] font-medium">
-										{scoreObj.tier === 'hot' ? 'Hot Lead' : scoreObj.tier === 'warm' ? 'Warm Lead' : 'Cold Lead'}
-									</span>
-								</div>
-								<p class="text-xs text-muted-foreground">
-									Interested in: {engineState.propertyType === 'buy' ? 'Buying' : 'Renting'} a {prop.bedrooms}-Bedroom {prop.title} in {LOCATION_LABELS[engineState.location || 'wuse']} - {prop.priceFormatted}
-								</p>
-								<div class="mt-2 grid grid-cols-2 gap-2 text-xs text-slate-600">
-									<span class="flex items-center gap-1.5"><Phone class="h-3 w-3" />{engineState.phone || '+234 803 456 7890'}</span>
-									<span class="flex items-center gap-1.5"><Calendar class="h-3 w-3" />Inspection: {formatDate(engineState.inspectionDate) || 'TBD'}</span>
-									<span class="flex items-center gap-1.5"><MapPin class="h-3 w-3" />{LOCATION_LABELS[engineState.location || 'wuse']}, Abuja</span>
-									<span class="flex items-center gap-1.5"><CheckCircle2 class="h-3 w-3" />Lead score: {scoreObj.score}/100</span>
-								</div>
-							</div>
-						</div>
-					{:else}
-						<div class="flex items-start gap-3">
-							<div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
-								<User class="h-4 w-4 text-primary" />
-							</div>
-							<div class="flex-1">
-								<div class="flex items-center gap-2">
-									<span class="font-medium text-sm text-foreground">Sarah Okonkwo</span>
-									<span class="rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-medium text-green-800">Hot Lead</span>
-								</div>
-								<p class="text-xs text-muted-foreground">
-									Interested in: Buying a 4-Bedroom Detached House in Maitama - ₦450,000,000
-								</p>
-								<div class="mt-2 grid grid-cols-2 gap-2 text-xs text-slate-600">
-									<span class="flex items-center gap-1.5"><Phone class="h-3 w-3" />+234 803 456 7890</span>
-									<span class="flex items-center gap-1.5"><Calendar class="h-3 w-3" />Wishlist: 2 Oct 2025</span>
-									<span class="flex items-center gap-1.5"><MapPin class="h-3 w-3" />Maitama, Abuja</span>
-									<span class="flex items-center gap-1.5"><CheckCircle2 class="h-3 w-3" />Lead score: 85/100</span>
-								</div>
-							</div>
-						</div>
-					{/if}
+	<div class="wrap board">
+		<section class="chat" aria-labelledby="chat-h">
+			<div class="chat-head">
+				<span class="avatar" aria-hidden="true">R</span>
+				<div>
+					<h2 id="chat-h">Property assistant</h2>
+					<p>Scripted demo, sample listings</p>
 				</div>
-				<p class="mt-2 text-xs text-slate-500">
-					This is a demo preview. When you complete the flow above, we send the same structured data to your
-					CRM via EmailJS and persist it to Supabase.
-				</p>
-			</section>
-		{:else}
-			<!-- Lead submitted confirmation -->
-			<div class="rounded-2xl border border-green-200 bg-green-50 p-8 text-center">
-				<div class="mb-4 text-4xl"><CheckCircle2 class="h-10 w-10 text-green-600" /></div>
-				<h2 class="mb-2 text-2xl font-bold text-green-800">Lead Captured!</h2>
-				{#if leadReceived}
-					<p class="mb-4 text-sm text-green-700">
-						Thank you, {leadReceived.name}. A RyderTech real estate specialist will contact you at
-						{leadReceived.phone} to confirm your inspection.
-					</p>
-					<div class="mt-6 max-w-sm rounded-lg border border-green-200 bg-white p-4 text-left">
-						<p class="text-xs text-slate-500">Lead details:</p>
-						<p class="font-medium text-sm">Property: {leadReceived.propertyTitle}</p>
-						<p class="text-xs text-slate-600">Location: {leadReceived.location}</p>
-						<p class="text-xs text-slate-600">Interest: {leadReceived.propertyType === 'buy' ? 'Buying' : 'Renting'}</p>
-						<p class="text-xs text-slate-600">Score: {leadReceived.leadScore}/100 ({leadReceived.leadTier})</p>
-					</div>
-				{/if}
-				<button onclick={resetChatbot} class="mt-4 text-sm font-medium text-primary underline">
-					Run another demo
-				</button>
+				<p class="count">Step {stepNumber} of 7</p>
 			</div>
-		{/if}
+			<div class="progress" aria-hidden="true"><i style="width: {(stepNumber / 7) * 100}%"></i></div>
 
-		<!-- FAQ Section for SEO -->
-		<section class="mt-20 max-w-3xl mx-auto" aria-labelledby="faq-heading">
-			<h2 id="faq-heading" class="text-2xl font-bold text-foreground text-center mb-8">Frequently Asked Questions</h2>
-			<div class="space-y-4">
-				<details class="group bg-white rounded-lg border border-slate-200 p-4">
-					<summary class="font-semibold text-blue-600 cursor-pointer list-none flex justify-between items-center">
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+			<div bind:this={messagesContainer} class="log" role="log" aria-label="Conversation" tabindex="0">
+				{#each engineState.messages as msg, i}
+					<div class="msg" class:user={msg.role === 'user'}>
+						<span class="sr-only">{msg.role === 'user' ? 'You:' : 'Assistant:'}</span>
+						<p>{msg.content}</p>
+						{#if msg.property}
+							{@const p = msg.property as Property}
+							<div class="listing">
+								<img
+									src={p.image}
+									alt={p.title}
+									loading="lazy"
+									onerror={(e) => ((e.currentTarget as HTMLImageElement).hidden = true)}
+								/>
+								<strong>{p.title}</strong>
+								<span>{p.bedrooms} bed, {p.bathrooms} bath, {p.sqft} sqft</span>
+								<b>{p.priceFormatted} (sample)</b>
+							</div>
+						{/if}
+						{#if msg.options}
+							{@const current = i === engineState.messages.length - 1}
+							<div class="options">
+								{#each msg.options as opt, j}
+									<button
+										type="button"
+										disabled={!current}
+										data-next={current && j === 0 ? true : undefined}
+										onclick={() => handleOptionClick(opt)}>{opt}</button
+									>
+								{/each}
+							</div>
+						{/if}
+					</div>
+				{/each}
+			</div>
+
+			<div class="composer">
+				{#if engineState.step === 'name' || engineState.step === 'phone' || engineState.step === 'inspection_date'}
+					<form onsubmit={handleFormSubmit}>
+						<label for="chat-input">{getInputLabel(engineState.step)}</label>
+						<div class="send">
+							<input
+								id="chat-input"
+								data-next
+								type={engineState.step === 'inspection_date' ? 'date' : engineState.step === 'phone' ? 'tel' : 'text'}
+								bind:value={inputValue}
+								required
+							/>
+							<button type="submit" class="pill fill">Send</button>
+						</div>
+					</form>
+				{:else if engineState.step === 'complete'}
+					<button type="button" class="pill outline" data-next onclick={resetChatbot}>Start the chat again</button>
+				{:else}
+					<p>Pick an option above to continue the conversation.</p>
+				{/if}
+			</div>
+		</section>
+
+		<aside class="side">
+			<section class="ticket" aria-labelledby="ticket-h">
+				<h2 id="ticket-h">The enquiry your team would get</h2>
+				<dl>
+					<div class:filled={engineState.propertyType}>
+						<dt>Interest</dt>
+						<dd>{engineState.propertyType ? (engineState.propertyType === 'buy' ? 'Buying' : 'Renting') : 'Waiting'}</dd>
+					</div>
+					<div class:filled={engineState.location}>
+						<dt>Location</dt>
+						<dd>{engineState.location ? `${LOCATION_LABELS[engineState.location]}, Abuja` : 'Waiting'}</dd>
+					</div>
+					<div class:filled={engineState.selectedProperty}>
+						<dt>Property</dt>
+						<dd>
+							{engineState.selectedProperty
+								? `${engineState.selectedProperty.title}, ${engineState.selectedProperty.priceFormatted}`
+								: 'Waiting'}
+						</dd>
+					</div>
+					<div class:filled={engineState.name}><dt>Name</dt><dd>{engineState.name || 'Waiting'}</dd></div>
+					<div class:filled={engineState.phone}><dt>Phone</dt><dd>{engineState.phone || 'Waiting'}</dd></div>
+					<div class:filled={engineState.inspectionDate}>
+						<dt>Inspection date</dt>
+						<dd>{formatDate(engineState.inspectionDate) || 'Waiting'}</dd>
+					</div>
+					<div class:filled={engineState.selectedProperty}>
+						<dt>Lead score</dt>
+						<dd>
+							{engineState.selectedProperty
+								? `${scored.score}/100, ${scored.tier === 'hot' ? 'hot' : scored.tier === 'warm' ? 'warm' : 'cool'} lead`
+								: 'Waiting'}
+						</dd>
+					</div>
+				</dl>
+			</section>
+
+			{#if leadSubmitted}
+				<div class="panel" role="status">
+					<h2>Your details reached us</h2>
+					{#if leadReceived}
+						<p>
+							Thank you, {leadReceived.name}. RyderTech has your enquiry about the sample listing
+							{leadReceived.propertyTitle}. No inspection is booked.
+						</p>
+					{/if}
+					<p>Want this for your property business? Tell us about it.</p>
+					<div class="ctas">
+						<a class="pill fill" href={whatsapp} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+						<button type="button" class="pill outline" onclick={resetChatbot}>Run another demo</button>
+					</div>
+				</div>
+			{:else if collecting}
+				<div class="panel">
+					<h2>Send it to RyderTech</h2>
+					<p>This goes to RyderTech, not a property agent. Use your real details if you want to talk about a chatbot like this.</p>
+					<form onsubmit={handleLeadCapture}>
+						<label for="lead-name">Full name</label>
+						<input id="lead-name" type="text" autocomplete="name" required />
+						<label for="lead-phone">Phone</label>
+						<input id="lead-phone" type="tel" autocomplete="tel" required placeholder="+234 803 000 0000" />
+						<label for="lead-email">Email (optional)</label>
+						<input id="lead-email" type="email" autocomplete="email" />
+						{#if leadError}
+							<p class="error" role="alert">
+								{leadError}
+								<a href={whatsapp} target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+							</p>
+						{/if}
+						<button type="submit" class="pill fill" disabled={isSubmitting}>
+							{isSubmitting ? 'Sending…' : 'Send my details'}
+						</button>
+					</form>
+				</div>
+			{/if}
+		</aside>
+	</div>
+
+	<!-- FAQ Section for SEO -->
+	<section class="wrap pad faq" aria-labelledby="faq-heading">
+			<h2 id="faq-heading" class="mega" use:reveal>Frequently asked questions</h2>
+			<div class="answers">
+				<details>
+					<summary>
 						Is this a real property listing?
-						<span class="transition group-open:rotate-180">▼</span>
 					</summary>
-					<p class="mt-2 text-sm text-slate-600">
+					<p>
 						This is a demo tool built by RyderTech to showcase how our chatbots can capture qualified
 						leads for real estate businesses. The property data is simulated for demonstration purposes.
 					</p>
 				</details>
-				<details class="group bg-white rounded-lg border border-slate-200 p-4">
-					<summary class="font-semibold text-blue-600 cursor-pointer list-none flex justify-between items-center">
+				<details>
+					<summary>
 						Can I integrate this with my CRM?
-						<span class="transition group-open:rotate-180">▼</span>
 					</summary>
-					<p class="mt-2 text-sm text-slate-600">
+					<p>
 						We build real chatbots that integrate with any CRM (HubSpot, Salesforce, Airtable, Zoho, or
 						custom webhooks). The lead data is structured JSON ready for any pipeline.
 					</p>
 				</details>
-				<details class="group bg-white rounded-lg border border-slate-200 p-4">
-					<summary class="font-semibold text-blue-600 cursor-pointer list-none flex justify-between items-center">
+				<details>
+					<summary>
 						What data do you collect?
-						<span class="transition group-open:rotate-180">▼</span>
 					</summary>
-					<p class="mt-2 text-sm text-slate-600">
+					<p>
 						Only the lead details you enter (name, phone, email, inspection preference). We never sell
-						data. See our <a href="/privacy" class="text-primary underline">Privacy Policy</a> for details.
+						data. See our <a href="/privacy">Privacy Policy</a> for details.
 					</p>
 				</details>
 			</div>
 		</section>
 
-		<!-- Footer -->
-		<footer class="border-t border-border mt-20 py-8 text-center text-slate-500 text-sm">
-			<p>Powered by RyderTech Labs - AI chatbots for real estate lead generation</p>
-		</footer>
-	</div>
+	<section class="closer">
+		<div class="wrap">
+			<h2 use:reveal>Put this on your listings.</h2>
+			<p>Tell us how enquiries reach you today and we will talk through a chatbot for your business.</p>
+			<div class="ctas">
+				<a class="pill solid" href={whatsapp} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+				<a class="pill ghost" href="/contact?tool=property-chatbot">Contact RyderTech</a>
+			</div>
+			<p class="small">RyderTech Labs demo: a scripted chatbot with sample listings.</p>
+		</div>
+	</section>
 </div>
 
 <style>
-	/* Keep chat messages from wrapping awkwardly on the input area */
-	@media (max-width: 768px) {
-		.container {
-			padding-left: 1rem;
-			padding-right: 1rem;
+	.bot .hero {
+		padding-block: 28px 130px;
+	}
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: 24px;
+		margin-bottom: 56px;
+		font-weight: 600;
+	}
+	.bar a:hover {
+		text-decoration: underline;
+		text-underline-offset: 6px;
+	}
+	.logo {
+		margin-right: auto;
+		font-weight: 800;
+		font-size: 22px;
+	}
+	.logo span {
+		color: #d4af37;
+	}
+	.bot h1 {
+		font-size: clamp(min(48px, 12vw), 7vw, 100px);
+	}
+	.bot .hero .lead {
+		margin-top: 20px;
+	}
+	.note {
+		max-width: 60ch;
+		margin: 16px 0 0;
+		padding: 10px 16px;
+		border: 1px solid #8c9be0;
+		border-radius: 14px;
+	}
+	.board {
+		display: grid;
+		grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+		gap: 24px;
+		align-items: start;
+		margin-top: -80px;
+	}
+	.chat {
+		overflow: hidden;
+		border: 8px solid #0e1533;
+		border-radius: 32px;
+		background: #fff;
+		box-shadow: 0 32px 70px rgb(14 21 51 / 0.3);
+	}
+	.chat-head {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 14px 20px 18px;
+		background: #0e1533;
+		color: #fff;
+	}
+	.chat-head h2,
+	.chat-head p {
+		margin: 0;
+	}
+	.chat-head h2 {
+		font-size: 22px;
+		font-weight: 800;
+		font-stretch: 80%;
+	}
+	.chat-head p {
+		font-size: 14px;
+		color: #d9def7;
+	}
+	.chat-head .count {
+		margin-left: auto;
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+	}
+	.avatar {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		background: #35c6e8;
+		color: #0e1533;
+		font-weight: 800;
+		font-size: 20px;
+	}
+	.progress {
+		height: 6px;
+		background: #c3caf0;
+	}
+	.progress i {
+		display: block;
+		height: 100%;
+		background: #35c6e8;
+		transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	.log {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		height: min(560px, 65vh);
+		min-height: 360px;
+		padding: 20px;
+		overflow-y: auto;
+		background: #eceefa;
+	}
+	.msg {
+		align-self: flex-start;
+		max-width: 85%;
+		padding: 14px 18px;
+		border-radius: 22px 22px 22px 6px;
+		background: #fff;
+		font-size: 17px;
+		overflow-wrap: anywhere;
+		transform-origin: bottom left;
+		animation: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+	}
+	.msg.user {
+		align-self: flex-end;
+		border-radius: 22px 22px 6px 22px;
+		background: #12206b;
+		color: #fff;
+		transform-origin: bottom right;
+	}
+	.msg p {
+		margin: 0;
+		white-space: pre-wrap;
+	}
+	.listing {
+		display: grid;
+		gap: 4px;
+		margin-top: 12px;
+		padding: 10px;
+		border: 2px solid #c3caf0;
+		border-radius: 16px;
+	}
+	.listing img {
+		width: 100%;
+		height: 140px;
+		border-radius: 10px;
+		object-fit: cover;
+		background: #c3caf0;
+	}
+	.options {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-top: 12px;
+	}
+	.options button {
+		padding: 10px 16px;
+		border: 2px solid #12206b;
+		border-radius: 999px;
+		background: #fff;
+		color: #12206b;
+		font: inherit;
+		font-size: 15px;
+		font-weight: 700;
+		text-align: left;
+		cursor: pointer;
+	}
+	.options button:hover:enabled {
+		background: #12206b;
+		color: #fff;
+	}
+	.options button:disabled {
+		border-color: #c3caf0;
+		color: #5a6286;
+		cursor: default;
+	}
+	.composer {
+		padding: 16px 20px;
+	}
+	.composer p {
+		margin: 0;
+		color: #4a5275;
+		text-align: center;
+	}
+	.send {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+	.send input {
+		flex: 1 1 180px;
+		width: auto;
+	}
+	label {
+		display: block;
+		margin-bottom: 6px;
+		font-weight: 600;
+	}
+	input {
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		padding: 12px 14px;
+		border: 2px solid #c3caf0;
+		border-radius: 12px;
+		background: #fff;
+		color: #0e1533;
+		font: inherit;
+		font-size: 18px;
+	}
+	.panel input {
+		margin-bottom: 14px;
+	}
+	button.pill {
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+	}
+	button.pill:disabled {
+		opacity: 0.6;
+		cursor: wait;
+	}
+	.bot .outline {
+		border-color: #12206b;
+		background: #fff;
+		color: #12206b;
+	}
+	.side {
+		display: grid;
+		gap: 24px;
+	}
+	.ticket,
+	.panel {
+		padding: 24px;
+		border-radius: 24px;
+		background: #fff;
+		box-shadow: 0 24px 60px rgb(14 21 51 / 0.16);
+		overflow-wrap: anywhere;
+	}
+	.ticket h2,
+	.panel h2 {
+		margin: 0 0 12px;
+		font-size: 26px;
+		font-weight: 800;
+		font-stretch: 80%;
+		line-height: 1.1;
+	}
+	dl {
+		margin: 0;
+	}
+	dl div {
+		display: grid;
+		grid-template-columns: 7.5rem minmax(0, 1fr);
+		gap: 12px;
+		padding: 10px 8px;
+		border-top: 2px dashed #c3caf0;
+		color: #5a6286;
+	}
+	dd {
+		margin: 0;
+	}
+	dl .filled {
+		color: #0e1533;
+		font-weight: 700;
+		animation: stamp 0.9s ease-out;
+	}
+	.error {
+		color: #a3200d;
+		font-weight: 600;
+	}
+	.error a {
+		text-decoration: underline;
+	}
+	.answers {
+		max-width: 760px;
+		margin-top: 40px;
+	}
+	details {
+		padding-block: 18px;
+		border-top: 2px solid #12206b;
+	}
+	summary {
+		font-size: 20px;
+		font-weight: 700;
+		cursor: pointer;
+	}
+	details p {
+		margin: 10px 0 0;
+		color: #4a5275;
+	}
+	details a {
+		text-decoration: underline;
+	}
+	.bot .ghost {
+		background: transparent;
+	}
+	.bot .closer .small {
+		margin: 32px 0 0;
+		font-size: 14px;
+	}
+	@keyframes pop {
+		from {
+			opacity: 0;
+			transform: translateY(14px) scale(0.9);
+		}
+	}
+	@keyframes stamp {
+		from {
+			background: #bdeefa;
+		}
+	}
+	@media (max-width: 900px) {
+		.board {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	@media (max-width: 640px) {
+		.bar {
+			gap: 14px;
+			margin-bottom: 40px;
+			font-size: 14px;
+		}
+		.bar .wide {
+			display: none;
+		}
+		.logo {
+			font-size: 18px;
+		}
+		.chat {
+			border-width: 5px;
+			border-radius: 24px;
+		}
+		.chat-head,
+		.log,
+		.composer {
+			padding-inline: 12px;
+		}
+		.msg {
+			max-width: 92%;
+		}
+		.ticket,
+		.panel {
+			padding: 20px;
+		}
+		dl div {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
 		}
 	}
 </style>
