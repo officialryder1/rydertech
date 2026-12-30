@@ -8,7 +8,7 @@
   let mobileMenuOpen = $state(false);
   let isMobile = $state(false);
   // The homepage, Work, Services and Contact pages open on a dark hero, so the bar is light-on-dark until you scroll.
-  let onDark = $derived((['/', '/work', '/services', '/contact', '/blog'].includes($page.url.pathname) || $page.url.pathname.startsWith('/blog/')) && !scrolled);
+  let onDark = $derived((['/', '/work', '/services', '/services/ai', '/services/fintech-and-wealthtech', '/services/web-design-in-nigeria', '/about', '/14', '/proof', '/contact', '/blog'].includes($page.url.pathname) || $page.url.pathname.startsWith('/blog/')) && !scrolled);
 
   const navItems = [
         { name: 'Services', href: '/services' },

@@ -1,36 +1,30 @@
 <script lang="ts">
-  import { Cpu, MessageCircle, Zap, Sparkles, Database, Code, CheckCircle, ArrowRight, Globe } from '@lucide/svelte';
-  import { Badge } from "$lib/components/ui/badge";
   import LeadMagnetDownload from '$lib/components/LeadMagnetDownload.svelte';
+  import { reveal } from '$lib/home/motion';
+  import '$lib/styles/brand.css';
 
   const aiServices = [
     {
-      icon: Cpu,
       title: 'AI App Development',
       description: 'Custom AI-powered web and mobile apps with LLM features, recommendation engines, and intelligent workflows built into your product.'
     },
     {
-      icon: MessageCircle,
       title: 'LLM Chatbots & Agents',
       description: 'Conversational assistants and autonomous agents for support, bookings, and tasks - grounded in your business data, on WhatsApp or web.'
     },
     {
-      icon: Zap,
       title: 'ML & Intelligent Automation',
       description: 'Machine-learning models and process automation that cut manual work: forecasting, classification, and document processing.'
     },
     {
-      icon: Sparkles,
       title: 'Computer Vision',
       description: 'Image and video AI for detection, recognition, and inspection - from retail analytics to quality control.'
     },
     {
-      icon: Database,
       title: 'AI-Ready Data & Cloud',
       description: 'Vector databases, MLOps pipelines, and cloud infrastructure that make your AI systems fast, scalable, and reliable.'
     },
     {
-      icon: Code,
       title: 'Custom AI Software',
       description: 'End-to-end AI solutions tailored to your operations - from prototype to production with ongoing monitoring.'
     }
@@ -76,113 +70,268 @@
       ]
     }
   })}</script>`}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600;12..96,75..100,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 </svelte:head>
 
-<div class="min-h-screen bg-white">
-  <!-- Hero Section -->
-  <section class="pt-40 pb-20 px-4 bg-linear-to-br from-slate-950 to-slate-800 text-white">
-    <div class="container mx-auto max-w-6xl">
-      <div class="text-center">
-        <Badge variant="outline" class="mb-4 px-4 py-1 border-white/30 text-white/90">
-          2026 {niche} Studio
-        </Badge>
-        <h1 class="text-4xl md:text-6xl font-black mb-6">
-          Practical <span class="text-cyan-400">AI & ML</span> for Your Business
+<div class="brand">
+  <div class="hero">
+    <section class="wrap split">
+      <div>
+        <h1>
+          <span class="row"><span style="--d: 0">Practical</span> <span style="--d: 1">AI &amp; ML</span></span>
+          <span class="row"><span style="--d: 2">for your</span> <span style="--d: 3">business</span></span>
         </h1>
-        <p class="text-xl text-white/70 max-w-3xl mx-auto mb-8">
-          We engineer AI systems that ship real value - from LLM chatbots and computer vision to ML automation - alongside the web and mobile platforms that put them to work. Serving clients across Lagos, Abuja, Port Harcourt, and worldwide.
+        <p class="lead">
+          We engineer AI systems that ship real value - from LLM chatbots and computer vision to ML automation - alongside the web and
+          mobile platforms that put them to work. Serving clients across Lagos, Abuja, Port Harcourt, and worldwide.
         </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/contact" class="px-8 py-4 bg-cyan-500 text-slate-900 font-bold rounded-xl hover:bg-cyan-400 transition-colors">
-            Book an AI Consult
-          </a>
-          <a href="tel:+2349033147769" class="px-8 py-4 border-2 border-white/30 text-white font-bold rounded-xl hover:bg-white/10 transition-colors">
-            Call: +234 903 314 7769
-          </a>
-        </div>
+        <p class="ctas">
+          <a class="pill solid" href="/contact">Book an AI consult</a>
+          <a class="pill ghost" href="tel:+2349033147769">Call: +234 903 314 7769</a>
+        </p>
+        <p class="studio">2026 {niche} Studio</p>
       </div>
-    </div>
-  </section>
 
-  <!-- AI Services -->
-  <section class="py-20 px-4">
-    <div class="container mx-auto max-w-6xl">
-      <h2 class="text-3xl font-black text-center text-gray-900 mb-12">
-        What We <span class="text-cyan-600">Build</span>
-      </h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {#each aiServices as service}
-          <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="p-2 bg-cyan-100 rounded-lg">
-                <service.icon class="w-6 h-6 text-cyan-600" />
-              </div>
-              <h3 class="font-bold text-lg text-gray-900">{service.title}</h3>
+      <div class="chat">
+        <h2>Where AI pays off</h2>
+        <p class="hint">Tap the job that eats your week.</p>
+        {#each useCases as uc, i (uc.title)}
+          <details name="use-case" open={i === 0}>
+            <summary><h3>{uc.title}</h3></summary>
+            <div class="reply">
+              <p>{uc.text}</p>
+              <a href="/contact">Talk to us about this</a>
             </div>
-            <p class="text-gray-600">{service.description}</p>
-          </div>
+          </details>
         {/each}
       </div>
-    </div>
+    </section>
+  </div>
+
+  <section class="wrap pad">
+    <h2 class="mega" use:reveal>What we build</h2>
+    <ul class="build">
+      {#each aiServices as service (service.title)}
+        <li>
+          <h3><span use:reveal>{service.title}</span></h3>
+          <p>{service.description}</p>
+        </li>
+      {/each}
+    </ul>
   </section>
 
-  <!-- Use Cases -->
-  <section class="py-20 bg-gray-50">
-    <div class="container mx-auto max-w-6xl px-4">
-      <h2 class="text-3xl font-black text-center text-gray-900 mb-12">
-        Where <span class="text-cyan-600">AI Pays Off</span>
-      </h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {#each useCases as uc}
-          <div class="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm">
-            <div class="flex items-center gap-2 mb-2">
-              <CheckCircle class="w-5 h-5 text-cyan-600" />
-              <h3 class="text-lg font-bold text-gray-900">{uc.title}</h3>
-            </div>
-            <p class="text-sm text-gray-600 leading-relaxed">{uc.text}</p>
-          </div>
+  <section class="where">
+    <div class="wrap pad">
+      <h2 class="mega" use:reveal>AI teams serving Nigeria and beyond</h2>
+      <ul class="cities">
+        {#each cities as city (city)}
+          <li>
+            <h3>{city}</h3>
+            <p>AI development</p>
+          </li>
         {/each}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap pad magnet">
+    <LeadMagnetDownload />
+  </section>
+
+  <section class="closer">
+    <div class="wrap">
+      <h2 use:reveal>Ready to put AI to work?</h2>
+      <p>Tell us your workflow - we'll show you the fastest AI win for your business.</p>
+      <div class="ctas">
+        <a class="pill solid" href="/contact">Start your AI project</a>
       </div>
-    </div>
-  </section>
-
-  <!-- Cities We Serve -->
-  <section class="py-20 bg-white">
-    <div class="container mx-auto max-w-6xl px-4">
-      <h2 class="text-3xl font-black text-center text-gray-900 mb-12">
-        AI Teams Serving <span class="text-cyan-600">Nigeria & Beyond</span>
-      </h2>
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        {#each cities as city}
-          <div class="text-center p-4 bg-gray-50 rounded-xl shadow-sm">
-            <Globe class="w-8 h-8 text-cyan-600 mx-auto mb-2" />
-            <h3 class="font-bold text-gray-900">{city}</h3>
-            <p class="text-sm text-gray-600">AI Development</p>
-          </div>
-        {/each}
-      </div>
-    </div>
-  </section>
-
-  <!-- Lead Magnet -->
-  <section class="py-16 px-4 bg-gray-50">
-    <div class="container mx-auto max-w-2xl">
-      <LeadMagnetDownload />
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="py-20 px-4">
-    <div class="container mx-auto max-w-4xl text-center">
-      <h2 class="text-4xl font-black text-gray-900 mb-6">
-        Ready to Put AI to Work?
-      </h2>
-      <p class="text-xl text-gray-600 mb-8">
-        Tell us your workflow - we'll show you the fastest AI win for your business.
-      </p>
-      <a href="/contact" class="inline-block px-8 py-4 bg-linear-to-r from-cyan-600 to-blue-700 text-white font-bold rounded-xl hover:shadow-xl transition-all">
-        Start Your AI Project
-      </a>
     </div>
   </section>
 </div>
+
+<style>
+  .split {
+    display: grid;
+    gap: 56px 48px;
+    align-items: start;
+  }
+  .split > div {
+    min-width: 0;
+  }
+  @media (min-width: 960px) {
+    .split {
+      grid-template-columns: 1.1fr 1fr;
+    }
+  }
+  .split .lead {
+    margin: 28px 0;
+  }
+  .studio {
+    margin: 24px 0 0;
+    font-size: 14px;
+    color: #b7c0ee;
+  }
+
+  /* The chat: each job is a message you send, the answer comes back. */
+  .chat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 20px;
+    border-radius: 28px;
+    background: #f4f5fa;
+    color: #0e1533;
+  }
+  .chat h2 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 800;
+    font-stretch: 85%;
+    line-height: 1.1;
+  }
+  .hint {
+    margin: 0 0 8px;
+    color: #4a5275;
+  }
+  details {
+    display: flex;
+    flex-direction: column;
+  }
+  summary {
+    width: fit-content;
+    max-width: 90%;
+    margin-left: auto;
+    padding: 10px 16px;
+    border-radius: 18px 18px 4px 18px;
+    background: #fff;
+    border: 1px solid #c3c9e4;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    border-color: #12206b;
+  }
+  details[open] summary {
+    background: #12206b;
+    border-color: #12206b;
+    color: #fff;
+  }
+  summary h3 {
+    margin: 0;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .reply {
+    width: fit-content;
+    max-width: 90%;
+    margin-top: 10px;
+    padding: 14px 16px;
+    border-radius: 18px 18px 18px 4px;
+    background: #cdf0f9;
+    animation: reply 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+  .reply p {
+    margin: 0 0 8px;
+  }
+  .reply a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Services: a ruled list, each name framed the way a vision model boxes what it finds. */
+  .build {
+    margin-top: 48px !important;
+  }
+  .build li {
+    display: grid;
+    gap: 12px 48px;
+    padding: 28px 0;
+    border-top: 1px solid #c3c9e4;
+  }
+  .build h3 {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    font-stretch: 85%;
+    line-height: 1.15;
+  }
+  .build h3 span {
+    --c: linear-gradient(#1493b8 0 0);
+    display: inline-block;
+    padding: 8px 12px;
+    background:
+      var(--c) 0 0 / 18px 3px, var(--c) 0 0 / 3px 18px,
+      var(--c) 100% 0 / 18px 3px, var(--c) 100% 0 / 3px 18px,
+      var(--c) 0 100% / 18px 3px, var(--c) 0 100% / 3px 18px,
+      var(--c) 100% 100% / 18px 3px, var(--c) 100% 100% / 3px 18px;
+    background-repeat: no-repeat;
+  }
+  .build h3 span:global(.pre) {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+  .build h3 span:global(.pre.in) {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s,
+      transform 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  .build p {
+    max-width: 56ch;
+    margin: 0;
+    padding-left: 12px;
+    font-size: 18px;
+    color: #4a5275;
+  }
+  @media (min-width: 860px) {
+    .build li {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+  }
+
+  /* Cities */
+  .where {
+    background: #fff;
+  }
+  .cities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    margin-top: 48px !important;
+  }
+  .cities h3 {
+    margin: 0;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 800;
+    font-stretch: 80%;
+    line-height: 1;
+    color: #12206b;
+  }
+  .cities p {
+    margin: 4px 0 0;
+    color: #4a5275;
+  }
+
+  .magnet {
+    max-width: 720px;
+  }
+
+  @keyframes reply {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+    }
+  }
+</style>
