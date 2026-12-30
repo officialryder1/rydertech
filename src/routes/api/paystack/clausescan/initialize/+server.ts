@@ -1,19 +1,27 @@
 import { json } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
+import { z } from 'zod';
 import { CLAUSESCAN_PRICE_NGN, CLAUSESCAN_PRODUCT } from '$lib/clauseScan';
+import { REFERENCE_PREFIX } from '$lib/clauseScanPayment';
+import { take } from '$lib/server/usageLimit';
+import { LIMIT_MESSAGES } from '$lib/usageLimit';
 
 const SECRET = env.PAYSTACK_SECRET_KEY;
 const SITE_URL = env.PUBLIC_SITE_URL ?? 'https://www.rydertech.ng';
+const schema = z.object({
+	email: z.string().email(),
+	reference: z.string().startsWith(REFERENCE_PREFIX).max(100).regex(/^[A-Za-z0-9.=-]+$/)
+});
 
-export const POST: import('./$types').RequestHandler = async ({ request }) => {
+export const POST: import('./$types').RequestHandler = async ({ request, getClientAddress }) => {
 	if (!SECRET) return json({ error: 'Paystack secret not configured.' }, { status: 500 });
 
-	const body = await request.json().catch(() => ({}));
-	const { email, reference } = body as { email?: string; reference?: string };
+	const parsed = schema.safeParse(await request.json().catch(() => null));
+	if (!parsed.success) return json({ error: 'Enter a valid email address.' }, { status: 400 });
+	const { email, reference } = parsed.data;
 
-	if (!email || !reference) {
-		return json({ error: 'Email and reference are required.' }, { status: 400 });
-	}
+	const verdict = await take('payStart', getClientAddress());
+	if (verdict !== 'ok') return json({ error: LIMIT_MESSAGES[verdict] }, { status: 429 });
 
 	const callbackUrl = `${SITE_URL}/checkout/clausescan-success?reference=${encodeURIComponent(reference)}`;
 
