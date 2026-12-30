@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Globe, CheckCircle } from '@lucide/svelte';
-  import { Badge } from "$lib/components/ui/badge";
   import LeadMagnetDownload from '$lib/components/LeadMagnetDownload.svelte';
-  
+  import { reveal } from '$lib/home/motion';
+  import '$lib/styles/brand.css';
+
   const services = [
     { title: 'Responsive Website Design', description: 'Mobile-friendly websites that work perfectly on all devices' },
     { title: 'E-commerce Development', description: 'Online stores with secure payment integration for Nigerian businesses' },
@@ -11,10 +11,18 @@
     { title: 'SEO-Optimized Websites', description: 'Websites built to rank high on Google Nigeria search results' },
     { title: 'Website Maintenance', description: 'Ongoing support and updates for Nigerian websites' }
   ];
-  
+
   const cities = ['Lagos', 'Abuja', 'Port Harcourt', 'Ibadan', 'Kano', 'Benin City', 'Aba', 'Onitsha'];
 
   const niche = "Web & AI Software Nigeria";
+
+  // The hero demo: one mock page shown at three screen widths.
+  const screens = [
+    { id: 'phone', label: 'Phone', width: '340px' },
+    { id: 'tablet', label: 'Tablet', width: '680px' },
+    { id: 'computer', label: 'Computer', width: '100%' }
+  ];
+  let screen = $state(screens[2]);
 </script>
 
 <svelte:head>
@@ -22,7 +30,13 @@
   <link rel="canonical" href="https://www.rydertech.ng/services/web-design-in-nigeria" />
   <meta name="description" content="RyderTech is a Nigerian web & AI software studio. We build professional, responsive websites and add intelligence - LLM chatbots, automation, and computer vision - for businesses across Lagos, Abuja, and all Nigerian cities." />
   <meta name="keywords" content="web design Nigeria, website development Nigeria, Nigerian web agency, Lagos web design, Abuja website developers, e-commerce Nigeria" />
-  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600;12..96,75..100,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
   {@html `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Service",
@@ -69,94 +83,358 @@
   })}</script>`}
 </svelte:head>
 
-<div class="min-h-screen bg-white">
-  <!-- Hero Section -->
-  <section class="pt-40 pb-20 px-4 bg-linear-to-br from-blue-50 to-white">
-    <div class="container mx-auto max-w-6xl">
-      <div class="text-center">
-        <Badge variant="outline" class="mb-4 px-4 py-1 border-primary/30 text-primary">
-          2026 {niche} Specialized Agency
-        </Badge>
-        <h1 class="text-4xl md:text-6xl font-black text-gray-900 mb-6">
-          Professional <span class="text-blue-600">Web &amp; AI Software Studio</span> in Nigeria
-        </h1>
-        <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-          We create stunning, responsive websites for Nigerian businesses that convert visitors into customers. Serving clients across Lagos, Abuja, Port Harcourt, and all Nigerian cities.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/contact" class="px-8 py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors">
-            Get Free Website Quote
-          </a>
-          <a href="tel:+2349033147769" class="px-8 py-4 border-2 border-blue-600 text-blue-600 font-bold rounded-xl hover:bg-blue-50 transition-colors">
-            Call: +234 903 314 7769
-          </a>
+<div class="brand">
+  <div class="hero">
+    <section class="wrap">
+      <div class="intro">
+        <h1>Professional web &amp; AI software studio in Nigeria</h1>
+        <div class="pitch">
+          <p class="lead">
+            We create stunning, responsive websites for Nigerian businesses that convert visitors into customers. Serving clients across Lagos, Abuja, Port Harcourt, and all Nigerian cities.
+          </p>
+          <p class="from">Websites start at <strong>₦500,000</strong></p>
+          <p class="ctas">
+            <a class="pill solid" href="/contact">Get free website quote</a>
+            <a class="pill ghost" href="tel:+2349033147769">Call: +234 903 314 7769</a>
+          </p>
+          <p class="niche">2026 {niche} Specialized Agency</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Services -->
-  <section class="py-20 px-4">
-    <div class="container mx-auto max-w-6xl">
-      <h2 class="text-3xl font-black text-center text-gray-900 mb-12">
-        Web Design Services for <span class="text-blue-600">Nigerian Businesses</span>
-      </h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {#each services as service}
-          <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="p-2 bg-blue-100 rounded-lg">
-                <CheckCircle class="w-6 h-6 text-blue-600" />
+      <div class="demo">
+        <div class="switch" role="group" aria-label="Preview the example page on a screen size">
+          {#each screens as s (s.id)}
+            <button type="button" aria-pressed={screen.id === s.id} onclick={() => (screen = s)}>{s.label}</button>
+          {/each}
+        </div>
+        <div class="device" style="max-width: {screen.width}" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i><span>yourbusiness.ng</span></div>
+          <div class="view">
+            <div class="site">
+              <div class="nav"><b>Your business</b><span>Shop</span><span>About</span><span>Contact</span></div>
+              <div class="head">
+                <div>
+                  <strong>What you sell, said clearly</strong>
+                  <p>Your customers find you, see what you offer and get in touch.</p>
+                  <em>Order now</em>
+                </div>
+                <div class="photo">Your photo</div>
               </div>
-              <h3 class="font-bold text-lg text-gray-900">{service.title}</h3>
+              <div class="items"><span>Product</span><span>Product</span><span>Product</span></div>
             </div>
-            <p class="text-gray-600">{service.description}</p>
           </div>
-        {/each}
+        </div>
+        <p class="hint">An example layout. Switch screens to see one page rearrange itself.</p>
       </div>
-    </div>
+    </section>
+  </div>
+
+  <section class="wrap pad">
+    <h2 class="mega" use:reveal>Web design services for Nigerian businesses</h2>
+    <ul class="services">
+      {#each services as service (service.title)}
+        <li>
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+        </li>
+      {/each}
+    </ul>
+    <p class="ask"><a class="pill fill" href="/contact">Ask for a quote</a></p>
   </section>
 
-  <!-- Cities We Serve -->
-  <section class="py-20 bg-gray-50">
-    <div class="container mx-auto max-w-6xl px-4">
-      <h2 class="text-3xl font-black text-center text-gray-900 mb-12">
-        Web Design Services Across <span class="text-blue-600">Nigeria</span>
-      </h2>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {#each cities as city}
-          <div class="text-center p-4 bg-white rounded-xl shadow-sm">
-            <Globe class="w-8 h-8 text-blue-600 mx-auto mb-2" />
-            <h3 class="font-bold text-gray-900">{city}</h3>
-            <p class="text-sm text-gray-600">Web Design Services</p>
-          </div>
+  <section class="places">
+    <div class="wrap pad">
+      <h2 class="mega" use:reveal>Web design services across Nigeria</h2>
+      <p class="sub">We provide web design services to businesses in every state across Nigeria</p>
+      <ul>
+        {#each cities as city (city)}
+          <li>
+            <h3>{city}</h3>
+            <p>Web design services</p>
+          </li>
         {/each}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap pad guide">
+    <div>
+      <h2 class="mega" use:reveal>Not ready to talk yet?</h2>
+      <p class="sub">Read about costs first, then ask us for a quote.</p>
+    </div>
+    <LeadMagnetDownload />
+  </section>
+
+  <section class="closer">
+    <div class="wrap">
+      <h2 use:reveal>Ready to get your Nigerian business online?</h2>
+      <p>Join hundreds of Nigerian businesses that trust RyderTech for their web design needs.</p>
+      <div class="ctas">
+        <a class="pill solid" href="/contact">Start your website project today</a>
+        <a class="pill ghost" href="tel:+2349033147769">Call: +234 903 314 7769</a>
       </div>
-      <p class="text-center text-gray-600 mt-8">
-        We provide web design services to businesses in every state across Nigeria
-      </p>
-    </div>
-  </section>
-
-  <!-- Lead Magnet: Website Cost Guide -->
-  <section class="py-16 px-4 bg-gray-50">
-    <div class="container mx-auto max-w-2xl">
-      <LeadMagnetDownload />
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="py-20 px-4">
-    <div class="container mx-auto max-w-4xl text-center">
-      <h2 class="text-4xl font-black text-gray-900 mb-6">
-        Ready to Get Your Nigerian Business Online?
-      </h2>
-      <p class="text-xl text-gray-600 mb-8">
-        Join hundreds of Nigerian businesses that trust RyderTech for their web design needs.
-      </p>
-      <a href="/contact" class="inline-block px-8 py-4 bg-linear-to-r from-blue-600 to-blue-700 text-white font-bold rounded-xl hover:shadow-xl transition-all">
-        Start Your Website Project Today
-      </a>
     </div>
   </section>
 </div>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 32px 56px;
+    align-items: end;
+  }
+  .intro > * {
+    min-width: 0;
+  }
+  .intro h1 {
+    font-size: clamp(min(48px, 13vw), 7vw, 92px);
+    animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  }
+  @media (min-width: 960px) {
+    .intro {
+      grid-template-columns: 1.1fr 1fr;
+    }
+  }
+  .lead {
+    margin: 0 0 20px;
+  }
+  .from {
+    margin: 0 0 20px;
+    font-size: 18px;
+  }
+  .from strong {
+    font-size: 28px;
+    color: #f2b92c;
+  }
+  .niche {
+    margin: 20px 0 0;
+    font-size: 14px;
+    color: #b4bce8;
+  }
+
+  /* Demo browser */
+  .demo {
+    margin-top: 56px;
+  }
+  .switch {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .switch button {
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 2px solid #8c9be0;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .switch button[aria-pressed='true'] {
+    background: #35c6e8;
+    border-color: #35c6e8;
+    color: #0e1533;
+  }
+  .device {
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #fff;
+    color: #0e1533;
+    transition: max-width 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #e4e7f3;
+  }
+  .bar i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #8c9be0;
+  }
+  .bar span {
+    flex: 1;
+    min-width: 0;
+    margin-left: 8px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .view {
+    container-type: inline-size;
+  }
+  .site {
+    display: grid;
+    gap: 20px;
+    padding: 18px;
+  }
+  .nav {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+  }
+  .nav b {
+    margin-right: auto;
+  }
+  .nav span {
+    display: none;
+  }
+  .head {
+    display: grid;
+    gap: 16px;
+  }
+  .head strong {
+    display: block;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-stretch: 85%;
+    font-size: clamp(30px, 6cqi, 60px);
+    line-height: 1;
+  }
+  .head p {
+    margin: 10px 0 14px;
+    color: #4a5275;
+  }
+  .head em {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: #12206b;
+    color: #fff;
+    font-style: normal;
+    font-weight: 700;
+  }
+  .photo,
+  .items span {
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .photo {
+    min-height: 130px;
+    background: #f2b92c;
+  }
+  .items {
+    display: grid;
+    gap: 10px;
+  }
+  .items span {
+    min-height: 56px;
+    background: #e4e7f3;
+  }
+  @container (min-width: 520px) {
+    .nav span {
+      display: inline;
+    }
+    .items {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @container (min-width: 700px) {
+    .site {
+      padding: 28px 36px;
+    }
+    .head {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+    }
+    .photo {
+      min-height: 200px;
+    }
+  }
+  .hint {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: #b4bce8;
+  }
+
+  /* Services */
+  .services {
+    display: grid;
+    column-gap: 56px;
+    margin-top: 48px !important;
+  }
+  @media (min-width: 800px) {
+    .services {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .services li {
+    padding: 24px 0;
+    border-top: 3px solid #12206b;
+  }
+  .services h3 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 800;
+    font-stretch: 85%;
+    line-height: 1.1;
+  }
+  .services p {
+    margin: 0;
+    max-width: 44ch;
+    color: #4a5275;
+  }
+  .ask {
+    margin: 24px 0 0;
+  }
+
+  /* Cities */
+  .places {
+    background: #f2b92c;
+  }
+  .places .sub {
+    color: #0e1533;
+  }
+  .places ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 24px 48px;
+  }
+  .places h3 {
+    margin: 0;
+    font-size: clamp(40px, 7vw, 88px);
+    font-weight: 800;
+    font-stretch: 78%;
+    line-height: 1;
+  }
+  .places li p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Cost guide */
+  .guide {
+    display: grid;
+    gap: 16px 56px;
+    align-items: start;
+  }
+  .guide > :global(*) {
+    min-width: 0;
+  }
+  @media (min-width: 960px) {
+    .guide {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.5em) scaleX(1.08);
+      transform-origin: left;
+    }
+  }
+</style>

@@ -1,258 +1,477 @@
-<script>
-    import {
-        Globe, Sparkles, Target, Users, Award, Rocket, Code2, ShieldCheck,
-        ArrowRight, Mail, MessageCircle, Zap, Compass, Layers, Heart, Eye, Flag, MapPin, Check
-    } from '@lucide/svelte';
-    import { Button } from '$lib/components/ui/button';
-    import { Card, CardDescription, CardTitle } from '$lib/components/ui/card';
-    import { Badge } from '$lib/components/ui/badge';
-    import { fade, fly } from 'svelte/transition';
-    import { cubicOut } from 'svelte/easing';
+<script lang="ts">
+	import { reveal } from '$lib/home/motion';
+	import '$lib/styles/brand.css';
 
-    const stats = [
-        { icon: Rocket, value: '100+', label: 'Products shipped' },
-        { icon: Users, value: '50+', label: 'Clients served' },
-        { icon: Award, value: '99%', label: 'Client satisfaction' },
-        { icon: Globe, value: 'Worldwide', label: 'Remote delivery' }
-    ];
+	const stats = [
+		{ value: '100+', label: 'Products shipped' },
+		{ value: '50+', label: 'Clients served' },
+		{ value: '99%', label: 'Client satisfaction' },
+		{ value: 'Worldwide', label: 'Remote delivery' }
+	];
 
-    const values = [
-        { icon: Target, title: 'Outcome obsession', description: 'We measure success by the result, not the deliverable - revenue, efficiency, and growth.' },
-        { icon: Sparkles, title: 'Craft', description: 'Senior engineers and designers. No shortcuts, no template slop. Every line earns its place.' },
-        { icon: ShieldCheck, title: 'Trust & discretion', description: 'NDA-grade handling of your data, your IP, and the details you would not post publicly.' },
-        { icon: Globe, title: 'Global standard', description: 'We build to the bar of the best studios in the world - then price for the markets we know best.' }
-    ];
+	const regions = [
+		{ id: 'abuja', name: 'Abuja', note: 'HQ: strategy and delivery' },
+		{ id: 'lagos', name: 'Lagos', note: 'Commercial and fintech hub' },
+		{ id: 'ph', name: 'Port Harcourt', note: 'Enterprise and energy' },
+		{ id: 'remote', name: 'Remote / Worldwide', note: 'Async, borderless delivery' }
+	];
 
-    const process = [
-        { icon: Compass, step: '01', title: 'Discover', description: 'We pressure-test the idea, map the users, and define what "winning" looks like in numbers.' },
-        { icon: Layers, step: '02', title: 'Design', description: 'Product-thinking and interface design that feel inevitable - fast, clear, and on-brand.' },
-        { icon: Code2, step: '03', title: 'Build', description: 'Modern web, mobile, and cloud stacks with AI baked in where it actually moves the needle.' },
-        { icon: Rocket, step: '04', title: 'Scale', description: 'We ship, measure, and harden - then hand you the keys with docs and a path to scale.' }
-    ];
+	const values = [
+		{ title: 'Outcome obsession', description: 'We measure success by the result, not the deliverable: revenue, efficiency and growth.' },
+		{ title: 'Craft', description: 'Senior engineers and designers. No shortcuts, no template slop. Every line earns its place.' },
+		{ title: 'Trust and discretion', description: 'NDA-grade handling of your data, your IP and the details you would not post publicly.' },
+		{ title: 'Global standard', description: 'We build to the bar of the best studios in the world, then price for the markets we know best.' }
+	];
 
-    const regions = [
-        { icon: MapPin, name: 'Lagos', note: 'Commercial & fintech hub' },
-        { icon: MapPin, name: 'Abuja', note: 'HQ - strategy & delivery' },
-        { icon: MapPin, name: 'Port Harcourt', note: 'Enterprise & energy' },
-        { icon: Globe, name: 'Remote / Worldwide', note: 'Async, borderless delivery' }
-    ];
+	const process = [
+		{ title: 'Discover', description: 'We pressure-test the idea, map the users and define what winning looks like in numbers.' },
+		{ title: 'Design', description: 'Product thinking and interface design that feel inevitable: fast, clear and on-brand.' },
+		{ title: 'Build', description: 'Modern web, mobile and cloud stacks, with AI where it actually moves the needle.' },
+		{ title: 'Scale', description: 'We ship, measure and harden, then hand you the keys with docs and a path to scale.' }
+	];
 
-    // Honest leadership: real founder anchored; disciplines shown as functions (no invented people).
-    const leadership = [
-        { initials: 'VK', name: 'Victor Kenneth N', role: 'Founder & CEO', bio: '6+ years building software and the companies behind it. Sets the bar for craft and client outcomes.' }
-    ];
-    const disciplines = [
-        { initials: 'ENG', name: 'Engineering', note: 'Web, mobile & cloud' },
-        { initials: 'AI', name: 'AI & ML', note: 'LLMs, vision, automation' },
-        { initials: 'UX', name: 'Product Design', note: 'Research & interface' },
-        { initials: 'CS', name: 'Client Success', note: 'Delivery & support' }
-    ];
+	// Real founder only; disciplines are shown as functions, not invented people.
+	const disciplines = [
+		{ name: 'Engineering', note: 'Web, mobile and cloud' },
+		{ name: 'AI and ML', note: 'LLMs, vision, automation' },
+		{ name: 'Product design', note: 'Research and interface' },
+		{ name: 'Client success', note: 'Delivery and support' }
+	];
 </script>
 
 <svelte:head>
-    <title>About RyderTech - Software & AI Studio, Built for the World</title>
-    <link rel="canonical" href="https://www.rydertech.ng/about" />
-    <meta name="description" content="RyderTech is a software and AI studio born in Nigeria and built for a global stage - engineering web, mobile, and AI products that compete worldwide." />
-    <meta property="og:title" content="About RyderTech - Software & AI Studio" />
-    <meta property="og:description" content="Born in Nigeria. Built for the world. We engineer web, mobile, and AI products that compete on a global stage." />
-    <meta property="og:url" content="https://www.rydertech.ng/about" />
-    <meta name="twitter:card" content="summary_large_image" />
+	<title>About RyderTech - Software & AI Studio, Built for the World</title>
+	<link rel="canonical" href="https://www.rydertech.ng/about" />
+	<meta name="description" content="RyderTech is a software and AI studio born in Nigeria and built for a global stage - engineering web, mobile, and AI products that compete worldwide." />
+	<meta property="og:title" content="About RyderTech - Software & AI Studio" />
+	<meta property="og:description" content="Born in Nigeria. Built for the world. We engineer web, mobile, and AI products that compete on a global stage." />
+	<meta property="og:url" content="https://www.rydertech.ng/about" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600;12..96,75..100,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+		rel="stylesheet"
+	/>
 </svelte:head>
 
-<div class="min-h-screen bg-white overflow-hidden">
+<div class="brand about">
+	<div class="hero">
+		<section class="wrap split">
+			<div>
+				<h1>
+					<span class="row"><span style="--d: 0">Born in</span> <span style="--d: 1">Africa.</span></span>
+					<span class="row"><span style="--d: 2">Built for</span> <span style="--d: 3">the <em>world.</em></span></span>
+				</h1>
+				<p class="lead">
+					RyderTech is a software and AI studio. We engineer web, mobile and cloud products to a global standard, then ship them
+					from Lagos to London, Abuja to anywhere.
+				</p>
+				<p class="ctas">
+					<a class="pill solid" href="/contact">Start a project</a>
+					<a class="pill ghost" href="/work">See our work</a>
+				</p>
+			</div>
 
-    <!-- HERO (dark, international) -->
-    <section class="relative pt-32 pb-24 px-4 overflow-hidden bg-gradient-to-br from-[#0f1e4d] via-[#1E40AF] to-[#0b1228] text-white">
-        <div class="absolute -top-32 -right-24 w-[26rem] h-[26rem] rounded-full bg-[#06B6D4]/20 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-32 -left-24 w-[22rem] h-[22rem] rounded-full bg-[#D4AF37]/20 blur-3xl pointer-events-none"></div>
+			<div class="reach">
+				<h2>Where we build</h2>
+				<div class="orbit">
+					<i class="ring outer" aria-hidden="true"></i>
+					<i class="ring inner" aria-hidden="true"></i>
+					<i class="sweep" aria-hidden="true"></i>
+					<ul>
+						{#each regions as r (r.id)}
+							<li class={r.id}><strong>{r.name}</strong> <span>{r.note}</span></li>
+						{/each}
+					</ul>
+				</div>
+				<p>Local roots, borderless delivery. We work in your timezone when it matters and async when it doesn't.</p>
+			</div>
+		</section>
 
-        <div class="container mx-auto max-w-6xl relative z-10" in:fade={{ duration: 500 }}>
-            <div class="inline-flex items-center space-x-2 bg-white/10 border border-white/20 rounded-full px-4 py-2 text-sm text-white/90 font-semibold mb-6">
-                <div class="w-2 h-2 bg-[#D4AF37] rounded-full animate-pulse"></div>
-                <span>About RyderTech</span>
-            </div>
+		<dl class="wrap stats">
+			{#each stats as s (s.label)}
+				<div>
+					<dt>{s.label}</dt>
+					<dd>{s.value}</dd>
+				</div>
+			{/each}
+		</dl>
+	</div>
 
-            <h1 class="text-5xl md:text-7xl font-black leading-tight">
-                Born in Africa.<br />Built for the <span class="text-[#FBBF24]">world.</span>
-            </h1>
+	<section class="wrap pad">
+		<h2 class="mega" use:reveal>A global bar and a founder's obsession</h2>
+		<div class="story">
+			<p class="belief">
+				Businesses in Nigeria and across Africa deserve software as sharp, fast and reliable as anything shipped from Silicon
+				Valley or London, without the enterprise price tag or the hand-off to juniors.
+			</p>
+			<div>
+				<p>RyderTech started with that simple, stubborn belief.</p>
+				<p>
+					Six years on, we engineer production-grade web apps, mobile products and AI systems for founders, enterprises and
+					governments, with the same discipline we'd demand for our own company.
+				</p>
+				<p>We are not an agency that disappears after launch. We are the technical co-founder you wish you'd hired earlier.</p>
+			</div>
+		</div>
+	</section>
 
-            <p class="text-xl md:text-2xl text-white/80 max-w-3xl mt-6 leading-relaxed">
-                RyderTech is a software &amp; AI studio that engineers web, mobile, and cloud products
-                to a global standard - then ships them from Lagos to London, Abuja to anywhere.
-            </p>
+	<section class="white">
+		<div class="wrap pad">
+			<h2 class="mega" use:reveal>Four standards we never trade</h2>
+			<p class="sub">They show up in every engagement, from first call to final deploy.</p>
+			<ul class="values">
+				{#each values as v (v.title)}
+					<li>
+						<h3>{v.title}</h3>
+						<p>{v.description}</p>
+					</li>
+				{/each}
+			</ul>
+		</div>
+	</section>
 
-            <div class="flex flex-col sm:flex-row gap-4 mt-10">
-                <a href="/contact">
-                    <Button size="lg" variant="secondary" class="text-base font-bold">
-                        Start a project <ArrowRight class="w-5 h-5 ml-2" />
-                    </Button>
-                </a>
-                <a href="/work">
-                    <Button size="lg" variant="outline" class="text-base border-white/40 text-white hover:bg-white/10">
-                        See our work
-                    </Button>
-                </a>
-            </div>
+	<section class="wrap pad">
+		<h2 class="mega" use:reveal>From idea to scale, in four moves</h2>
+		<p class="sub">A clear, senior-led process. No mystery, no junior gap.</p>
+		<ol class="moves" use:reveal>
+			{#each process as p, i (p.title)}
+				<li style="--i: {i}">
+					<span class="n">{i + 1}</span>
+					<h3>{p.title}</h3>
+					<p>{p.description}</p>
+				</li>
+			{/each}
+		</ol>
+	</section>
 
-            <!-- stat band -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16">
-                {#each stats as s}
-                    <div class="glass-card rounded-2xl px-6 py-7 text-center border border-white/20">
-                        <s.icon class="w-7 h-7 mx-auto mb-3 text-[#FBBF24]" />
-                        <div class="text-2xl md:text-3xl font-black">{s.value}</div>
-                        <div class="text-white/70 text-sm mt-1">{s.label}</div>
-                    </div>
-                {/each}
-            </div>
-        </div>
-    </section>
+	<section class="white">
+		<div class="wrap pad">
+			<h2 class="mega" use:reveal>Senior by default</h2>
+			<p class="sub">The people who own your outcome, and the disciplines behind every build.</p>
+			<div class="team">
+				<div class="founder">
+					<span class="initials" aria-hidden="true">VK</span>
+					<h3>Victor Kenneth N</h3>
+					<p class="role">Founder and CEO</p>
+					<p>6+ years building software and the companies behind it. Sets the bar for craft and client outcomes.</p>
+				</div>
+				<ul class="disciplines">
+					{#each disciplines as d (d.name)}
+						<li><h3>{d.name}</h3> <span>{d.note}</span></li>
+					{/each}
+				</ul>
+			</div>
+		</div>
+	</section>
 
-    <!-- STORY + WHERE WE BUILD -->
-    <section class="px-4 py-20">
-        <div class="container mx-auto max-w-6xl">
-            <div class="grid lg:grid-cols-2 gap-12 items-start">
-                <div in:fly={{ y: 24, duration: 500, easing: cubicOut }}>
-                    <Badge class="mb-4 bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20">Our Story</Badge>
-                    <h2 class="text-3xl md:text-4xl font-black mb-5 leading-tight">A studio with a global bar and a founder's obsession.</h2>
-                    <p class="text-lg text-gray-600 leading-relaxed mb-4">
-                        RyderTech started with a simple, stubborn belief: businesses in Nigeria and across Africa
-                        deserve software that is as sharp, fast, and reliable as anything shipped from Silicon Valley or London -
-                        without the enterprise price tag or the hand-off to juniors.
-                    </p>
-                    <p class="text-lg text-gray-600 leading-relaxed mb-4">
-                        Six years on, we engineer production-grade web apps, mobile products, and AI systems for founders,
-                        enterprises, and governments - and we do it with the same discipline we'd demand for our own company.
-                    </p>
-                    <p class="text-lg text-gray-600 leading-relaxed">
-                        We are not an agency that disappears after launch. We are the technical co-founder you wish you'd hired earlier.
-                    </p>
-                </div>
-
-                <div in:fly={{ y: 24, duration: 500, delay: 80, easing: cubicOut }}>
-                    <div class="rounded-3xl p-8 bg-gradient-to-br from-[#1E40AF] to-[#1E3A8A] text-white shadow-2xl">
-                        <div class="flex items-center gap-3 mb-6">
-                            <Globe class="w-6 h-6 text-[#FBBF24]" />
-                            <h3 class="text-xl font-black">Where we build</h3>
-                        </div>
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            {#each regions as r}
-                                <div class="rounded-xl bg-white/10 border border-white/15 p-4">
-                                    <r.icon class="w-5 h-5 text-[#FBBF24] mb-2" />
-                                    <div class="font-bold">{r.name}</div>
-                                    <div class="text-white/70 text-sm">{r.note}</div>
-                                </div>
-                            {/each}
-                        </div>
-                        <p class="text-white/70 text-sm mt-6 leading-relaxed">
-                            Local roots, borderless delivery. We work in your timezone when it matters and async when it doesn't.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- VALUES -->
-    <section class="px-4 py-20 bg-gray-50">
-        <div class="container mx-auto max-w-6xl">
-            <div class="text-center mb-14" in:fly={{ y: 20, duration: 500, easing: cubicOut }}>
-                <Badge variant="outline" class="mb-4">What we believe</Badge>
-                <h2 class="text-3xl md:text-4xl font-black mb-4">Four standards we never trade.</h2>
-                <p class="text-xl text-gray-500 max-w-2xl mx-auto">The principles that show up in every engagement - from first call to final deploy.</p>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {#each values as v}
-                    <Card class="p-7 border-0 shadow-lg hover:shadow-xl transition-shadow duration-300 h-full">
-                        <div class="w-12 h-12 rounded-xl bg-[var(--primary)]/10 flex items-center justify-center mb-5">
-                            <v.icon class="w-6 h-6 text-[var(--primary)]" />
-                        </div>
-                        <CardTitle class="text-lg mb-2">{v.title}</CardTitle>
-                        <CardDescription class="text-sm leading-relaxed">{v.description}</CardDescription>
-                    </Card>
-                {/each}
-            </div>
-        </div>
-    </section>
-
-    <!-- PROCESS -->
-    <section class="px-4 py-20">
-        <div class="container mx-auto max-w-6xl">
-            <div class="text-center mb-14" in:fly={{ y: 20, duration: 500, easing: cubicOut }}>
-                <Badge class="mb-4 bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20">How we work</Badge>
-                <h2 class="text-3xl md:text-4xl font-black mb-4">From idea to scale, in four moves.</h2>
-                <p class="text-xl text-gray-500 max-w-2xl mx-auto">A clear, senior-led process - no mystery, no junior gap.</p>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {#each process as p}
-                    <div class="relative p-7 rounded-2xl border border-gray-100 bg-white shadow-sm hover:shadow-lg transition-shadow duration-300">
-                        <div class="text-4xl font-black text-[var(--primary)]/15 mb-3">{p.step}</div>
-                        <p.icon class="w-7 h-7 text-[var(--secondary-dark)] mb-3" />
-                        <h3 class="text-lg font-black mb-2">{p.title}</h3>
-                        <p class="text-sm text-gray-500 leading-relaxed">{p.description}</p>
-                    </div>
-                {/each}
-            </div>
-        </div>
-    </section>
-
-    <!-- LEADERSHIP / TEAM -->
-    <section class="px-4 py-20 bg-gray-50">
-        <div class="container mx-auto max-w-6xl">
-            <div class="text-center mb-14" in:fly={{ y: 20, duration: 500, easing: cubicOut }}>
-                <Badge variant="outline" class="mb-4">Leadership &amp; craft</Badge>
-                <h2 class="text-3xl md:text-4xl font-black mb-4">Senior by default.</h2>
-                <p class="text-xl text-gray-500 max-w-2xl mx-auto">The people who own your outcome - and the disciplines behind every build.</p>
-            </div>
-
-            <!-- anchor founder -->
-            <div class="max-w-xl mx-auto mb-10">
-                {#each leadership as l}
-                    <Card class="p-8 text-center border-0 shadow-xl">
-                        <div class="w-24 h-24 rounded-full mx-auto mb-5 bg-gradient-to-br from-[#1E40AF] to-[#1E3A8A] flex items-center justify-center text-white text-2xl font-black">
-                            {l.initials}
-                        </div>
-                        <CardTitle class="text-xl mb-1">{l.name}</CardTitle>
-                        <Badge class="mb-4 bg-[var(--primary)]/10 text-[var(--primary)]">{l.role}</Badge>
-                        <CardDescription class="text-sm leading-relaxed">{l.bio}</CardDescription>
-                    </Card>
-                {/each}
-            </div>
-
-            <!-- disciplines -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                {#each disciplines as d}
-                    <div class="p-6 rounded-2xl bg-white border border-gray-100 text-center shadow-sm hover:shadow-md transition-shadow duration-300">
-                        <div class="w-14 h-14 rounded-xl mx-auto mb-4 bg-[var(--secondary)]/15 flex items-center justify-center text-[var(--secondary-dark)] font-black text-sm">
-                            {d.initials}
-                        </div>
-                        <div class="font-bold">{d.name}</div>
-                        <div class="text-gray-500 text-sm mt-1">{d.note}</div>
-                    </div>
-                {/each}
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="relative px-4 py-24 overflow-hidden bg-gradient-to-br from-[#1E40AF] via-[#06B6D4] to-[#1E3A8A] text-white">
-        <div class="absolute -top-20 right-10 w-72 h-72 rounded-full bg-[#D4AF37]/20 blur-3xl pointer-events-none"></div>
-        <div class="container mx-auto max-w-4xl text-center relative z-10" in:fade={{ duration: 500 }}>
-            <h2 class="text-3xl md:text-5xl font-black mb-5">Let's build something the world notices.</h2>
-            <p class="text-xl opacity-90 max-w-2xl mx-auto mb-10">
-                Tell us what you're making. We'll show you exactly how we'd ship it - with the same bar we hold for every client.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="/contact">
-                    <Button size="lg" variant="secondary" class="text-base font-bold">
-                        Start your project <ArrowRight class="w-5 h-5 ml-2" />
-                    </Button>
-                </a>
-                <a href="mailto:rydertech.ng@gmail.com">
-                    <Button size="lg" variant="outline" class="text-base border-white/40 text-white hover:bg-white/10">
-                        <Mail class="w-5 h-5 mr-2" /> rydertech.ng@gmail.com
-                    </Button>
-                </a>
-            </div>
-        </div>
-    </section>
+	<section class="closer">
+		<div class="wrap">
+			<h2 use:reveal>Let's build something the world notices.</h2>
+			<p>Tell us what you're making. We'll show you exactly how we'd ship it, with the same bar we hold for every client.</p>
+			<div class="ctas">
+				<a class="pill solid" href="/contact">Start your project</a>
+				<a class="pill ghost" href="mailto:rydertech.ng@gmail.com">rydertech.ng@gmail.com</a>
+			</div>
+		</div>
+	</section>
 </div>
+
+<style>
+	.split {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 56px 48px;
+		align-items: center;
+	}
+	@media (min-width: 960px) {
+		.split {
+			grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+		}
+	}
+	h1 em {
+		font-style: normal;
+		color: #f2b92c;
+	}
+	.lead {
+		margin: 28px 0;
+	}
+
+	/* Reach: Abuja at the centre, the rest orbiting it. */
+	.reach {
+		width: 100%;
+		max-width: 480px;
+		justify-self: center;
+		text-align: center;
+	}
+	.reach h2 {
+		margin: 0 0 16px;
+		font-size: 24px;
+		font-weight: 800;
+	}
+	.reach > p {
+		margin: 16px 0 0;
+		font-size: 15px;
+		color: #d9def7;
+	}
+	.orbit {
+		position: relative;
+		aspect-ratio: 1;
+		container-type: inline-size;
+	}
+	.ring,
+	.sweep {
+		position: absolute;
+		border-radius: 50%;
+	}
+	.ring {
+		border: 2px solid #3142a0;
+	}
+	.outer {
+		inset: 6%;
+		border-style: dashed;
+	}
+	.inner {
+		inset: 24%;
+	}
+	.sweep {
+		inset: 6%;
+		background: conic-gradient(transparent 70%, rgb(53 198 232 / 0.35));
+		animation: turn 8s linear infinite;
+	}
+	.orbit li {
+		position: absolute;
+		translate: -50% -50%;
+		display: grid;
+		width: max-content;
+		max-width: 44%;
+		padding: 8px 12px;
+		border-radius: 14px;
+		background: #fff;
+		color: #12206b;
+		line-height: 1.2;
+	}
+	.orbit strong {
+		font-size: clamp(13px, 4cqi, 17px);
+	}
+	.orbit span {
+		font-size: clamp(11px, 2.8cqi, 13px);
+		color: #4a5275;
+	}
+	.orbit .abuja {
+		left: 50%;
+		top: 50%;
+		background: #f2b92c;
+	}
+	.orbit .abuja span {
+		color: #0e1533;
+	}
+	.orbit .lagos {
+		left: 24%;
+		top: 27%;
+	}
+	.orbit .ph {
+		left: 76%;
+		top: 69%;
+	}
+	.orbit .remote {
+		left: 36%;
+		top: 91%;
+	}
+
+	.stats {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 24px;
+		margin-block: 64px 0;
+	}
+	@media (min-width: 760px) {
+		.stats {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	.stats div {
+		display: flex;
+		flex-direction: column-reverse;
+		justify-content: flex-end;
+		border-top: 2px solid #3142a0;
+		padding-top: 12px;
+	}
+	.stats dd {
+		margin: 0;
+		font-family: 'Bricolage Grotesque', sans-serif;
+		font-weight: 800;
+		font-stretch: 80%;
+		font-size: clamp(32px, 5vw, 56px);
+		line-height: 1.1;
+	}
+	.stats dt {
+		font-size: 14px;
+		color: #d9def7;
+	}
+
+	.story {
+		display: grid;
+		gap: 24px 64px;
+		margin-top: 40px;
+		font-size: 18px;
+	}
+	.story p {
+		margin: 0 0 16px;
+	}
+	.story .belief {
+		font-family: 'Bricolage Grotesque', sans-serif;
+		font-weight: 600;
+		font-size: clamp(24px, 3vw, 34px);
+		line-height: 1.25;
+		color: #12206b;
+	}
+	@media (min-width: 860px) {
+		.story {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+	}
+
+	.white {
+		background: #fff;
+	}
+
+	.values li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 8px 32px;
+		padding: 28px 0;
+		border-top: 1px solid #c3c9e4;
+	}
+	.values h3 {
+		flex: 1 1 320px;
+		margin: 0;
+		font-weight: 800;
+		font-stretch: 80%;
+		font-size: clamp(32px, 4.5vw, 52px);
+		line-height: 1.05;
+		color: #12206b;
+	}
+	.values p {
+		flex: 1 1 320px;
+		margin: 0;
+		font-size: 18px;
+		color: #4a5275;
+	}
+
+	/* The four moves step upward on wide screens. */
+	.moves {
+		display: grid;
+		gap: 32px 24px;
+		align-items: end;
+	}
+	.moves li {
+		position: relative;
+		padding-top: 24px;
+	}
+	.moves li::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		height: 6px;
+		background: #12206b;
+		transform-origin: left;
+	}
+	.moves:global(.pre) li::before {
+		transform: scaleX(0);
+	}
+	.moves:global(.pre.in) li::before {
+		transform: none;
+		transition: transform 0.45s cubic-bezier(0.6, 0, 0.3, 1) calc(var(--i) * 250ms);
+	}
+	@media (min-width: 860px) {
+		.moves {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.moves li {
+			padding-bottom: calc(var(--i) * 40px);
+		}
+	}
+	.n {
+		font-family: 'Bricolage Grotesque', sans-serif;
+		font-weight: 800;
+		font-size: 56px;
+		line-height: 1;
+		color: #3142a0;
+	}
+	.moves h3 {
+		margin: 8px 0 4px;
+		font-size: 28px;
+		font-weight: 800;
+		font-stretch: 85%;
+	}
+	.moves p {
+		margin: 0;
+		color: #4a5275;
+	}
+
+	.team {
+		display: grid;
+		gap: 40px 64px;
+		align-items: start;
+	}
+	@media (min-width: 860px) {
+		.team {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+	}
+	.founder {
+		padding: 32px;
+		border-radius: 24px;
+		background: #12206b;
+		color: #fff;
+	}
+	.initials {
+		display: block;
+		font-family: 'Bricolage Grotesque', sans-serif;
+		font-weight: 800;
+		font-stretch: 80%;
+		font-size: 112px;
+		line-height: 1;
+		color: #f2b92c;
+	}
+	.founder h3 {
+		margin: 16px 0 0;
+		font-size: 32px;
+		font-weight: 800;
+	}
+	.role {
+		margin: 0 0 12px;
+		font-weight: 700;
+		color: #35c6e8;
+	}
+	.founder p:last-child {
+		margin: 0;
+		color: #d9def7;
+	}
+	.disciplines li {
+		padding: 20px 0;
+		border-top: 1px solid #c3c9e4;
+	}
+	.disciplines h3 {
+		margin: 0;
+		font-size: 30px;
+		font-weight: 800;
+		font-stretch: 85%;
+	}
+	.disciplines span {
+		color: #4a5275;
+	}
+	.closer .pill {
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
+
+	@keyframes turn {
+		to {
+			rotate: 1turn;
+		}
+	}
+</style>
