@@ -1,528 +1,508 @@
 <script lang="ts">
-	import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '$lib/components/ui/card';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Badge } from '$lib/components/ui/badge';
 	import SEOMeta from '$lib/components/SEOMeta.svelte';
-	import { supabase } from '$lib/supabaseClient';
-	import { env } from '$env/dynamic/public';
-		import { sendLeadEmail } from '$lib/email';
-		import { scoreLead } from '$lib/leadScore';
-	import { goto } from '$app/navigation';
+	import { sendLeadEmail } from '$lib/email';
+	import { scoreLead } from '$lib/leadScore';
+	import { reveal, reducedMotion } from '$lib/home/motion';
+	import '$lib/styles/brand.css';
+	import { tick } from 'svelte';
 	import { page } from '$app/stores';
-	import {
-		Sparkles, Copy, RefreshCw, AlertCircle, Loader2, Send, TrendingUp,
-		Target, Type, List, HelpCircle, Megaphone, Shield, Award, Zap,
-		MapPin, ExternalLink
-	} from '@lucide/svelte';
-	import type { Headline, HeadlineResult, HeadlineStyle } from '$lib/headlineStudio';
-	import { STYLE_LABELS } from '$lib/headlineStudio';
+	import type { HeadlineResult, HeadlineStyle } from '$lib/headlineStudio';
+	import { STYLE_LABELS, STYLE_DESCRIPTIONS, scoreHeadline } from '$lib/headlineStudio';
 
-	// --- State ---
+	const styles = Object.keys(STYLE_LABELS) as HeadlineStyle[];
+	const DEFAULTS: HeadlineStyle[] = ['curiosity', 'how-to', 'question', 'listicle'];
+	// The writer can return a style name that is not one of our ids.
+	const label = (s: HeadlineStyle) => STYLE_LABELS[s] ?? s;
+
+	let draft = $state('');
+	const line = $derived(draft.trim());
+	const score = $derived(line ? scoreHeadline(line) : 0);
+	const lengthNote = $derived(
+		!line
+			? 'Aim for 30 to 60 characters.'
+			: line.length < 30
+				? `${30 - line.length} short of the 30 to 60 range.`
+				: line.length <= 60
+					? 'Inside the 30 to 60 range.'
+					: `${line.length - 60} over the 30 to 60 range.`
+	);
+
 	let topic = $state('');
 	let industry = $state('');
-	let selectedStyles = $state<HeadlineStyle[]>(['curiosity', 'how-to', 'question', 'listicle']);
+	let selected = $state<HeadlineStyle[]>([...DEFAULTS]);
 	let count = $state(8);
 	let loading = $state(false);
 	let error = $state('');
+	let result = $state<HeadlineResult | null>(null);
+	let copiedId = $state('');
+	let copyError = $state('');
+
+	let email = $state('');
+	let company = $state('');
+	let sending = $state(false);
+	let leadError = $state('');
+	let leadSent = $state(false);
 
 	// Capture lead source from URL params (utm_source, tool)
 	const _utmSource = $page.url.searchParams.get('utm_source');
 	const _toolParam = $page.url.searchParams.get('tool');
-	const leadSource = $derived([
-		_utmSource ? `utm:${_utmSource}` : '',
-		_toolParam ? `tool:${_toolParam}` : ''
-	].filter(Boolean).join('|') || 'direct');
-	let result = $state<HeadlineResult | null>(null);
-	let copiedId = $state<string | null>(null);
-	let email = $state('');
-	let company = $state('');
-	let isSubmitting = $state(false);
-	let leadError = $state('');
-	let leadCaptured = $state(false);
-	let unlocked = $state(false);
+	const leadSource = $derived(
+		[_utmSource ? `utm:${_utmSource}` : '', _toolParam ? `tool:${_toolParam}` : '']
+			.filter(Boolean)
+			.join('|') || 'direct'
+	);
 
-	const allStyles: { id: HeadlineStyle; name: string; icon: any; desc: string }[] = [
-		{ id: 'curiosity', name: 'Curiosity Gap', icon: HelpCircle, desc: 'Intrigue without giving it all away' },
-		{ id: 'how-to', name: 'How-To', icon: List, desc: 'Practical skills and outcomes' },
-		{ id: 'question', name: 'Question Hook', icon: HelpCircle, desc: 'Direct pain-point questions' },
-		{ id: 'listicle', name: 'Listicle', icon: List, desc: 'Numbers + scannable value' },
-		{ id: 'breaking', name: 'Breaking', icon: Zap, desc: 'Urgency + timeliness' },
-		{ id: 'command', name: 'Command', icon: Send, desc: 'Imperative, direct tone' },
-		{ id: 'problem-agitate', name: 'PAS', icon: AlertCircle, desc: 'Problem → Agitate → Solve' },
-		{ id: 'benefit-driven', name: 'Benefit-Driven', icon: TrendingUp, desc: 'Transformation-focused' },
-		{ id: 'social-proof', name: 'Social Proof', icon: Award, desc: 'Authority + crowds' },
-		{ id: 'fear-scarcity', name: 'Fear/Scarcity', icon: MapPin, desc: 'Loss aversion + exclusivity' }
-	];
+	const whatsapp = `https://wa.me/2349033147769?text=${encodeURIComponent(
+		'Hello RyderTech, I want to talk about the headlines and content my business puts out.'
+	)}`;
 
-	function toggleStyle(id: HeadlineStyle) {
-		if (selectedStyles.includes(id)) {
-			selectedStyles = selectedStyles.filter(s => s !== id);
-		} else {
-			selectedStyles = [...selectedStyles, id];
-		}
+	function toggle(id: HeadlineStyle) {
+		selected = selected.includes(id) ? selected.filter((s) => s !== id) : [...selected, id];
 	}
 
-	function copyToClipboard(text: string, id: string) {
-		navigator.clipboard.writeText(text);
+	async function copy(text: string, id: string) {
+		copyError = '';
+		try {
+			await navigator.clipboard.writeText(text);
+		} catch {
+			copyError = 'Your browser blocked copying. Select the text and copy it by hand.';
+			return;
+		}
 		copiedId = id;
-		setTimeout(() => copiedId = null, 2000);
+		setTimeout(() => (copiedId = ''), 2000);
 	}
 
-	async function handleGenerate() {
-		if (!topic.trim() || topic.length < 3) {
-			error = 'Please enter a topic (at least 3 characters).';
-			return;
-		}
-		if (selectedStyles.length === 0) {
-			error = 'Please select at least one headline style.';
-			return;
-		}
+	async function show(id: string) {
+		await tick();
+		const el = document.getElementById(id);
+		el?.focus({ preventScroll: true });
+		el?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
+	}
 
-		loading = true;
+	function test(text: string) {
+		draft = text;
+		show('draft');
+	}
+
+	async function generate() {
 		error = '';
+		if (topic.trim().length < 3) {
+			error = 'Enter a topic of at least 3 characters.';
+			return;
+		}
+		if (selected.length === 0) {
+			error = 'Pick at least one style.';
+			return;
+		}
+		loading = true;
 		result = null;
-
+		show('out');
 		try {
 			const res = await fetch('/api/headlines', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({
-					topic,
-					industry: industry || undefined,
-					styles: selectedStyles,
-					count: Math.min(count, 12)
+					topic: topic.trim(),
+					industry: industry.trim() || undefined,
+					styles: selected,
+					count
 				})
 			});
-
-			const data = await res.json();
-			if (!data.success) throw new Error(data.error || 'Generation failed');
-			result = data.result;
-		} catch (err) {
-			error = err instanceof Error ? err.message : 'Something went wrong';
+			const j = await res.json().catch(() => null);
+			if (!res.ok || !j?.success || !j.result?.headlines?.length) {
+				error = j?.error ?? 'Could not write your headlines. Please try again.';
+				return;
+			}
+			result = j.result;
+			show('out');
+		} catch {
+			error = 'Network error. Check your connection and retry.';
 		} finally {
 			loading = false;
 		}
 	}
 
-	function reset() {
+	function startOver() {
 		result = null;
 		topic = '';
 		industry = '';
-		selectedStyles = ['curiosity', 'how-to', 'question', 'listicle'];
+		selected = [...DEFAULTS];
 		error = '';
+		show('desk');
 	}
 
-	function validEmail(v: string) {
-		return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-	}
-
-	function summaryText() {
-		if (!result) return '';
-		return [
-			`Topic: ${topic}`,
-			`Industry: ${industry || 'general'}`,
-			`Styles: ${selectedStyles.map(s => STYLE_LABELS[s]).join(', ')}`,
-			`Count: ${result.headlines.length}`,
-			'',
-			`Top headline: ${result.topPicks[0]?.text}`,
-			`Top score: ${result.topPicks[0]?.clickbaitScore}/100`,
-			'',
-			'Generated headlines:',
-			...result.headlines.slice(0, 5).map((h, i) => `${i + 1}. [${h.style}] ${h.text}`)
-		].join('\n');
-	}
-
-	async function handleSubmit(e: Event) {
-		e.preventDefault();
+	async function sendLead() {
 		leadError = '';
-		if (!validEmail(email)) {
-			leadError = 'Please enter a valid email address.';
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+			leadError = 'Enter a valid email address.';
 			return;
 		}
-		isSubmitting = true;
+		sending = true;
 		try {
-			// Always unlock - delivery failure must never block the prospect.
-			unlocked = true;
-			leadCaptured = true;
+			const made = result?.headlines.length ?? 0;
+			const top = result?.topPicks[0];
+			const lead = scoreLead({
+				tool: 'cost_estimator', // maps to the general lead type
+				impactValue: (top?.clickbaitScore ?? 0) * 1000,
+				revenueAtRisk: (result?.topPicks.length ?? 0) * 50000
+			});
+			const summary = result
+				? [
+						`Topic: ${topic}`,
+						`Industry: ${industry || 'general'}`,
+						`Styles: ${selected.map(label).join(', ')}`,
+						`Count: ${made}`,
+						'',
+						`Top headline: ${top?.text}`,
+						`Top score: ${top?.clickbaitScore}/100`,
+						'',
+						'Generated headlines:',
+						...result.headlines.slice(0, 5).map((h, i) => `${i + 1}. [${h.style}] ${h.text}`)
+					].join('\n')
+				: 'No headlines generated yet.';
+			// The server saves the lead before emailing it.
+			await sendLeadEmail({
+				from_name: company || 'Headline Studio lead',
+				from_email: email,
+				company,
+				budget: `${made} headlines generated`,
+				timeline: top ? `Top score: ${top.clickbaitScore}/100` : 'No score yet',
+				message: `New AI Headline Studio result (source: /labs/headline-studio).\nLead score: ${lead.points}/100 (${lead.tier}).\n\n${summary}`,
+				lead_type: 'lead_magnet_headline_studio',
+				lead_score: lead.points,
+				lead_tier: lead.tier,
+				lead_source: leadSource
+			});
+			leadSent = true;
 			try {
 				localStorage.setItem('rydertech_headline_email', email);
 				localStorage.setItem('rydertech_lead_captured', '1');
 			} catch {}
-
-			const lead = scoreLead({
-						tool: 'cost_estimator', // maps to the general lead type
-						impactValue: result ? result.topPicks[0]?.clickbaitScore * 1000 : 0,
-						revenueAtRisk: result ? result.topPicks.length * 50000 : 0
-					});
-
-					// Send the lead via unified helper (Resend primary, EmailJS fallback).
-					await sendLeadEmail({
-						from_name: company || 'Headline Studio lead',
-						from_email: email,
-						company,
-						budget: `${result?.headlines.length || 0} headlines generated`,
-						timeline: `Top score: ${result?.topPicks[0]?.clickbaitScore}/100`,
-						message: `New AI Headline Studio result (source: /labs/headline-studio).\nLead score: ${lead.points}/100 (${lead.tier}).\n\n${summaryText()}`,
-						lead_type: 'lead_magnet_headline_studio',
-						lead_score: lead.points,
-						lead_tier: lead.tier,
-						lead_source: leadSource
-					});
-
-					// Best-effort DB backup
-			try {
-				const { error: dbError } = await supabase
-					.from('newsletter_subscriptions')
-					.insert([
-						{
-							email,
-							source: 'lead_magnet_headline_studio',
-							subscribed_at: new Date().toISOString(),
-							lead_score: lead.points,
-							lead_tier: lead.tier,
-							lead_source: leadSource
-							}
-					]);
-						if (dbError) { console.error('Lead NOT persisted:', dbError.code, dbError.message, { email }); }
-			} catch {
-				console.info('Headline lead backup skipped (DB unavailable):', email);
-			}
 		} catch (err) {
 			console.warn('Headline lead email failed:', err);
+			leadError = 'Your details did not reach us. Please try again.';
 		} finally {
-			isSubmitting = false;
+			sending = false;
 		}
 	}
 </script>
 
 <SEOMeta
 	data={{
-		title: 'AI Headline Studio - Generate Viral Headlines for Your Topic',
+		title: 'AI Headline Studio - Write and Test Headlines for Your Topic',
 		description:
-			"Generate 8-12 viral headline variants across proven copywriting formulas - Curiosity, How-To, Listicle, Question, PAS, and more. Free AI tool by RyderTech. No signup.",
+			'Test a headline as you type, then get AI-written variants in styles such as Curiosity, How-To, Listicle, Question and PAS, each with a rule-of-thumb score. Free, no signup.',
 		canonical: 'https://www.rydertech.ng/labs/headline-studio'
 	}}
 />
 
-<div class="min-h-screen bg-background">
-	<div class="container mx-auto max-w-6xl px-4 py-10">
-		<a
-			href="/labs"
-			class="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"
-		>
-			← Back to Labs
-		</a>
+<svelte:head>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600;12..96,75..100,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+		rel="stylesheet"
+	/>
+</svelte:head>
 
-		<header class="mb-10 max-w-3xl">
-			<Badge variant="secondary" class="mb-3">AI Copywriting</Badge>
-			<h1 class="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-				Viral headlines, <br />
-				<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-violet-500">zero brainstorming.</span>
-			</h1>
-			<p class="mt-4 text-lg text-muted-foreground">
-				Enter any topic and we'll generate 8-12 high-scoring headline variants using proven copywriting
-				formulas: Curiosity Gap, How-To, Listicle, Question hooks, PAS, and more. Each headline is
-				scored for click-worthiness. Free, no signup.
-			</p>
-		</header>
+<div class="brand proofdesk">
+	<header class="wrap top">
+		<nav class="bar" aria-label="RyderTech">
+			<a class="logo" href="/">RYDER<span>TECH</span></a>
+			<a href="/labs">All tools</a>
+			<a href="/services">Services</a>
+			<a class="wide" href="/blog">Blog</a>
+			<a href="/contact">Contact</a>
+		</nav>
+		<h1>
+			<span class="row"><span style="--d: 0">Write twelve.</span></span>
+			<span class="row"><span style="--d: 1">Run <em>one.</em></span></span>
+		</h1>
+		<p class="intro">
+			Test your own headline as you type. Then let AI draft up to twelve more on your topic, in the
+			styles you pick. Free, with no signup.
+		</p>
 
-		{#if !result && !loading}
-			<!-- INPUT FORM -->
-			<div class="grid gap-8 lg:grid-cols-[1fr_380px]">
-				<section class="space-y-6">
-					<Card>
-						<CardHeader class="pb-4">
-							<CardTitle class="flex items-center gap-2 text-base">
-								<Target class="h-4 w-4 text-primary" />
-								Your topic
-							</CardTitle>
-							<CardDescription>What headline would you want for this topic?</CardDescription>
-						</CardHeader>
-						<CardContent class="space-y-4">
-							<Input
-								type="text"
-								placeholder="e.g. AI automation for small businesses"
-								bind:value={topic}
-								class="text-base"
-							/>
-							<Input
-								type="text"
-								placeholder="Industry / niche (optional)"
-								bind:value={industry}
-							/>
-							<div>
-								<label class="mb-1.5 block text-xs text-muted-foreground">How many headlines</label>
-								<Input
-									type="number"
-									min="1"
-									max="12"
-									bind:value={count}
-								/>
-							</div>
-							{#if error}
-								<p class="text-xs text-destructive">{error}</p>
-							{/if}
-						</CardContent>
-					</Card>
-
-					<Card>
-						<CardHeader class="pb-4">
-							<CardTitle class="flex items-center gap-2 text-base">
-								<Type class="h-4 w-4 text-primary" />
-								Headline styles
-							</CardTitle>
-							<CardDescription>
-								We'll distribute headlines evenly across your selected styles.
-							</CardDescription>
-						</CardHeader>
-						<CardContent>
-							<div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-								{#each allStyles as s}
-									{@const Icon = s.icon}
-									<button
-										type="button"
-										onclick={() => toggleStyle(s.id)}
-										class={`flex items-center gap-2 p-3 rounded-lg border text-left transition-all ${
-											selectedStyles.includes(s.id)
-												? 'border-primary bg-primary/5 text-primary'
-												: 'border-border hover:border-muted-foreground text-muted-foreground'
-										}`}
-									>
-										<Icon class="h-4 w-4" />
-										<span class="text-sm font-medium">{s.name}</span>
-									</button>
-								{/each}
-							</div>
-						</CardContent>
-					</Card>
-
-					{#if error}
-						<div class="flex items-center gap-2 text-destructive text-sm bg-destructive/5 p-3 rounded-lg">
-							<AlertCircle class="h-4 w-4" />
-							{error}
-						</div>
-					{/if}
-
-					<Button
-						onclick={handleGenerate}
-						disabled={loading || !topic.trim() || selectedStyles.length === 0}
-						class="w-full gap-2"
-						size="lg"
-					>
-						{#if loading}
-							<Loader2 class="h-5 w-5 animate-spin" />
-							Generating...
-						{:else}
-							<Sparkles class="h-5 w-5" />
-							Generate Viral Headlines
-						{/if}
-					</Button>
-				</section>
-
-				<!-- Lead Capture / Teaser -->
-				<aside class="space-y-6">
-					<Card>
-						<CardHeader class="pb-4">
-							<CardTitle class="text-base">Need viral headlines too?</CardTitle>
-							<CardDescription>
-								The same headline engine powers our
-								<a href="/labs/content-repurposer" class="text-primary hover:underline">AI Content Repurposer</a>
-								- turn one blog post into 6 platform-native posts.
-							</CardDescription>
-						</CardHeader>
-						<CardContent>
-							<form onsubmit={handleSubmit} class="space-y-3">
-								<Input type="text" bind:value={company} placeholder="Company (optional)" />
-								<Input
-									type="email"
-									bind:value={email}
-									placeholder="you@company.com"
-									required
-								/>
-								{#if leadError}
-									<p class="text-xs text-destructive">{leadError}</p>
-								{/if}
-								<Button type="submit" disabled={isSubmitting} class="w-full">
-									{isSubmitting ? 'Sending…' : 'Send me the Repurposer'}
-								</Button>
-							</form>
-							{#if leadCaptured}
-								<p class="mt-2 text-center text-xs text-muted-foreground">
-									✓ Check your inbox - we’ll send the Repurposer link + headline tips.
-								</p>
-							{/if}
-						</CardContent>
-					</Card>
-
-					<Card>
-						<CardContent class="pt-6">
-							<div class="flex gap-2 text-sm">
-								<MapPin class="h-4 w-4 shrink-0 text-muted-foreground" />
-								<span class="text-muted-foreground">
-									Organic-first tool. Runs on Gemini 2.0 Flash. Zero tracking, no signup.
-								</span>
-							</div>
-						</CardContent>
-					</Card>
-				</aside>
+		<div class="tester">
+			<label for="draft">Your headline</label>
+			<textarea id="draft" rows="2" maxlength="160" bind:value={draft} placeholder="Type a headline to test it"
+			></textarea>
+			<div class="ruler" aria-hidden="true">
+				<i class="sweet"></i>
+				<i class="fill" class:over={line.length > 70} style="width: {Math.min(line.length, 90) / 0.9}%"></i>
 			</div>
-		{:else if loading}
-			<div class="text-center py-20">
-				<Loader2 class="w-12 h-12 animate-spin mx-auto mb-4 text-primary" />
-				<h3 class="text-xl font-semibold text-foreground mb-2">Generating your headlines...</h3>
-				<p class="text-muted-foreground">Our AI copywriter is crafting platform-native headlines for your topic.</p>
+			<div class="marks" aria-hidden="true"><span>0</span><span style="left: 33.3%">30</span><span style="left: 66.6%">60</span><span style="left: 100%">90</span></div>
+			<div class="verdict">
+				<p class="score"><b>{line ? score : '–'}</b><span> / 100</span></p>
+				<p class="why">
+					<strong>{line.length} characters.</strong> {lengthNote}
+					<small>
+						A rule-of-thumb score from length, numbers and certain words such as “how”, “now” or
+						“proven”. These rules top out well below 100, and they do not predict clicks.
+					</small>
+				</p>
 			</div>
-		{:else if result}
-			<!-- RESULTS -->
-			<div class="space-y-8">
-				<div class="flex items-center justify-between">
-					<h2 class="text-2xl font-bold text-foreground">Generated Headlines</h2>
-					<Button variant="outline" onclick={reset} class="gap-2">
-						<RefreshCw class="h-4 w-4" />
-						New topic
-					</Button>
-				</div>
+		</div>
+	</header>
 
-				<!-- Top picks -->
-				<div class="space-y-3">
-					<h3 class="text-sm font-medium text-muted-foreground uppercase tracking-wider">Top 3 Picks</h3>
-					{#each result.topPicks as headline}
-						<Card class="border-primary/30 bg-primary/2.5">
-							<CardContent class="pt-4">
-								<div class="flex items-start justify-between gap-4">
-									<div class="space-y-1">
-										<Badge variant="secondary" class="text-xs">
-											{STYLE_LABELS[headline.style]}
-										</Badge>
-										<p class="font-medium text-foreground">{headline.text}</p>
-									</div>
-									<div class="flex shrink-0 items-center gap-2">
-										<Badge class="text-xs">
-											<TrendingUp class="h-3 w-3 mr-1" />
-											{headline.clickbaitScore}/100
-										</Badge>
-										<Button
-											variant="ghost"
-											size="sm"
-											onclick={() => copyToClipboard(headline.text, headline.id)}
-										>
-											{#if copiedId === headline.id}
-							Copied!
-						{:else}
-							<Copy class="h-4 w-4" />
-						{/if}
-										</Button>
-									</div>
-								</div>
-							</CardContent>
-						</Card>
+	<form
+		class="desk"
+		id="desk"
+		tabindex="-1"
+		novalidate
+		onsubmit={(e) => {
+			e.preventDefault();
+			generate();
+		}}
+	>
+		<div class="wrap cols">
+			<div>
+				<h2 class="mega" use:reveal>Brief the writer.</h2>
+				<label class="field">
+					Topic
+					<input type="text" maxlength="200" bind:value={topic} placeholder="AI automation for small businesses" />
+				</label>
+				<label class="field">
+					Industry or niche (optional)
+					<input type="text" maxlength="100" bind:value={industry} />
+				</label>
+				<label class="field">
+					How many headlines: {count}
+					<input type="range" min="1" max="12" bind:value={count} />
+				</label>
+			</div>
+			<div>
+				<h3 id="styles-h">Styles</h3>
+				<div class="styles" role="group" aria-labelledby="styles-h">
+					{#each styles as s (s)}
+						<button type="button" aria-pressed={selected.includes(s)} title={STYLE_DESCRIPTIONS[s]} onclick={() => toggle(s)}>
+							{STYLE_LABELS[s]}
+						</button>
 					{/each}
 				</div>
-
-				<!-- All headlines -->
-				<div class="space-y-3">
-					<h3 class="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-						All {result.headlines.length} headlines
-					</h3>
-					<div class="grid gap-3 md:grid-cols-2">
-						{#each result.headlines as headline (headline.id)}
-							<div class="rounded-lg border border-border bg-card p-4 transition hover:border-primary/30">
-								<div class="flex items-start justify-between gap-3">
-									<p class="text-sm font-medium text-foreground leading-snug">
-										{headline.text}
-									</p>
-									<div class="flex shrink-0 flex-col items-end gap-1.5">
-										<Badge variant="outline" class="text-xs">
-											{STYLE_LABELS[headline.style]}
-										</Badge>
-										<span class="text-xs text-muted-foreground">{headline.clickbaitScore}/100</span>
-									</div>
-								</div>
-								<Button
-									variant="ghost"
-									size="sm"
-									class="mt-2 h-6 gap-1 text-xs"
-									onclick={() => copyToClipboard(headline.text, headline.id)}
-								>
-									{copiedId === headline.id ? 'Copied!' : ''}
-									<Copy class="h-3 w-3" />
-								</Button>
-							</div>
-						{/each}
-					</div>
-				</div>
-
-				<!-- Style distribution -->
-				<Card>
-					<CardHeader class="pb-4">
-						<CardTitle class="text-base">Style distribution</CardTitle>
-					</CardHeader>
-					<CardContent>
-						<div class="flex flex-wrap gap-2">
-							{#each Object.entries(result.styleDistribution) as [style, n]}
-								{#if n > 0}
-									<Badge variant="outline" class="text-xs">
-										{STYLE_LABELS[style as HeadlineStyle]}: {n}
-									</Badge>
-								{/if}
-							{/each}
-						</div>
-					</CardContent>
-				</Card>
-
-				<!-- CTA to Content Repurposer -->
-				<div class="rounded-xl border border-primary/20 bg-gradient-to-r from-primary/5 to-violet-500/5 p-6 text-center">
-					<h3 class="text-xl font-semibold text-foreground mb-2">
-						Love these headlines? Turn your full content into 6 platform posts.
-					</h3>
-					<p class="text-sm text-muted-foreground mb-4">
-						Our AI Content Repurposer expands any blog, article, or transcript into
-						LinkedIn posts, Twitter threads, newsletter blurbs, and TikTok scripts.
+				{#if error}
+					<p class="error" role="alert">
+						{error}
+						<a href={whatsapp} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
 					</p>
-					<Button href="/labs/content-repurposer" class="gap-2">
-						<Sparkles class="h-4 w-4" />
-						Try Content Repurposer
-					</Button>
-				</div>
-
-				<!-- Lead gate for results -->
-				{#if !unlocked}
-					<Card>
-						<CardHeader class="pb-4">
-							<CardTitle>Get headline formulas + the full Repurposer</CardTitle>
-							<CardDescription>
-								We'll send you our proven headline formula cheat-sheet and keep you posted
-								on new RyderTech Labs tools.
-							</CardDescription>
-						</CardHeader>
-						<CardContent>
-							<form onsubmit={handleSubmit} class="space-y-3">
-								<div class="grid gap-3 sm:grid-cols-2">
-									<Input type="text" bind:value={company} placeholder="Company (optional)" />
-									<Input
-										type="email"
-										bind:value={email}
-										placeholder="you@company.com"
-										required
-									/>
-								</div>
-								{#if leadError}
-									<p class="text-xs text-destructive">{leadError}</p>
-								{/if}
-								<Button type="submit" disabled={isSubmitting} class="w-full">
-									{isSubmitting ? 'Sending…' : 'Send me the formula sheet'}
-								</Button>
-							</form>
-							{#if leadCaptured}
-								<p class="mt-2 text-center text-xs text-muted-foreground">
-									✓ Check your inbox - formula sheet + Repurposer link on the way.
-								</p>
-							{/if}
-						</CardContent>
-					</Card>
 				{/if}
+				<button type="submit" class="pill go" disabled={loading}>
+					{loading ? 'Writing headlines…' : 'Write my headlines'}
+				</button>
+				<p class="note">
+					Your topic goes to our server and on to Google's Gemini AI. Results are not saved, so copy
+					what you want to keep.
+				</p>
 			</div>
+		</div>
+	</form>
+
+	<section class="wrap out" id="out" tabindex="-1" aria-label="Your headlines" aria-busy={loading}>
+		{#if loading}
+			<p class="sr" role="status">Writing your headlines</p>
+			<div class="waiting" aria-hidden="true">
+				{#each { length: count } as _, i}
+					<i style="--d: {i}"></i>
+				{/each}
+			</div>
+		{:else if result}
+			<div class="outhead">
+				<h2>{result.headlines.length} {result.headlines.length === 1 ? 'headline' : 'headlines'}</h2>
+				<button type="button" class="act" onclick={() => copy(result?.headlines.map((h) => h.text).join('\n') ?? '', 'all')}>
+					{copiedId === 'all' ? 'Copied' : 'Copy all'}
+				</button>
+				<button type="button" class="act" onclick={startOver}>New topic</button>
+			</div>
+			<p class="muted">
+				Written by AI, ranked by the rule-of-thumb score. Check every claim and number before you
+				publish.
+			</p>
+			<p class="muted tally">
+				{#each Object.entries(result.styleDistribution).filter(([, n]) => n > 0) as [style, n] (style)}
+					<span>{label(style as HeadlineStyle)}: {n}</span>
+				{/each}
+			</p>
+			{#if copyError}
+				<p class="error" role="alert">{copyError}</p>
+			{/if}
+			<ol class="ranked">
+				{#each [...result.headlines].sort((a, b) => b.clickbaitScore - a.clickbaitScore) as h, i (h.id)}
+					<li class:pick={i < 3} style="--d: {i}">
+						<p class="meta">
+							{#if i < 3}<b>Top {i + 1}</b>{/if}
+							<span>{label(h.style)}</span>
+							<span>score {h.clickbaitScore}</span>
+							<span>{h.charLength} characters</span>
+						</p>
+						<p class="hl">{h.text}</p>
+						<button type="button" class="act" onclick={() => copy(h.text, h.id)}>
+							{copiedId === h.id ? 'Copied' : 'Copy'}<span class="sr"> headline {i + 1}</span>
+						</button>
+						<button type="button" class="act" onclick={() => test(h.text)}>
+							Edit and test<span class="sr"> headline {i + 1}</span>
+						</button>
+					</li>
+				{/each}
+			</ol>
 		{/if}
-	</div>
+	</section>
+
+	<section class="wrap pad follow">
+		<div>
+			<h2 class="mega" use:reveal>Got the headline? Now the rest.</h2>
+			<p class="sub">
+				<a class="text" href="/labs/content-repurposer">AI Content Repurposer</a> turns an article or
+				transcript into drafts for up to six platforms.
+			</p>
+			<p>Or leave your email and RyderTech can follow up about your content and automation.</p>
+		</div>
+		<form
+			class="slip"
+			novalidate
+			onsubmit={(e) => {
+				e.preventDefault();
+				sendLead();
+			}}
+		>
+			{#if leadSent}
+				<p class="done" role="status">Thanks, your details reached us.</p>
+			{:else}
+				<label class="field">
+					Email
+					<input type="email" bind:value={email} placeholder="you@company.com" autocomplete="email" />
+				</label>
+				<label class="field">
+					Company (optional)
+					<input type="text" bind:value={company} autocomplete="organization" />
+				</label>
+				<p class="note">
+					This sends RyderTech your email, company and, if you generated headlines, your topic,
+					settings and up to five of them. It adds you to our email list, which may send you a
+					welcome email. It does not email you the headlines.
+				</p>
+				{#if leadError}
+					<p class="error" role="alert">
+						{leadError}
+						<a href={whatsapp} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+					</p>
+				{/if}
+				<button type="submit" class="pill fill go" disabled={sending}>
+					{sending ? 'Sending…' : 'Keep me posted'}
+				</button>
+			{/if}
+		</form>
+	</section>
+
+	<section class="closer">
+		<div class="wrap">
+			<h2 use:reveal>Words that pull their weight.</h2>
+			<p>Talk to RyderTech about automating the content work in your business.</p>
+			<div class="ctas">
+				<a class="pill solid" href={whatsapp} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+				<a class="pill ghost" href="/contact?tool=headline-studio">Contact RyderTech</a>
+			</div>
+		</div>
+	</section>
 </div>
+
+<style>
+	.brand.proofdesk { background: #fbfaf6; }
+	.proofdesk :focus-visible { outline-color: #d9361e; }
+	.top { padding-block: 28px 72px; }
+	.bar { display: flex; align-items: center; gap: 24px; margin-bottom: 64px; font-weight: 600; }
+	.bar a:hover { text-decoration: underline; text-underline-offset: 6px; }
+	.logo { margin-right: auto; font-weight: 800; font-size: 22px; }
+	.logo span { color: #8a6d12; }
+	.proofdesk h1 { font-size: clamp(min(56px, 15vw), 11vw, 148px); }
+	em { font-style: normal; color: #d9361e; text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.08em; }
+	.intro { max-width: 52ch; margin: 24px 0 40px; font-size: 20px; color: #4a5275; }
+
+	.tester { border-block: 3px solid #0e1533; padding-block: 20px; }
+	.tester label { font-weight: 700; }
+	.tester textarea {
+		display: block; box-sizing: border-box; width: 100%; padding: 8px 0; border: 0; background: transparent; color: #0e1533; resize: vertical;
+		font: 800 clamp(28px, 4.6vw, 60px) / 1.08 'Bricolage Grotesque', 'Display Fallback', system-ui, sans-serif; font-stretch: 80%;
+	}
+	.tester textarea::placeholder { color: #8b8fa6; }
+	.ruler { position: relative; height: 14px; margin-top: 8px; background: #e8e6dd; }
+	.ruler i { position: absolute; inset-block: 0; left: 0; }
+	.ruler .sweet { left: 33.3%; width: 33.3%; background: #ffe45c; }
+	.ruler .fill { top: 4px; bottom: 4px; background: #0e1533; transition: width 0.25s ease-out; }
+	.ruler .fill.over { background: #d9361e; }
+	.marks { position: relative; height: 22px; font-size: 13px; color: #4a5275; }
+	.marks span { position: absolute; transform: translateX(-50%); }
+	.marks span:first-child { left: 0; transform: none; }
+	.marks span:last-child { transform: translateX(-100%); }
+	.verdict { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; margin-top: 12px; }
+	.score { margin: 0; min-width: 4.2em; font-size: 24px; color: #4a5275; }
+	.score b { font: 800 72px / 1 'Bricolage Grotesque', 'Display Fallback', sans-serif; font-stretch: 80%; color: #d9361e; }
+	.why { flex: 1 1 260px; margin: 0; }
+	small { display: block; margin-top: 4px; font-size: 14px; color: #4a5275; }
+
+	.desk { background: #0e1533; color: #fff; padding-block: 72px; scroll-margin-top: 16px; }
+	.cols, .follow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+	.proofdesk .mega { font-size: clamp(40px, 5vw, 68px); }
+	.proofdesk h3 { margin: 0 0 14px; font-size: 24px; }
+	.field { display: block; margin-top: 20px; font-weight: 600; }
+	.field input {
+		display: block; box-sizing: border-box; width: 100%; margin-top: 6px; padding: 12px; border: 2px solid #8b8fa6; border-radius: 6px;
+		background: #fff; color: #0e1533; font: inherit; font-size: 16px; font-weight: 400;
+	}
+	.field input[type='range'] { padding: 0; border: 0; background: transparent; accent-color: #ffe45c; }
+	.styles { display: flex; flex-wrap: wrap; gap: 10px; }
+	.styles button {
+		padding: 10px 14px; border: 2px solid #6f7bb8; border-radius: 6px; background: transparent; color: #fff;
+		font: inherit; font-weight: 600; cursor: pointer; transition: transform 0.2s, background 0.2s;
+	}
+	.styles button[aria-pressed='true'] { border-color: #ffe45c; background: #ffe45c; color: #0e1533; transform: rotate(-1.5deg); }
+	button.pill { font: inherit; font-weight: 700; cursor: pointer; }
+	button.go { width: 100%; margin-top: 24px; }
+	.desk .go { border-color: #d9361e; background: #c62f18; color: #fff; }
+	button:disabled { opacity: 0.6; cursor: wait; }
+	.note { margin: 12px 0 0; font-size: 14px; color: #4a5275; }
+	.desk .note { color: #c3caf0; }
+	.error { margin: 16px 0 0; color: #a3200d; font-weight: 600; overflow-wrap: anywhere; }
+	.desk .error { color: #ffb4a6; }
+	.error a, .text { text-decoration: underline; text-underline-offset: 4px; }
+
+	.out { scroll-margin-top: 16px; }
+	.outhead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 72px; }
+	.outhead h2 { margin: 0 auto 0 0; font-size: clamp(40px, 6vw, 64px); font-weight: 800; font-stretch: 80%; line-height: 1; }
+	.muted { color: #4a5275; }
+	.tally { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; }
+	.ranked li {
+		padding-block: 24px; border-top: 1px solid #0e1533; overflow-wrap: anywhere;
+		animation: set 0.5s ease-out calc(var(--d) * 0.07s) both;
+	}
+	.meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; font-size: 14px; color: #4a5275; }
+	.meta b { color: #c62f18; }
+	.hl { margin: 6px 0 14px; font: 600 clamp(22px, 2.6vw, 30px) / 1.2 'Bricolage Grotesque', 'Display Fallback', sans-serif; }
+	.pick .hl { font-weight: 800; font-stretch: 80%; font-size: clamp(30px, 5vw, 60px); line-height: 1.05; }
+	.act {
+		margin-right: 8px; padding: 8px 14px; border: 2px solid #0e1533; border-radius: 6px; background: transparent;
+		color: #0e1533; font: inherit; font-weight: 700; cursor: pointer;
+	}
+	.act:hover { background: #ffe45c; }
+	.waiting { padding-top: 72px; }
+	.waiting i { display: block; height: 28px; margin-bottom: 22px; background: #e8e6dd; animation: pulse 1s ease-in-out calc(var(--d) * 0.1s) infinite alternate; }
+	.waiting i:nth-child(even) { width: 72%; }
+
+	.slip { min-width: 0; padding: 32px; border: 2px dashed #0e1533; background: #fff; }
+	.slip .field:first-child { margin-top: 0; }
+	.done { margin: 0; font-size: 20px; font-weight: 700; color: #17663a; }
+	.proofdesk .closer .ghost { background: transparent; }
+	.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+	@keyframes set { from { opacity: 0; transform: translateX(-24px); } }
+	@keyframes pulse { to { opacity: 0.4; } }
+	@media (max-width: 900px) {
+		.cols, .follow { grid-template-columns: minmax(0, 1fr); }
+	}
+	@media (max-width: 640px) {
+		.bar { gap: 14px; font-size: 14px; margin-bottom: 40px; }
+		.bar .wide { display: none; }
+		.logo { font-size: 18px; }
+		.slip { padding: 20px; }
+		.proofdesk .pill { text-align: center; }
+	}
+</style>

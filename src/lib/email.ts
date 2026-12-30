@@ -15,13 +15,14 @@ export interface LeadEmailParams {
 	lead_tags?: string[];
 }
 
-async function tryResend(params: LeadEmailParams): Promise<boolean> {
+async function tryResend(params: LeadEmailParams): Promise<boolean | 'limited'> {
 	try {
 		const res = await fetch('/api/email', {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(params)
 		});
+		if (res.status === 429) return 'limited';
 		if (!res.ok) return false;
 		const body = await res.json().catch(() => ({}));
 		// Saved but not emailed: still try to notify through the fallback.
@@ -49,7 +50,10 @@ async function tryEmailJS(params: LeadEmailParams): Promise<boolean> {
 
 export async function sendLeadEmail(params: LeadEmailParams): Promise<void> {
 	// 1. Primary: Resend (server-side, better deliverability)
-	if (await tryResend(params)) return;
+	const sent = await tryResend(params);
+	// Over the limit: do not get round it through the fallback.
+	if (sent === 'limited') throw new Error('Too many submissions');
+	if (sent) return;
 
 	// 2. Fallback: EmailJS (client-side, no server dependency)
 	if (await tryEmailJS(params)) return;

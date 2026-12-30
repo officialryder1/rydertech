@@ -96,7 +96,7 @@ export function scoreHeadline(text: string): number {
 	if (/\b(now|today|2025|2026|urgent|last chance|deadline)\b/.test(lower)) score += 5;
 
 	// Colon or separator (proven headline pattern: "Number/Title: Subtitle")
-	if (/[:-—]/.test(text)) score += 3;
+	if (/[:\-—]/.test(text)) score += 3;
 
 	return Math.max(0, Math.min(100, score));
 }
