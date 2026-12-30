@@ -15,7 +15,8 @@ const schema = z.object({
 	lead_type: z.string().optional(),
 	lead_score: z.number().optional(),
 	lead_tier: z.string().optional(),
-	lead_source: z.string().optional()
+	lead_source: z.string().optional(),
+	lead_tags: z.array(z.string()).optional()
 });
 
 function getResend() {
@@ -105,6 +106,7 @@ function buildSupabaseRow(data: z.infer<typeof schema>, table: string) {
 	return {
 		...base,
 		source: data.lead_type || 'unknown',
+		...(data.lead_tags?.length ? { lead_tags: data.lead_tags } : {}),
 		subscribed_at: new Date().toISOString()
 	};
 }
@@ -123,9 +125,14 @@ export async function POST({ request }) {
 		let dbError: { table: string; message: string } | null = null;
 		for (const t of tables) {
 			try {
-				const { error } = await createSupabaseAdminClient()
-					.from(t)
-					.insert([buildSupabaseRow(data, t)]);
+				const admin = createSupabaseAdminClient();
+				const row = buildSupabaseRow(data, t);
+				let { error } = await admin.from(t).insert([row]);
+				// PGRST204: a column is missing. Keep the lead even if the tags cannot be stored.
+				if (error?.code === 'PGRST204' && 'lead_tags' in row) {
+					const { lead_tags: _tags, ...untagged } = row;
+					({ error } = await admin.from(t).insert([untagged]));
+				}
 				// 23505: this email is already on the list.
 				if (!error || (error.code === '23505' && t === 'newsletter_subscriptions')) saved = true;
 				else {

@@ -1,23 +1,7 @@
 <script lang="ts">
-	import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '$lib/components/ui/card';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Badge } from '$lib/components/ui/badge';
 	import SEOMeta from '$lib/components/SEOMeta.svelte';
-	import { supabase } from '$lib/supabaseClient';
-	import { env } from '$env/dynamic/public';
 		import { sendLeadEmail } from '$lib/email';
-		import {
-		Timer,
-		TrendingDown,
-		Plus,
-		X,
-		ArrowLeft,
-		CheckCircle2,
-		AlertTriangle,
-		Calculator
-	} from '@lucide/svelte';
-
+	import { USD_NGN } from '$lib/revLeak';
 	import {
 		computeDrain,
 		formatMoney,
@@ -28,6 +12,8 @@
 	import { scoreLead } from '$lib/leadScore';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
+	import { reveal } from '$lib/home/motion';
+	import '$lib/styles/brand.css';
 
 	// Defaults model a realistic mid-size firm with genuine process drain.
 	// Calibration matters: if defaults yield a negative verdict the tool argues
@@ -69,6 +55,9 @@
 	const stack = $derived(recommendStack(result.tasks));
 	const worthIt = $derived(result.paybackMonths !== null && result.paybackMonths <= 18);
 	const money = (n: number) => formatMoney(n, currency);
+	const whatsapp = $derived(
+		`https://wa.me/2349033147769?text=${encodeURIComponent(`Hello RyderTech, the Ops Drain Calculator puts our manual work at ${money(result.totalAnnualCost)} a year. I want help automating it.`)}`
+	);
 
 	function getReport() {
 		const payload = reportFromOpsDrain(result, currency);
@@ -151,8 +140,8 @@
 
 			const lead = scoreLead({
 						tool: 'ops_drain',
-						impactValue: result.recoverableAnnualCost,
-						revenueAtRisk: result.recoverableAnnualCost,
+						impactValue: result.recoverableAnnualCost * (currency === 'USD' ? USD_NGN : 1),
+						revenueAtRisk: result.recoverableAnnualCost * (currency === 'USD' ? USD_NGN : 1),
 						healthScore: 100 - Math.min(100, Math.round(result.recoverableAnnualHours / 20))
 					});
 					const leadScoreVal = lead.points;
@@ -170,36 +159,11 @@
 						lead_score: leadScoreVal,
 						lead_tier: leadTier,
 						lead_source: leadSource,
-						lead_tags: wantsFindingsNg ? 'findingsng' : ''
+						lead_tags: wantsFindingsNg ? ['findingsng'] : []
 					});
-
-					// Best-effort DB backup, non-blocking if Supabase is off.
-					// supabase-js does NOT throw on a rejected write - it returns
-					// { error }. The old bare `catch` never fired, so a schema drift
-					// (missing column) silently dropped every lead with no alert.
-					// Check the returned error explicitly and log it.
-					try {
-						const { error: dbError } = await supabase
-							.from('newsletter_subscriptions')
-							.insert([
-								{
-									email,
-									source: 'lead_magnet_ops_drain',
-									subscribed_at: new Date().toISOString(),
-									lead_score: leadScoreVal,
-									lead_tier: leadTier,
-									lead_source: leadSource,
-									lead_tags: wantsFindingsNg ? ['findingsng'] : []
-								}
-							]);
-						if (dbError) {
-							console.error('Ops drain lead NOT persisted:', dbError.code, dbError.message, { email });
-						}
-					} catch (dbErr) {
-						console.error('Ops drain lead backup threw (DB unavailable):', dbErr, { email });
-					}
 		} catch (err) {
 			console.warn('Ops drain lead email failed:', err);
+			error = 'Your details did not reach us. Please message us on WhatsApp instead.';
 		} finally {
 			isSubmitting = false;
 		}
@@ -222,250 +186,333 @@
 	}}
 />
 
-<div class="min-h-screen bg-background">
-	<div class="container mx-auto max-w-6xl px-4 py-10">
-		<a
-			href="/labs"
-			class="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"
-		>
-			<ArrowLeft class="h-4 w-4" />
-			Back to Labs
-		</a>
+<svelte:head>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600;12..96,75..100,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+		rel="stylesheet"
+	/>
+</svelte:head>
 
-		<header class="mb-10 max-w-3xl">
-			<Badge variant="secondary" class="mb-3">Ops Diagnostic</Badge>
-			<h1 class="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-				Your manual processes have a price tag.
+<div class="brand drain">
+	<header class="hero">
+		<div class="wrap">
+			<nav class="bar" aria-label="RyderTech">
+				<a class="logo" href="/">RYDER<span>TECH</span></a>
+				<a href="/labs">All tools</a>
+				<a href="/services">Services</a>
+				<a class="wide" href="/blog">Blog</a>
+				<a href="/contact">Contact</a>
+			</nav>
+			<h1>
+				<span class="row"><span style="--d: 0">Your manual processes</span></span>
+				<span class="row"><span style="--d: 1">have a price tag.</span></span>
 			</h1>
-			<p class="mt-4 text-lg text-muted-foreground">
+			<p class="lead">
 				Most teams never calculate it. Enter your real numbers and see the annual cost, the hours
 				automation gives back, and how fast the build pays for itself.
 			</p>
-		</header>
-
-		<div class="grid gap-8 lg:grid-cols-[1fr_400px]">
-			<!-- INPUTS -->
-			<section class="space-y-6">
-				<Card>
-					<CardHeader class="pb-4">
-						<div class="flex items-center justify-between">
-							<CardTitle class="flex items-center gap-2 text-base">
-								<Calculator class="h-4 w-4 text-primary" />
-								Your numbers
-							</CardTitle>
-							<div class="flex gap-1 rounded-lg border p-1">
-								{#each ['NGN', 'USD'] as c}
-									<button
-										type="button"
-										onclick={() => switchCurrency(c as 'NGN' | 'USD')}
-										class="rounded px-3 py-1 text-xs font-medium transition {currency === c
-											? 'bg-primary text-white'
-											: 'text-muted-foreground hover:text-foreground'}"
-									>
-										{c}
-									</button>
-								{/each}
-							</div>
-						</div>
-					</CardHeader>
-					<CardContent class="grid gap-4 sm:grid-cols-3">
-						<label class="block">
-							<span class="mb-1.5 block text-xs text-muted-foreground">Staff cost / hour</span>
-							<Input type="number" min="0" bind:value={hourlyCost} />
-						</label>
-						<label class="block">
-							<span class="mb-1.5 block text-xs text-muted-foreground">Automation build budget</span>
-							<Input type="number" min="0" bind:value={buildCost} />
-						</label>
-						<label class="block">
-							<span class="mb-1.5 block text-xs text-muted-foreground">Monthly run cost</span>
-							<Input type="number" min="0" bind:value={monthlyRunCost} />
-						</label>
-					</CardContent>
-				</Card>
-
-				<Card>
-					<CardHeader class="pb-4">
-						<CardTitle class="flex items-center gap-2 text-base">
-							<Timer class="h-4 w-4 text-primary" />
-							Manual tasks
-						</CardTitle>
-						<CardDescription>Add every repeated task your team does by hand.</CardDescription>
-					</CardHeader>
-					<CardContent class="space-y-4">
-						{#each tasks as task, i (task.id)}
-							<div class="rounded-lg border bg-muted/30 p-4">
-								<div class="mb-3 flex items-center gap-3">
-									<Input bind:value={task.label} placeholder="Task name" class="flex-1 font-medium" />
-									<span class="whitespace-nowrap text-xs text-muted-foreground">
-										{money(result.tasks[i]?.annualCost ?? 0)}/yr
-									</span>
-									<button
-										type="button"
-										onclick={() => removeTask(task.id)}
-										class="text-muted-foreground transition hover:text-destructive"
-										aria-label="Remove task"
-									>
-										<X class="h-4 w-4" />
-									</button>
-								</div>
-
-								<div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
-									<label class="block">
-										<span class="mb-1 block text-[10px] uppercase text-muted-foreground">People</span>
-										<Input type="number" min="0" bind:value={task.people} class="h-8 text-sm" />
-									</label>
-									<label class="block">
-										<span class="mb-1 block text-[10px] uppercase text-muted-foreground">Mins each</span>
-										<Input type="number" min="0" bind:value={task.minutesEach} class="h-8 text-sm" />
-									</label>
-									<label class="block">
-										<span class="mb-1 block text-[10px] uppercase text-muted-foreground">Frequency</span>
-										<select
-											bind:value={task.frequency}
-											class="border-input h-8 w-full rounded-md border bg-transparent px-2 text-sm outline-none focus-visible:border-ring"
-										>
-											{#each ['daily', 'weekly', 'monthly'] as f}
-												<option value={f}>{f}</option>
-											{/each}
-										</select>
-									</label>
-									<label class="block">
-										<span class="mb-1 block text-[10px] uppercase text-muted-foreground">Rework %</span>
-										<Input type="number" min="0" max="100" bind:value={task.errorRatePct} class="h-8 text-sm" />
-									</label>
-									<label class="block">
-										<span class="mb-1 block text-[10px] uppercase text-muted-foreground">Automatable %</span>
-										<Input type="number" min="0" max="100" bind:value={task.automatablePct} class="h-8 text-sm" />
-									</label>
-								</div>
-							</div>
-						{/each}
-
-						<Button variant="outline" class="w-full gap-2" onclick={addTask}>
-							<Plus class="h-4 w-4" />
-							Add another manual task
-						</Button>
-					</CardContent>
-				</Card>
-			</section>
-
-			<!-- RESULTS -->
-			<aside class="space-y-6 lg:sticky lg:top-8 lg:self-start">
-				<Card>
-					<CardHeader class="pb-3">
-						<CardDescription class="flex items-center gap-1.5">
-							<TrendingDown class="h-3.5 w-3.5" />
-							Annual cost of manual work
-						</CardDescription>
-						<p class="text-4xl font-bold text-destructive">{money(result.totalAnnualCost)}</p>
-						<p class="text-sm text-muted-foreground">{severityCopy[result.severity]}</p>
-					</CardHeader>
-					<CardContent>
-						<dl class="space-y-3 border-t pt-4 text-sm">
-							<div class="flex justify-between">
-								<dt class="text-muted-foreground">Hours consumed / year</dt>
-								<dd class="font-medium">{result.totalAnnualHours.toLocaleString()}</dd>
-							</div>
-							<div class="flex justify-between">
-								<dt class="text-muted-foreground">Recoverable by automation</dt>
-								<dd class="font-medium text-primary">{money(result.recoverableAnnualCost)}</dd>
-							</div>
-							<div class="flex justify-between">
-								<dt class="text-muted-foreground">Staff days freed / year</dt>
-								<dd class="font-medium">{result.daysFreedPerYear}</dd>
-							</div>
-							<div class="flex justify-between">
-								<dt class="text-muted-foreground">Net saving after run costs</dt>
-								<dd class="font-medium {result.netAnnualSaving > 0 ? '' : 'text-destructive'}">
-									{money(result.netAnnualSaving)}
-								</dd>
-							</div>
-							<div class="flex justify-between">
-								<dt class="text-muted-foreground">Payback period</dt>
-								<dd class="font-medium">
-									{result.paybackMonths === null ? 'Never at this budget' : `${result.paybackMonths} months`}
-								</dd>
-							</div>
-							<div class="flex justify-between">
-								<dt class="text-muted-foreground">First-year ROI</dt>
-								<dd class="font-medium {result.firstYearRoiPct >= 0 ? 'text-primary' : 'text-destructive'}">
-									{result.firstYearRoiPct}%
-								</dd>
-							</div>
-						</dl>
-
-						<div
-							class="mt-4 flex gap-2 rounded-lg border p-3 text-sm {worthIt
-								? 'border-primary/30 bg-primary/5'
-								: 'bg-muted/40'}"
-						>
-							{#if worthIt}
-								<CheckCircle2 class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-								<span>This build pays for itself in under 18 months. Worth doing now.</span>
-							{:else if result.paybackMonths === null}
-								<AlertTriangle class="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
-								<span>At this budget the automation costs more than it saves. Reduce scope or run cost.</span>
-							{:else}
-								<AlertTriangle class="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
-								<span>
-									Payback is {result.paybackMonths} months - long. Trim scope or target higher-volume tasks first.
-								</span>
-							{/if}
-						</div>
-					</CardContent>
-				</Card>
-
-				<Card>
-					<CardContent class="pt-6">
-						{#if !unlocked}
-							<h3 class="text-lg font-semibold">Get the full automation blueprint</h3>
-							<p class="mt-1.5 text-sm text-muted-foreground">
-								We'll send the scoped build plan for the exact tasks you entered - the systems, the
-								sequence, and what each phase costs.
-							</p>
-							<form onsubmit={handleSubmit} class="mt-4 space-y-3">
-								<Input type="text" bind:value={company} placeholder="Company" />
-								<Input type="email" bind:value={email} placeholder="you@company.com" required />
-								<label class="flex cursor-pointer items-start gap-2.5 text-xs text-muted-foreground">
-									<input
-										type="checkbox"
-										bind:checked={wantsFindingsNg}
-										class="mt-0.5 h-3.5 w-3.5 shrink-0 accent-primary"
-									/>
-									<span>
-											Also send me pricing-intel benchmarks for SaaS vendors I actually compete with.
-										</span>
-								</label>
-								{#if error}
-									<p class="text-xs text-destructive">{error}</p>
-								{/if}
-								<Button type="submit" disabled={isSubmitting} class="w-full">
-									{isSubmitting ? 'Sending…' : 'Send me the blueprint'}
-								</Button>
-							</form>
-						{:else}
-							<h3 class="flex items-center gap-2 text-lg font-semibold text-primary">
-								<CheckCircle2 class="h-5 w-5" />
-								Your recommended build
-							</h3>
-							<ul class="mt-4 space-y-3">
-								{#each stack as item}
-									<li class="flex gap-2.5 text-sm text-muted-foreground">
-										<span class="mt-0.5 text-primary">▸</span>
-										<span>{item}</span>
-									</li>
-								{/each}
-							</ul>
-							<Button href="/contact?tool=ops-drain" class="mt-5 w-full">Book a scoping call</Button>
-							<Button variant="outline" class="mt-2 w-full gap-2" onclick={getReport}>
-								<Calculator class="h-4 w-4" /> Get shareable audit report
-							</Button>
-							<a href="/services/ai" class="mt-2 block text-center text-sm text-muted-foreground hover:text-foreground">Or see how we automate it →</a>
-						{/if}
-					</CardContent>
-				</Card>
-			</aside>
 		</div>
+	</header>
+
+	<div class="wrap board">
+		<div class="inputs">
+			<form class="panel" aria-labelledby="numbers-h" onsubmit={(e) => e.preventDefault()}>
+				<div class="head">
+					<h2 id="numbers-h">Your numbers</h2>
+					<div class="currency" role="group" aria-label="Currency">
+						{#each ['NGN', 'USD'] as c (c)}
+							<button type="button" aria-pressed={currency === c} onclick={() => switchCurrency(c as 'NGN' | 'USD')}>{c}</button>
+						{/each}
+					</div>
+				</div>
+				<div class="costs">
+					<label>Staff cost per hour ({currency}) <input type="number" min="0" bind:value={hourlyCost} /></label>
+					<label>Automation build budget ({currency}) <input type="number" min="0" bind:value={buildCost} /></label>
+					<label>Monthly run cost ({currency}) <input type="number" min="0" bind:value={monthlyRunCost} /></label>
+				</div>
+
+				<h2 class="tasks-h">Manual tasks</h2>
+				<p class="muted">Add every repeated task your team does by hand.</p>
+				{#each tasks as task, i (task.id)}
+					<fieldset>
+						<legend class="sr">{task.label || `Task ${i + 1}`}</legend>
+						<div class="task-top">
+							<label class="name">Task <input type="text" bind:value={task.label} placeholder="Task name" /></label>
+							<button type="button" class="remove" onclick={() => removeTask(task.id)} aria-label="Remove {task.label || `task ${i + 1}`}">×</button>
+						</div>
+						<div class="task-fields">
+							<label>People <input type="number" min="0" bind:value={task.people} /></label>
+							<label>Minutes each <input type="number" min="0" bind:value={task.minutesEach} /></label>
+							<label>How often
+								<select bind:value={task.frequency}>
+									<option value="daily">Daily</option>
+									<option value="weekly">Weekly</option>
+									<option value="monthly">Monthly</option>
+								</select>
+							</label>
+							<label>Rework % <input type="number" min="0" max="100" bind:value={task.errorRatePct} /></label>
+							<label>Automatable % <input type="number" min="0" max="100" bind:value={task.automatablePct} /></label>
+						</div>
+					</fieldset>
+				{/each}
+				<button type="button" class="add" onclick={addTask}>+ Add another manual task</button>
+			</form>
+
+			<a class="running" href="#bill">
+				<span>Your yearly bill</span>
+				<b>{money(result.totalAnnualCost)}</b>
+			</a>
+		</div>
+
+		<!-- The memorable bit: manual work written up as the invoice nobody sends you. -->
+		<section class="bill" id="bill" aria-labelledby="bill-h">
+			<div class="paper">
+				<h2 id="bill-h">The bill for doing it by hand</h2>
+				<p class="muted">Charged to your business every year</p>
+				<ul class="lines">
+					{#each result.tasks as line (line.id)}
+						<li>
+							<span>{line.label || 'Untitled task'}<small>{line.totalHours.toLocaleString()} hours</small></span>
+							<b>{money(line.annualCost)}</b>
+						</li>
+					{:else}
+						<li><span>Add a task to start the bill.</span></li>
+					{/each}
+				</ul>
+				<div class="total">
+					<span>Annual cost of manual work</span>
+					<p aria-live="polite">{money(result.totalAnnualCost)}</p>
+				</div>
+				<p class="stamp" aria-hidden="true">Due every year</p>
+				<p class="severity">{severityCopy[result.severity]}</p>
+				<dl>
+					<div><dt>Hours consumed per year</dt><dd>{result.totalAnnualHours.toLocaleString()}</dd></div>
+					<div><dt>Recoverable by automation</dt><dd class="good">{money(result.recoverableAnnualCost)}</dd></div>
+					<div><dt>Staff days freed per year</dt><dd>{result.daysFreedPerYear}</dd></div>
+					<div><dt>Net saving after run costs</dt><dd class:bad={result.netAnnualSaving <= 0}>{money(result.netAnnualSaving)}</dd></div>
+					<div><dt>Payback period</dt><dd>{result.paybackMonths === null ? 'Never at this budget' : `${result.paybackMonths} months`}</dd></div>
+					<div><dt>First-year ROI</dt><dd class={result.firstYearRoiPct >= 0 ? 'good' : 'bad'}>{result.firstYearRoiPct}%</dd></div>
+				</dl>
+				<p class="verdict" class:yes={worthIt}>
+					{#if worthIt}
+						This build pays for itself in under 18 months. Worth doing now.
+					{:else if result.paybackMonths === null}
+						At this budget the automation costs more than it saves. Reduce scope or run cost.
+					{:else}
+						Payback is {result.paybackMonths} months - long. Trim scope or target higher-volume tasks first.
+					{/if}
+				</p>
+				<div class="ctas">
+					<a class="pill fill" href="#plan">{unlocked ? 'See your recommended build' : 'Stop paying it'}</a>
+					<a class="pill outline" href={whatsapp} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+				</div>
+			</div>
+		</section>
 	</div>
+
+	<section class="wrap pad split" id="plan">
+		<div>
+			<h2 class="mega" use:reveal>Get it off the bill</h2>
+			<p class="sub">
+				See the build we would recommend for the tasks you entered, and tell us you want to talk about it.
+			</p>
+		</div>
+
+		<div class="panel plan">
+			{#if !unlocked}
+				<h3>Your recommended build</h3>
+				<p class="muted">Send us your details to see it here. We'll follow up about your tasks and how to automate them.</p>
+				<form onsubmit={handleSubmit}>
+					<label>Company <input type="text" autocomplete="organization" bind:value={company} /></label>
+					<label>Email <input type="email" autocomplete="email" bind:value={email} placeholder="you@company.com" required /></label>
+					<label class="check">
+						<input type="checkbox" bind:checked={wantsFindingsNg} />
+						<span>I'm also interested in pricing benchmarks for SaaS vendors I compete with.</span>
+					</label>
+					{#if error}
+						<p class="error" role="alert">{error}</p>
+					{/if}
+					<button type="submit" class="pill fill" disabled={isSubmitting}>
+						{isSubmitting ? 'Sending…' : 'Show my recommended build'}
+					</button>
+				</form>
+			{:else}
+				<h3>Your recommended build</h3>
+				{#if error}
+					<p class="error" role="alert">{error} <a href={whatsapp} target="_blank" rel="noopener noreferrer">Open WhatsApp</a></p>
+				{/if}
+				<ul>
+					{#each stack as item (item)}
+						<li>{item}</li>
+					{/each}
+				</ul>
+				<div class="ctas">
+					<a class="pill fill" href="/contact?tool=ops-drain">Book a scoping call</a>
+					<button type="button" class="pill outline" onclick={getReport}>Get shareable audit report</button>
+				</div>
+				<a class="text" href="/services/ai">Or see how we automate it →</a>
+			{/if}
+		</div>
+	</section>
+
+	<section class="closer">
+		<div class="wrap">
+			<h2 use:reveal>Stop paying by hand.</h2>
+			<p>Tell us the task your team is tired of repeating. We will talk through how to automate it.</p>
+			<div class="ctas">
+				<a class="pill solid" href={whatsapp} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+				<a class="pill ghost" href="/contact?tool=ops-drain">Contact RyderTech</a>
+			</div>
+		</div>
+	</section>
 </div>
+
+<style>
+	.drain .hero { padding-block: 28px 140px; }
+	.bar { display: flex; align-items: center; gap: 24px; margin-bottom: 56px; font-weight: 600; }
+	.bar a:hover { text-decoration: underline; text-underline-offset: 6px; }
+	.logo { margin-right: auto; font-weight: 800; font-size: 22px; }
+	.logo span { color: #d4af37; }
+	.drain h1 { font-size: clamp(min(46px, 11.5vw), 7vw, 100px); }
+	.drain .hero .lead { margin-top: 20px; }
+
+	.board {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		gap: 24px;
+		align-items: start;
+		margin-top: -88px;
+	}
+	.panel { padding: 32px; border-radius: 24px; background: #fff; box-shadow: 0 24px 60px rgb(14 21 51 / 0.16); }
+	.panel h2, .panel h3 { margin: 0; font-size: 28px; font-weight: 800; font-stretch: 80%; line-height: 1.1; }
+	.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+	.currency { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #f4f5fa; }
+	.currency button { padding: 6px 16px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-weight: 700; cursor: pointer; }
+	.currency button[aria-pressed='true'] { background: #12206b; color: #fff; }
+	label { display: block; margin-top: 16px; font-weight: 600; }
+	input:not([type='checkbox']), select {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		margin-top: 6px;
+		padding: 10px 12px;
+		border: 2px solid #c3caf0;
+		border-radius: 12px;
+		background: #fff;
+		color: #0e1533;
+		font: inherit;
+		font-size: 16px;
+	}
+	.costs, .task-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0 12px; align-items: end; }
+	.panel .tasks-h { margin-top: 36px; }
+	.muted { margin: 6px 0 0; color: #4a5275; }
+	fieldset { min-width: 0; margin: 20px 0 0; padding: 20px 0 0; border: 0; border-top: 2px solid #e3e6f3; }
+	.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.task-top { display: flex; align-items: flex-end; gap: 10px; }
+	.name { flex: 1; min-width: 0; margin: 0; }
+	.remove { flex: none; width: 46px; height: 46px; border: 2px solid #c3caf0; border-radius: 12px; background: #fff; color: #a3200d; font-size: 22px; cursor: pointer; }
+	.add { width: 100%; margin-top: 24px; padding: 14px; border: 2px dashed #8c9be0; border-radius: 14px; background: transparent; color: #12206b; font: inherit; font-weight: 700; cursor: pointer; }
+
+	/* Stays at the bottom of the screen while the tasks are being edited. */
+	.running {
+		position: sticky;
+		bottom: 12px;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 4px 16px;
+		margin-top: 12px;
+		padding: 14px 22px;
+		border-radius: 18px;
+		background: #0e1533;
+		color: #fff;
+		box-shadow: 0 12px 30px rgb(14 21 51 / 0.3);
+	}
+	.running b { font-variant-numeric: tabular-nums; }
+
+	.bill { scroll-margin-top: 16px; min-width: 0; filter: drop-shadow(0 24px 30px rgb(14 21 51 / 0.18)); }
+	.paper { position: relative; padding: 32px 32px 40px; background: #fffdf6; border-radius: 6px 6px 0 0; }
+	/* Torn-off bottom edge */
+	.paper::after {
+		content: '';
+		position: absolute;
+		inset: 100% 0 auto;
+		height: 12px;
+		-webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 90deg, #0000 91deg) 50% / 24px 100%;
+		mask: conic-gradient(from 135deg at top, #0000, #000 1deg 90deg, #0000 91deg) 50% / 24px 100%;
+		background: #fffdf6;
+	}
+	.bill h2 { margin: 0; font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; font-stretch: 80%; line-height: 1; }
+	.lines { margin-top: 24px !important; }
+	.lines li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-block: 12px; border-top: 1px dashed #9aa0bd; }
+	.lines li span { min-width: 0; overflow-wrap: anywhere; }
+	.lines small { display: block; color: #4a5275; }
+	.lines b, dd { font-variant-numeric: tabular-nums; }
+	.total { padding-block: 16px; border-block: 4px double #0e1533; }
+	.total span { font-weight: 700; }
+	.total p {
+		margin: 4px 0 0;
+		color: #a3200d;
+		font-family: 'Bricolage Grotesque', 'Display Fallback', sans-serif;
+		font-size: clamp(34px, 5vw, 60px);
+		font-weight: 800;
+		font-stretch: 80%;
+		line-height: 1;
+		overflow-wrap: anywhere;
+	}
+	.stamp {
+		width: fit-content;
+		margin: 16px 0 0 auto;
+		padding: 6px 16px;
+		border: 4px double #a3200d;
+		border-radius: 8px;
+		color: #a3200d;
+		font-size: 20px;
+		font-weight: 700;
+		rotate: -6deg;
+		animation: thump 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) 0.7s both;
+	}
+	.severity { font-weight: 600; }
+	dl { margin: 0; }
+	dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding-block: 9px; border-top: 1px solid #e3e6f3; }
+	dt { color: #4a5275; }
+	dd { margin: 0; font-weight: 700; }
+	.good { color: #0b6b45; }
+	.bad { color: #a3200d; }
+	.verdict { padding: 14px 16px; border-radius: 14px; background: #ffe4df; color: #7a1608; font-weight: 600; }
+	.verdict.yes { background: #dcf5e8; color: #0b5236; }
+
+	.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start; scroll-margin-top: 0; }
+	.plan ul { margin-block: 16px 24px; }
+	.plan li { padding-block: 12px; border-top: 1px solid #e3e6f3; }
+	.check { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; }
+	.check input { flex: none; width: 18px; height: 18px; margin-top: 3px; accent-color: #12206b; }
+	button.pill { font: inherit; font-weight: 700; cursor: pointer; }
+	form > button.pill { margin-top: 20px; }
+	button.pill:disabled { opacity: 0.6; cursor: wait; }
+	.fill { border-color: #12206b; }
+	.drain .outline { border-color: #12206b; background: transparent; color: #12206b; }
+	.text { display: inline-block; margin-top: 16px; text-decoration: underline; text-underline-offset: 4px; }
+	.error { color: #a3200d; font-weight: 600; }
+	.drain .ghost { background: transparent; }
+
+	@keyframes thump {
+		from { opacity: 0; transform: scale(2); }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.stamp { animation: none; }
+	}
+	@media (max-width: 900px) {
+		.board, .split { grid-template-columns: minmax(0, 1fr); }
+	}
+	@media (max-width: 640px) {
+		.bar { gap: 14px; font-size: 14px; margin-bottom: 40px; }
+		.bar .wide { display: none; }
+		.logo { font-size: 18px; }
+		.panel { padding: 22px; }
+		.paper { padding: 22px 20px 30px; }
+	}
+</style>
