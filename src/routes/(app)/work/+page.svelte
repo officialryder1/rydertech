@@ -367,7 +367,7 @@
 	const ms = (n) => (reducedMotion() ? 0 : n);
 
 	const stats = [
-		{ n: 100, suffix: '+', label: 'projects shipped' },
+		{ n: 50, suffix: '+', label: 'projects shipped' },
 		{ n: 50, suffix: '+', label: 'happy clients' },
 		{ n: 18, suffix: '', label: 'live AI tools' },
 		{ n: 99, suffix: '%', label: 'client satisfaction' },

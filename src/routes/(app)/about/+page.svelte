@@ -3,7 +3,7 @@
 	import '$lib/styles/brand.css';
 
 	const stats = [
-		{ value: '100+', label: 'Products shipped' },
+		{ value: '50+', label: 'Products shipped' },
 		{ value: '50+', label: 'Clients served' },
 		{ value: '99%', label: 'Client satisfaction' },
 		{ value: 'Worldwide', label: 'Remote delivery' }

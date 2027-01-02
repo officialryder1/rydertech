@@ -67,7 +67,7 @@
 	let quote = $state(0);
 
 	const stats = [
-		{ n: 100, suffix: '+', label: 'projects completed' },
+		{ n: 50, suffix: '+', label: 'projects completed' },
 		{ n: 50, suffix: '+', label: 'happy clients' },
 		{ n: 99, suffix: '%', label: 'client satisfaction' },
 		{ n: 5, suffix: '+', label: 'years of experience' }
